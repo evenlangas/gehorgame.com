@@ -1,0 +1,429 @@
+/* gehorgame.com: nesten svart bunn med korn, solgul som hovedfarge, som på boksen og
+   i appen. Lite tekst, fire bilder, og ingenting som beveger seg av seg selv. */
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('fonts/outfit.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Unbounded';
+  src: url('fonts/unbounded.woff2') format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Instrument Sans';
+  src: url('fonts/instrument-sans.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  /* Bunn og flater, fra mørkest til lysest. */
+  --blekk: #131313;
+  --kull: #1e1e1e;
+  --strek: #343434;
+  /* Tekst. */
+  --kritt: #f4f1ea;
+  --damp: #a3a3a3;
+  /* Solgul: kjøpsknappen, overskriften, fasiten og logoen. */
+  --aksent: #ffe14a;
+
+  --display: 'Outfit', system-ui, sans-serif;
+  /* Den brede skriften fra boksen. */
+  --wide: 'Unbounded', 'Outfit', system-ui, sans-serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --radius: 20px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--blekk);
+}
+html,
+body {
+  margin: 0;
+  color: var(--kritt);
+  font: 18px/1.45 var(--sans);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Kornet over hele sida, som på trykket. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: 0.55;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+h1,
+h2 {
+  font-family: var(--wide);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(1.35rem, 4.6vw, 1.9rem);
+  line-height: 1.15;
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--aksent);
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+[hidden] {
+  display: none !important;
+}
+
+.landing {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px max(40px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+}
+
+/* Logoen: G-nøkkelen står på linja som G-en i «Gehør», notene etter «r». */
+.logo {
+  display: inline-flex;
+  align-items: flex-end;
+  font: 400 30px/1 var(--wide);
+  letter-spacing: -0.03em;
+  color: var(--kritt);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.logo svg {
+  flex: none;
+  fill: var(--aksent);
+}
+/* Den brede skriften er større enn den logoen ble tegnet for, så ordet krympes litt. */
+.logo-word {
+  font-size: 0.86em;
+}
+.logo-clef {
+  width: 0.915em;
+  height: 1.74em;
+  margin: 0 -0.07em -0.36em -0.04em;
+}
+.logo-notes {
+  width: 0.4em;
+  height: 0.523em;
+  margin: 0 0 0.41em -0.04em;
+}
+
+/* Øverst: logoen, og veien inn i spillet for dem som har boksen. Adressen står på
+   boksen, så den må være lett å se. */
+.l-topp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 0 0;
+  margin-bottom: -52px;
+}
+.l-start {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: right;
+  text-decoration: none;
+  color: var(--damp);
+  font: 500 0.8rem/1.3 var(--display);
+}
+.l-start strong {
+  color: var(--aksent);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* 1. Toppen. På mobil ligger bildet øverst, kant til kant, med tekst og kjøp rett under. */
+.l-hero {
+  display: grid;
+  gap: 22px;
+  align-items: center;
+}
+.l-hero-bilde {
+  width: calc(100% + 40px);
+  max-width: none;
+  margin-inline: -20px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 42% 50%;
+}
+.l-hero-tekst {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+/* Overskriften fyller bredden på tekstspalten og står alltid på to linjer. */
+h1 {
+  font-size: min(10.6cqw, 3.2rem);
+  line-height: 1.08;
+  white-space: nowrap;
+  color: var(--aksent);
+}
+.l-lead {
+  font: 500 clamp(1.15rem, 3.6vw, 1.45rem) / 1.35 var(--display);
+}
+.l-kort {
+  color: var(--damp);
+  font: 500 0.95rem/1.3 var(--display);
+}
+
+/* Kjøpet: prisen stor, knappen flat og solgul som hovedknappene i appen. */
+.kjop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+.kjop-pris {
+  font: 800 2.2rem/1 var(--wide);
+}
+.kjop-knapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 64px;
+  padding: 14px 36px;
+  border-radius: var(--radius);
+  background: var(--aksent);
+  color: var(--blekk);
+  font: 700 1.25rem/1.1 var(--wide);
+  text-decoration: none;
+  transition: transform 80ms;
+}
+.kjop-knapp:active {
+  transform: scale(0.98);
+}
+.kjop-knapp:focus-visible {
+  outline: 3px solid var(--kritt);
+  outline-offset: 3px;
+}
+.kjop-frakt {
+  color: var(--damp);
+  font-size: 0.95rem;
+}
+.kjop-venter {
+  padding: 14px 18px;
+  border: 1px solid var(--strek);
+  border-radius: 14px;
+  background: var(--kull);
+  font: 500 1.05rem/1.3 var(--display);
+}
+
+/* Pris og knapp fast nederst på mobil, når kjøpet ikke er på skjermen. */
+.kjop-fast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 20px max(10px, env(safe-area-inset-bottom));
+  background: var(--kull);
+  border-top: 1px solid var(--strek);
+  transform: translateY(110%);
+  transition: transform 0.2s;
+}
+.kjop-fast.vis {
+  transform: none;
+}
+.kjop-fast-pris {
+  font: 800 1.3rem/1 var(--wide);
+}
+.kjop-fast .kjop-knapp {
+  min-height: 52px;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+}
+
+.l-del {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.l-bilde {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.l-tekst {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 1.1rem;
+}
+
+/* 2. Eksemplene: kategori og poeng, sangen, og koblingen i solgult som fasiten i appen. */
+.l-eks {
+  padding: 16px 18px;
+  border: 1px solid var(--strek);
+  border-radius: 16px;
+  background: var(--kull);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.l-eks-kat {
+  font: 500 0.68rem/1 var(--wide);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--damp);
+}
+.l-eks-sang {
+  font: 600 1.3rem/1.2 var(--display);
+}
+.l-eks-sang span {
+  color: var(--damp);
+  font-weight: 400;
+  font-size: 1.05rem;
+}
+.l-eks-svar {
+  color: var(--aksent);
+  font: 800 1.5rem/1.1 var(--wide);
+}
+.l-eks summary {
+  width: fit-content;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--strek);
+  font: 600 1rem/1 var(--display);
+  cursor: pointer;
+  list-style: none;
+}
+.l-eks summary::-webkit-details-marker {
+  display: none;
+}
+.l-eks details[open] summary {
+  display: none;
+}
+
+/* 3. Tre tall og fakta. */
+.l-tall {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--strek);
+  text-align: center;
+}
+.l-tall > div {
+  padding: 20px 8px;
+}
+.l-tall > div + div {
+  border-left: 1px solid var(--strek);
+}
+.l-tall dt {
+  color: var(--aksent);
+  font: 800 clamp(1.5rem, 6vw, 2.3rem) / 1 var(--wide);
+}
+.l-tall dd {
+  margin: 8px 0 0;
+  font: 500 clamp(0.85rem, 2.6vw, 1.05rem) / 1.25 var(--display);
+}
+.l-fakta {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.l-fakta dt {
+  margin-top: 10px;
+  font: 500 0.68rem/1 var(--wide);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--damp);
+}
+.l-fakta dd {
+  margin: 0;
+  font-family: var(--display);
+}
+
+.l-bunn {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 24px;
+  border-top: 1px solid var(--strek);
+  color: var(--damp);
+  font-size: 0.95rem;
+}
+.l-liten {
+  font-size: 0.8rem;
+}
+
+/* Sida som vises når adressen ikke finnes. */
+.l-tom {
+  min-height: 100dvh;
+  justify-content: center;
+  gap: 24px;
+}
+
+@media (min-width: 860px) {
+  .landing {
+    gap: 112px;
+    padding-inline: 40px;
+  }
+  .l-topp {
+    margin-bottom: -72px;
+  }
+  /* Teksten til venstre, bildet til høyre. */
+  .l-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 48px;
+    min-height: min(78vh, 720px);
+  }
+  .l-hero-bilde {
+    order: 2;
+    width: 100%;
+    margin: 0;
+    aspect-ratio: 3 / 2;
+    border-radius: var(--radius);
+  }
+  .l-to {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .l-snudd .l-bilde {
+    order: 2;
+  }
+  .l-fakta {
+    grid-template-columns: 160px 1fr;
+    gap: 14px 24px;
+  }
+  .l-fakta dt {
+    margin-top: 5px;
+  }
+  .kjop-fast {
+    display: none;
+  }
+}
