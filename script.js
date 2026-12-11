@@ -1,5 +1,5 @@
 // Fyller inn kjøpet, selgeren og lenkene til appen fra oppsett.js. Uten JavaScript
-// står sida som den er, med «Salget har ikke åpnet ennå».
+// står sida som den er, med «Send oss en e-post».
 
 const aapent = Boolean(SALG.pris && SALG.kjopUrl)
 

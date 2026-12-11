@@ -9,8 +9,9 @@ const APP = 'https://gehor-phi.vercel.app/'
 if (/^#(boks|brett)=/.test(location.hash)) location.replace(APP + location.hash)
 
 // Salget. Kjøpsknappen vises først når både pris og kjopUrl er satt. Fram til da
-// står det «Salget har ikke åpnet ennå». Før salget åpner skal også selger og
-// vilkarUrl fylles ut: en nettbutikk må si hvem som selger og hvilke vilkår som gjelder.
+// kan folk melde interesse på e-post (adressen står i index.html). Før salget åpner
+// skal også selger og vilkarUrl fylles ut: en nettbutikk må si hvem som selger og
+// hvilke vilkår som gjelder.
 //
 //   pris:      'kr 499'
 //   frakt:     'Fri frakt i Norge. Sendes innen 2–4 virkedager.'

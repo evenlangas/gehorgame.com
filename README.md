@@ -23,7 +23,8 @@ Sida er ren HTML, CSS og litt JavaScript. Det er ingen byggesteg: det som ligger
 ## Åpne salget
 
 Alt står i `oppsett.js`. Kjøpsknappen vises først når både `pris` og `kjopUrl` er
-satt. Fram til da står det «Salget har ikke åpnet ennå».
+satt. Fram til da står det «Vær blant de første» med en knapp som åpner en ferdig
+utfylt e-post. Adressen og teksten i e-posten står i `index.html`.
 
 ```js
 const SALG = {

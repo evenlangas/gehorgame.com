@@ -227,12 +227,12 @@ h1 {
   color: var(--damp);
   font-size: 0.95rem;
 }
-.kjop-venter {
-  padding: 14px 18px;
-  border: 1px solid var(--strek);
-  border-radius: 14px;
-  background: var(--kull);
-  font: 500 1.05rem/1.3 var(--display);
+/* Før salget åpner: meld interesse på e-post. */
+.kjop-tittel {
+  font: 700 1.15rem/1.2 var(--wide);
+}
+.kjop-tekst {
+  font: 400 1.05rem/1.4 var(--display);
 }
 
 /* Pris og knapp fast nederst på mobil, når kjøpet ikke er på skjermen. */
