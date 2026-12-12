@@ -200,6 +200,9 @@ h1 {
   gap: 12px;
   margin-top: 4px;
 }
+.kjop:empty {
+  display: none;
+}
 .kjop-pris {
   font: 800 2.2rem/1 var(--wide);
 }
