@@ -19,10 +19,13 @@ function knapp() {
 for (const el of document.querySelectorAll('[data-butikk]')) {
   const url = BUTIKKER[el.dataset.butikk]
   if (!url) continue
-  const a = lag('a', '', el.textContent)
+  const a = lag('a', el.className)
   a.href = url
+  a.append(...el.childNodes)
   el.replaceWith(a)
 }
+// «Appen kommer snart» står til begge butikkene har fått adresse.
+if (BUTIKKER.googlePlay && BUTIKKER.appStore) document.querySelector('[data-butikk-snart]').remove()
 
 const kjop = [...document.querySelectorAll('[data-kjop]')]
 if (aapent) {

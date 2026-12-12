@@ -8,8 +8,8 @@ const APP = 'https://gehor-phi.vercel.app/'
 // aldri til serveren, verken her eller der.
 if (/^#(boks|brett)=/.test(location.hash)) location.replace(APP + location.hash)
 
-// Appen i butikkene. «Last ned appen» viser bare navnene til adressene er satt. Da
-// blir de lenker.
+// Appen i butikkene. Merkene under overskrifta og navnene i bunnteksten er bare
+// tekst til adressene er satt. Da blir de lenker.
 //
 //   googlePlay: 'https://play.google.com/store/apps/details?id=…'
 //   appStore:   'https://apps.apple.com/app/…'

@@ -45,9 +45,9 @@ Adressen gehorgame.com står på boksen, og QR-kodene i boksen er lenker hit med
 etter `#` (`…/#boks=…` og `…/#brett=…`). `oppsett.js` sender dem rett videre til
 appen. Koden står etter `#`, så den sendes aldri til noen server.
 
-Den som skriver inn adressen for hånd, finner «Har du boksen? Last ned appen» øverst
-på sida og i bunnteksten, med Google Play og App Store. Navnene er bare tekst til
-adressene står i `BUTIKKER` i `oppsett.js`. Da blir de lenker.
+Den som skriver inn adressen for hånd, finner merkene for App Store og Google Play
+under overskrifta, og «Har du boksen? Last ned appen» i bunnteksten. De er bare
+tekst til adressene står i `BUTIKKER` i `oppsett.js`. Da blir de lenker.
 
 Flytter appen, endres `APP` i `oppsett.js`.
 
