@@ -22,7 +22,7 @@ Sida er ren HTML, CSS og litt JavaScript. Det er ingen byggesteg: det som ligger
 
 ## Før salget åpner: meld interesse
 
-Knappen «Få earlybird-rabatt» står i toppen, nederst på sida og fast nederst på
+Knappen «Få 30 % rabatt» står i toppen, nederst på sida og fast nederst på
 skjermen på mobil. Den åpner skjemaet hos Tally i et vindu over sida når ID-en til
 skjemaet står i `INTERESSE` i `oppsett.js`:
 
@@ -38,7 +38,7 @@ i `index.html`. Ingenting lastes fra Tally før noen trykker på knappen.
 ## Åpne salget
 
 Resten står også i `oppsett.js`. Kjøpsknappen vises først når både `pris` og `kjopUrl`
-er satt, og tar da plassen til «Få earlybird-rabatt» alle tre stedene.
+er satt, og tar da plassen til «Få 30 % rabatt» alle tre stedene.
 
 ```js
 const SALG = {

@@ -18,7 +18,7 @@ const BUTIKKER = {
   appStore: null,
 }
 
-// Interessen før salget åpner. Knappen «Få earlybird-rabatt» åpner skjemaet hos
+// Interessen før salget åpner. Knappen «Få 30 % rabatt» åpner skjemaet hos
 // Tally i et vindu over sida. tally er ID-en til skjemaet: det som står etter
 // tally.so/r/ i adressen til skjemaet. Uten den åpner knappen en ferdig utfylt
 // e-post (adressen står i index.html). Ingenting lastes fra Tally før noen trykker.
