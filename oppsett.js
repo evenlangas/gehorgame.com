@@ -25,7 +25,7 @@ const BUTIKKER = {
 //
 //   tally: 'wABC12'
 const INTERESSE = {
-  tally: null,
+  tally: 'J128Gr',
 }
 
 // Salget. Kjøpsknappen vises først når både pris og kjopUrl er satt. Fram til da
