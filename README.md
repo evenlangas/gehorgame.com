@@ -86,9 +86,9 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 ## Filmen
 
 Den lydløse filmen under toppen viser en runde: ruta velges, sangen spilles,
-koblingen finnes, lagfargen ropes og brikken legges. Den er tegnet i `film/film.html`: brettet og
-planken fra designet ligger på et bord med brikkene og en mobil med appen, mellom
-bildene fra sida. Den hentes først når den er på skjermen.
+koblingen finnes, lagfargen ropes og brikken legges. Den er tegnet i
+`film/film.html`: brettet og planken fra designet ligger på et bord med brikkene og
+en mobil med appen, mellom bildene fra sida. Den hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
 slik (krever Playwright med Chromium, og ffmpeg):
 
