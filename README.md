@@ -15,7 +15,8 @@ Sida er ren HTML, CSS og litt JavaScript. Det er ingen byggesteg: det som ligger
 | `oppsett.js` | Adressen til appen, skjemaet for interesse, og alt om salget |
 | `script.js` | Fyller inn interessen, kjøpet og selgeren fra `oppsett.js` |
 | `404.html` | Vises når adressen ikke finnes |
-| `bilder/` | Bildene på sida, og `og.jpg` som vises når sida deles |
+| `bilder/` | Bildene og filmen på sida, og `og.jpg` som vises når sida deles |
+| `film/` | Kilden til filmen, og skriptet som lager den |
 | `fonts/` | Skriftene, med lisens i `fonts/LISENS.txt` |
 | `CNAME` | Domenet GitHub Pages skal svare på |
 | `.nojekyll` | Sier til GitHub Pages at filene skal ut som de er |
@@ -81,6 +82,18 @@ GitHub Pages publiserer `main` hver gang noe endres. Oppsettet står under
 
 Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringer, og
 `www` med en CNAME til `evenlangas.github.io`.
+
+## Filmen
+
+Den lydløse filmen under toppen viser en runde: sangen spilles, koblingen finnes,
+lagfargen ropes og brikken legges. Den er tegnet i `film/film.html` av bildene på
+sida og brettet og planken fra designet, og hentes først når den er på skjermen.
+Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
+slik (krever Playwright med Chromium, og ffmpeg):
+
+```bash
+node film/lag-film.mjs
+```
 
 ## Bildene
 

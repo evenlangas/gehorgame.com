@@ -1,5 +1,5 @@
 /* gehorgame.com: nesten svart bunn med korn, solgul som hovedfarge, som på boksen og
-   i appen. Lite tekst, fire bilder, og ingenting som beveger seg av seg selv. */
+   i appen. Lite tekst, tre bilder og én lydløs film. Ellers beveger ingenting seg av seg selv. */
 
 @font-face {
   font-family: 'Outfit';
@@ -266,9 +266,11 @@ body:has(.kjop-fast:not([hidden])) .landing {
   width: 100%;
   border-radius: var(--radius);
 }
-/* På mobil kommer eksemplene før bildet: de er grunnen til å lese videre. */
-.l-tekst-forst .l-bilde {
-  order: 1;
+/* Filmen av en runde. Står stille med plakaten til den er på skjermen. */
+.l-film {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  background: var(--kull);
 }
 .l-tekst {
   display: flex;
@@ -409,9 +411,6 @@ body:has(.kjop-fast:not([hidden])) .landing {
     grid-template-columns: 1fr 1fr;
     gap: 56px;
     align-items: center;
-  }
-  .l-tekst-forst .l-bilde {
-    order: 0;
   }
   .l-snudd .l-bilde {
     order: 2;

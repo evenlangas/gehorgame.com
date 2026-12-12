@@ -25,6 +25,20 @@ for (const el of document.querySelectorAll('[data-butikk]')) {
   el.replaceWith(a)
 }
 
+// Filmen starter når den er på skjermen og stopper når den ikke er det. Den som har
+// bedt om mindre bevegelse, eller en mobil som ikke vil spille av selv, får knappene.
+const film = document.querySelector('[data-film]')
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  film.controls = false
+  new IntersectionObserver(
+    ([e]) => {
+      if (e.isIntersecting) film.play().catch(() => (film.controls = true))
+      else film.pause()
+    },
+    { threshold: 0.35 },
+  ).observe(film)
+}
+
 const kjop = [...document.querySelectorAll('[data-kjop]')]
 const fast = document.querySelector('[data-kjop-fast]')
 

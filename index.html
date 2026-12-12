@@ -64,16 +64,24 @@
         </div>
       </section>
 
-      <!-- 2. Skjønner jeg spillet? Ett eksempel med fasit, og ett å gjette på. -->
-      <section class="l-del l-to l-tekst-forst">
-        <img
-          class="l-bilde"
-          src="bilder/brikken.webp"
-          width="1100"
-          height="1100"
-          loading="lazy"
-          alt="En hånd legger en rød brikke på en rute på poengbrettet"
-        />
+      <!-- 2. Skjønner jeg spillet? En lydløs film av en runde, ett eksempel med fasit,
+           og ett å gjette på. Filmen hentes og starter først når den er på skjermen. -->
+      <section class="l-del l-to">
+        <video
+          class="l-bilde l-film"
+          data-film
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          poster="bilder/film-plakat.webp"
+          width="1080"
+          height="1350"
+          aria-label="En runde Gehør uten lyd: «Ring of Fire» med Johnny Cash spilles. Cash betyr penger, så sangen hører til kategorien Penger. Laget roper «Rød!» og legger en rød brikke på ruta for tre poeng."
+        >
+          <source src="bilder/film.mp4" type="video/mp4" />
+        </video>
         <div class="l-tekst">
           <h2>Skjønner du koblingen?</h2>
           <div class="l-eks">

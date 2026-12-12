@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gehør – filmen</title>
+    <!-- Kilden til filmen på sida. Tegnes bilde for bilde av lag-film.mjs, som kaller
+         sett(t) med tida i sekunder. Åpnes fila i nettleseren, spilles filmen av seg selv. -->
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      html, body { margin: 0; background: #000; overflow: hidden; }
+      body::after { display: none; }
+      #scene { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--blekk); }
+      .lag { position: absolute; inset: 0; opacity: 0; }
+      .lag > img.foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+      .skygge { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 26%, rgba(10,10,10,0) 52%); }
+      .tekst { position: absolute; left: 64px; right: 64px; font: 800 82px/1.08 var(--wide); letter-spacing: -0.01em; color: var(--aksent); }
+      .nede { bottom: 84px; }
+      .oppe { top: 64px; }
+      .liten { font-size: 60px; }
+      /* Sangen som spilles. */
+      .sang { position: absolute; left: 64px; display: flex; align-items: center; gap: 22px; padding: 18px 30px 18px 24px;
+        border: 2px solid var(--strek); border-radius: 26px; background: rgba(30,30,30,.92); font: 600 40px/1.1 var(--display); color: var(--kritt); white-space: nowrap; }
+      .sang small { font-weight: 400; font-size: 34px; color: var(--damp); }
+      .sang b { font-weight: inherit; display: inline-block; }
+      .takt { display: flex; align-items: flex-end; gap: 6px; height: 46px; }
+      .takt i { width: 8px; border-radius: 4px; background: var(--aksent); }
+      /* Brettet med planken, som i designet. */
+      #brett { position: absolute; left: 60px; top: 320px; width: 960px; }
+      #brett > img { display: block; width: 960px; max-width: none; border-radius: 12px; }
+      #brett > img.planke { position: absolute; left: 38.9px; top: 38.9px; width: 882.2px; filter: drop-shadow(0 10px 18px rgba(0,0,0,.55)); }
+      #sok { position: absolute; top: 226px; width: 214px; height: 84px; margin-left: -107px; border: 5px solid var(--aksent); border-radius: 18px; opacity: 0; }
+      #glod { position: absolute; left: 495.4px; top: 747.4px; width: 197.2px; height: 172.3px; border-radius: 20px; box-shadow: 0 0 0 6px var(--aksent), 0 0 60px 10px rgba(255,225,74,.55); opacity: 0; }
+      #lik { position: absolute; right: 48px; top: 198px; padding: 16px 22px; border-radius: 22px; background: var(--aksent); color: var(--blekk); font: 800 33px/1 var(--wide); white-space: nowrap; opacity: 0; }
+      #rop { position: absolute; left: 300px; top: 760px; padding: 26px 54px 30px; border-radius: 44px; background: #e3574a; color: var(--blekk); font: 800 120px/1 var(--wide); opacity: 0; box-shadow: 0 24px 50px rgba(0,0,0,.6); }
+      #rop::after { content: ''; position: absolute; left: 70px; bottom: -34px; border: 22px solid transparent; border-top-color: #e3574a; border-left-color: #e3574a; }
+      #pluss { position: absolute; left: 500px; top: 968px; padding: 14px 24px; border-radius: 20px; background: var(--aksent); color: var(--blekk); font: 800 44px/1 var(--wide); opacity: 0; white-space: nowrap; box-shadow: 0 12px 30px rgba(0,0,0,.6); }
+      /* Brikkene: vinylplater i lagfargen, som i designet. */
+      .brikke { position: absolute; width: 140px; height: 140px; margin: -70px 0 0 -70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px rgba(0,0,0,.5); opacity: 0; }
+      .pr { position: absolute; inset: 0; border-radius: 50%; background-image: conic-gradient(from 18deg, rgba(255,255,255,0) 0deg, rgba(255,255,255,.30) 26deg, rgba(255,255,255,0) 58deg, rgba(255,255,255,0) 180deg, rgba(255,255,255,.30) 206deg, rgba(255,255,255,0) 238deg, rgba(255,255,255,0) 360deg), linear-gradient(rgba(0,0,0,.42), rgba(0,0,0,.42)); }
+      .pr::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background-image: repeating-radial-gradient(circle at center, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.20) 2px 3px); mask-image: radial-gradient(circle closest-side, #000 0 68%, transparent 84%); }
+      .pe { position: relative; width: 38%; height: 38%; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 3px rgba(0,0,0,.4); }
+      .ph { width: 18%; height: 18%; border-radius: 50%; background: #131313; }
+      /* Slutten. */
+      #svart { position: absolute; inset: 0; background: #000; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="scene">
+      <div class="lag" id="hor">
+        <img class="foto" src="../bilder/hero.webp" style="object-position: 26% 50%" alt="" />
+        <div class="skygge"></div>
+        <div class="sang" style="bottom: 300px"><span class="takt"><i></i><i></i><i></i><i></i><i></i></span><span>«Ring of Fire» <small>Johnny Cash</small></span></div>
+        <div class="tekst nede">Hør sangen.</div>
+      </div>
+
+      <div class="lag" id="finn">
+        <div class="tekst oppe" id="t-finn">Finn koblingen.</div>
+        <div class="tekst oppe" id="t-rop">Rop lagfargen.</div>
+        <div class="tekst oppe" id="t-legg">Legg brikken.</div>
+        <div class="tekst oppe liten" id="t-poeng" style="top: 44px">Jo flere poeng, jo bedre gjemt.</div>
+        <div class="sang" id="sang2" style="top: 184px"><span class="takt"><i></i><i></i><i></i><i></i><i></i></span><span>«Ring of Fire» <small>Johnny <b id="cash">Cash</b></small></span></div>
+        <div id="lik">cash = penger</div>
+        <div id="brett">
+          <img src="brett.webp" alt="" />
+          <img class="planke" src="planke.webp" alt="" />
+          <div id="sok"></div>
+          <div id="glod"></div>
+          <div id="brikker"></div>
+        </div>
+        <div id="rop">RØD!</div>
+        <div id="pluss">3 poeng</div>
+      </div>
+
+      <div class="lag" id="legg">
+        <img class="foto" src="../bilder/brikken.webp" style="object-position: 40% 50%" alt="" />
+        <div class="skygge" style="transform: scaleY(-1)"></div>
+        <div class="tekst oppe">Legg brikken.</div>
+      </div>
+
+      <div class="lag" id="familie">
+        <img class="foto" src="../bilder/familien.webp" alt="" />
+        <div class="skygge"></div>
+        <div class="tekst nede liten">Til vennegjengen og familieselskapet.</div>
+      </div>
+
+      <div class="lag" id="slutt">
+        <img class="foto" src="../bilder/boksen.webp" style="object-position: 24% 50%" alt="" />
+        <div class="skygge"></div>
+        <div class="tekst nede liten">Musikkquiz<br />i en boks.</div>
+      </div>
+      <div id="svart"></div>
+    </div>
+
+    <script>
+      const LENGDE = 18
+      const $ = (id) => document.getElementById(id)
+      const kl = (x) => Math.max(0, Math.min(1, x))
+      // 0 før a, 1 etter b, myk i mellom.
+      const fra = (t, a, b) => { const x = kl((t - a) / (b - a)); return x * x * (3 - 2 * x) }
+      const ut = (x) => 1 - Math.pow(1 - x, 3)
+      // Sprett litt forbi og tilbake.
+      const sprett = (x) => { x = kl(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }
+      const inne = (t, a, b, f = 0.3) => Math.min(fra(t, a, a + f), 1 - fra(t, b - f, b))
+
+      // Rutene på brettet: midten av kolonne k (0–3) og rad r (0–4).
+      const S = 960 / 1120
+      const KX = [163, 428, 693, 958].map((x) => x * S)
+      const RY = [502, 737.5, 972.5, 1207, 1442].map((y) => y * S)
+      // Midten av kategoriene på planken.
+      const KAT = [250, 772, 1292, 1814].map((x) => 38.9 + x * (882.2 / 2060))
+
+      const FARGE = { rod: '#e3574a', gul: '#f2c94c', gronn: '#4cc38a', bla: '#3b82f0', lilla: '#e68fe8' }
+      // Brikkene som legges: [farge, kolonne, rad, tid].
+      const BRIKKER = [
+        ['rod', 2, 2, 9.3],
+        ['bla', 0, 0, 12.0],
+        ['gronn', 1, 1, 12.2],
+        ['lilla', 3, 0, 12.4],
+        ['gul', 0, 2, 12.6],
+        ['bla', 3, 2, 12.8],
+        ['gronn', 2, 0, 13.0],
+      ].map(([f, k, r, tid]) => {
+        const el = document.createElement('div')
+        el.className = 'brikke'
+        el.style.cssText = `left:${KX[k]}px;top:${RY[r]}px;background:${FARGE[f]}`
+        el.innerHTML = `<i class="pr"></i><i class="pe" style="background:${FARGE[f]}"><i class="ph"></i></i>`
+        $('brikker').append(el)
+        return { el, tid }
+      })
+
+      function zoom(id, t, a, b, fra0, til) {
+        const s = fra0 + (til - fra0) * kl((t - a) / (b - a))
+        $(id).querySelector('.foto').style.transform = `scale(${s})`
+      }
+      function takt(t) {
+        for (const stolper of document.querySelectorAll('.takt')) {
+          ;[...stolper.children].forEach((s, i) => {
+            s.style.height = 12 + 34 * Math.abs(Math.sin(t * (5.1 + i * 0.9) + i * 1.7)) + 'px'
+          })
+        }
+      }
+
+      function sett(t) {
+        takt(t)
+        // 1. Hør sangen.
+        $('hor').style.opacity = 1 - fra(t, 3.0, 3.4)
+        zoom('hor', t, 0, 3.4, 1.02, 1.12)
+        const inn1 = ut(fra(t, 0.15, 0.6))
+        $('hor').querySelector('.tekst').style.cssText = `opacity:${inn1};transform:translateY(${(1 - inn1) * 40}px)`
+        const inn1b = ut(fra(t, 0.5, 0.95))
+        $('hor').querySelector('.sang').style.opacity = inn1b
+        $('hor').querySelector('.sang').style.transform = `translateY(${(1 - inn1b) * 30}px)`
+
+        // 2. Finn koblingen, rop lagfargen, legg brikken – på brettet.
+        $('finn').style.opacity = Math.max(inne(t, 3.0, 10.7, 0.35), inne(t, 11.6, 13.9, 0.35))
+        const opp = ut(fra(t, 3.1, 3.9))
+        $('brett').style.transform = `translateY(${(1 - opp) * 120}px)`
+        $('t-finn').style.opacity = inne(t, 3.2, 8.0)
+        $('t-rop').style.opacity = inne(t, 8.0, 9.2, 0.2)
+        $('t-legg').style.opacity = inne(t, 9.2, 10.8, 0.2)
+        $('t-poeng').style.opacity = inne(t, 11.6, 14.0)
+        $('sang2').style.opacity = inne(t, 3.5, 10.8) * (t < 11 ? 1 : 0)
+        // Blikket går over kategoriene og stopper på Penger.
+        const hopp = [[4.1, 0], [4.6, 1], [5.1, 3], [5.6, 2]]
+        let x = KAT[0]
+        for (let i = 1; i < hopp.length; i++) x += (KAT[hopp[i][1]] - KAT[hopp[i - 1][1]]) * ut(fra(t, hopp[i][0], hopp[i][0] + 0.22))
+        const last = fra(t, 6.3, 6.6)
+        const sok = $('sok')
+        sok.style.left = x + 'px'
+        sok.style.opacity = fra(t, 3.9, 4.1) * (1 - fra(t, 10.4, 10.7)) * (t < 11 ? 1 : 0)
+        sok.style.background = `rgba(255,225,74,${0.22 * last})`
+        sok.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * fra(t, 6.3, 6.7))})`
+        // «Cash» lyser opp, og koblingen står ved siden av.
+        const c = fra(t, 5.75, 6.0)
+        $('cash').style.color = c > 0.5 ? '#ffe14a' : ''
+        $('cash').style.fontWeight = c > 0.5 ? 700 : ''
+        $('cash').style.transform = `scale(${1 + 0.25 * Math.sin(Math.PI * fra(t, 5.75, 6.25))})`
+        const l = fra(t, 6.0, 6.3)
+        $('lik').style.opacity = l * (1 - fra(t, 10.4, 10.7)) * (t < 11 ? 1 : 0)
+        $('lik').style.transform = `scale(${0.6 + 0.4 * sprett(l)})`
+        // Ruta lyser.
+        $('glod').style.opacity = fra(t, 6.8, 7.1) * (1 - fra(t, 9.5, 9.9)) * (0.75 + 0.25 * Math.sin(t * 9))
+        // Ropet.
+        const r = fra(t, 8.05, 8.4)
+        $('rop').style.opacity = Math.min(1, r * 3) * (1 - fra(t, 9.05, 9.25))
+        $('rop').style.transform = `rotate(-6deg) scale(${0.3 + 0.7 * sprett(r)})`
+        // Brikkene.
+        for (const b of BRIKKER) {
+          const p = kl((t - b.tid) / 0.42)
+          const fall = b === BRIKKER[0]
+          b.el.style.opacity = Math.min(1, p * 4)
+          b.el.style.transform = fall
+            ? `translateY(${(1 - ut(p)) * -220}px) scale(${1 + (1 - sprett(p)) * 1.1})`
+            : `scale(${0.4 + 0.6 * sprett(p)})`
+        }
+        const pl = fra(t, 9.6, 9.85)
+        $('pluss').style.opacity = pl * (1 - fra(t, 10.4, 10.7)) * (t < 11 ? 1 : 0)
+        $('pluss').style.transform = `translateY(${(1 - ut(pl)) * 40}px)`
+
+        // 3. Brikken på nært hold.
+        $('legg').style.opacity = inne(t, 10.4, 11.9, 0.3)
+        zoom('legg', t, 10.4, 11.9, 1.0, 1.08)
+        // 4. Familien.
+        $('familie').style.opacity = inne(t, 13.6, 15.7, 0.35)
+        zoom('familie', t, 13.6, 15.7, 1.0, 1.08)
+        // 5. Boksen.
+        $('slutt').style.opacity = fra(t, 15.4, 15.8)
+        zoom('slutt', t, 15.4, LENGDE, 1.12, 1.02)
+        // Svart i skjøten, så filmen kan gå i løkke.
+        $('svart').style.opacity = Math.max(1 - fra(t, 0, 0.25), fra(t, LENGDE - 0.3, LENGDE - 0.02))
+      }
+
+      sett(0)
+      // Uten lag-film.mjs: spill av i nettleseren.
+      if (!navigator.webdriver) {
+        const start = performance.now()
+        ;(function neste() { sett(((performance.now() - start) / 1000) % LENGDE); requestAnimationFrame(neste) })()
+      }
+    </script>
+  </body>
+</html>
