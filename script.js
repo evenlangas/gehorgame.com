@@ -1,5 +1,5 @@
-// Fyller inn kjøpet, selgeren og lenkene til appbutikkene fra oppsett.js. Uten
-// JavaScript står sida som den er, med «Send oss en e-post».
+// Fyller inn interessen, kjøpet, selgeren og lenkene til appbutikkene fra oppsett.js.
+// Uten JavaScript står sida som den er, med en knapp som åpner en ferdig utfylt e-post.
 
 const aapent = Boolean(SALG.pris && SALG.kjopUrl)
 
@@ -24,28 +24,55 @@ for (const el of document.querySelectorAll('[data-butikk]')) {
   a.append(...el.childNodes)
   el.replaceWith(a)
 }
-// «Appen kommer snart» står til begge butikkene har fått adresse.
-if (BUTIKKER.googlePlay && BUTIKKER.appStore) document.querySelector('[data-butikk-snart]').remove()
 
 const kjop = [...document.querySelectorAll('[data-kjop]')]
+const fast = document.querySelector('[data-kjop-fast]')
+
 if (aapent) {
   for (const k of kjop) {
     k.replaceChildren(lag('p', 'kjop-pris', SALG.pris), knapp())
     if (SALG.frakt) k.append(lag('p', 'kjop-frakt', SALG.frakt))
   }
-
-  // På mobil står pris og knapp fast nederst når ingen av kjøpene er på skjermen.
-  const fast = document.querySelector('[data-kjop-fast]')
   fast.replaceChildren(lag('span', 'kjop-fast-pris', SALG.pris), knapp())
-  fast.hidden = false
-  const synlig = new Map()
-  const io = new IntersectionObserver((es) => {
-    for (const e of es) synlig.set(e.target, e.isIntersecting)
-    const vis = ![...synlig.values()].some(Boolean)
-    fast.classList.toggle('vis', vis)
-    fast.inert = !vis
-  })
-  for (const k of kjop) io.observe(k)
+} else {
+  // Før salget åpner: den samme knappen som i toppen og nederst på sida.
+  fast.replaceChildren(document.querySelector('[data-interesse]').cloneNode(true))
+  if (INTERESSE.tally) tally(INTERESSE.tally)
+}
+
+// På mobil står knappen fast nederst når ingen av de andre er på skjermen.
+fast.hidden = false
+const synlig = new Map()
+const io = new IntersectionObserver((es) => {
+  for (const e of es) synlig.set(e.target, e.isIntersecting)
+  const vis = ![...synlig.values()].some(Boolean)
+  fast.classList.toggle('vis', vis)
+  fast.inert = !vis
+})
+for (const k of kjop) io.observe(k)
+
+// Knappene åpner skjemaet hos Tally i et vindu over sida. Skriptet til Tally hentes
+// først når noen trykker. Går det ikke, åpnes skjemaet som en vanlig side.
+function tally(id) {
+  const url = 'https://tally.so/r/' + id
+  let hentet
+  function aapne(e) {
+    e.preventDefault()
+    hentet ??= new Promise((ok, feil) => {
+      const s = lag('script')
+      s.src = 'https://tally.so/widgets/embed.js'
+      s.onload = ok
+      s.onerror = feil
+      document.head.append(s)
+    })
+    hentet
+      .then(() => window.Tally.openPopup(id, { layout: 'modal', width: 480, overlay: true, autoClose: 5000 }))
+      .catch(() => location.assign(url))
+  }
+  for (const a of document.querySelectorAll('[data-interesse]')) {
+    a.href = url
+    a.addEventListener('click', aapne)
+  }
 }
 
 if (SALG.selger) {

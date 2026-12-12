@@ -8,8 +8,8 @@ const APP = 'https://gehor-phi.vercel.app/'
 // aldri til serveren, verken her eller der.
 if (/^#(boks|brett)=/.test(location.hash)) location.replace(APP + location.hash)
 
-// Appen i butikkene. Merkene under overskrifta og navnene i bunnteksten er bare
-// tekst til adressene er satt. Da blir de lenker.
+// Appen i butikkene. Navnene i bunnteksten er bare tekst til adressene er satt. Da
+// blir de lenker.
 //
 //   googlePlay: 'https://play.google.com/store/apps/details?id=…'
 //   appStore:   'https://apps.apple.com/app/…'
@@ -18,8 +18,18 @@ const BUTIKKER = {
   appStore: null,
 }
 
+// Interessen før salget åpner. Knappen «Få earlybird-rabatt» åpner skjemaet hos
+// Tally i et vindu over sida. tally er ID-en til skjemaet: det som står etter
+// tally.so/r/ i adressen til skjemaet. Uten den åpner knappen en ferdig utfylt
+// e-post (adressen står i index.html). Ingenting lastes fra Tally før noen trykker.
+//
+//   tally: 'wABC12'
+const INTERESSE = {
+  tally: null,
+}
+
 // Salget. Kjøpsknappen vises først når både pris og kjopUrl er satt. Fram til da
-// kan folk melde interesse på e-post (adressen står i index.html). Før salget åpner
+// kan folk melde interesse. Før salget åpner
 // skal også selger og vilkarUrl fylles ut: en nettbutikk må si hvem som selger og
 // hvilke vilkår som gjelder.
 //

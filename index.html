@@ -39,7 +39,7 @@
         </span>
       </header>
 
-      <!-- 1. Toppen: hva det er, og kjøp, uten å rulle. -->
+      <!-- 1. Toppen: hva det er, og knappen, uten å rulle. -->
       <section class="l-hero">
         <img
           class="l-hero-bilde"
@@ -54,23 +54,18 @@
         <div class="l-hero-tekst">
           <h1>Hør sangen.<br />Finn koblingen.</h1>
           <p class="l-lead">Musikkquizen der svaret gjemmer seg i sangen.</p>
-          <!-- Tom til salget åpner. Da fyller script.js inn pris og kjøpsknapp. -->
-          <div class="kjop" data-kjop></div>
-          <p class="l-kort">2–5 lag · 10 planker · 200 sanger</p>
-          <!-- Appen i butikkene. Merkene blir lenker når adressene står i BUTIKKER i
-               oppsett.js. Fram til da står de dempet, med «Appen kommer snart». -->
-          <div class="l-app">
-            <p class="l-app-snart" data-butikk-snart>Appen kommer snart</p>
-            <div class="l-merker">
-              <span class="l-merke" data-butikk="appStore"><small>Last ned fra</small> App Store</span>
-              <span class="l-merke" data-butikk="googlePlay"><small>Tilgjengelig på</small> Google Play</span>
-            </div>
+          <!-- Før salget åpner: meld interesse. Når salget åpner, bytter script.js
+               dette med pris og kjøpsknapp. -->
+          <div class="kjop" data-kjop>
+            <a class="kjop-knapp" data-interesse href="mailto:even@evenlangas.no?subject=Earlybird-rabatt%20p%C3%A5%20Geh%C3%B8r&amp;body=Hei%21%0A%0AJeg%20vil%20gjerne%20ha%20beskjed%20og%20rabattkode%20n%C3%A5r%20Geh%C3%B8r%20kommer%20i%20salg.%0A%0AJeg%20vil%20ogs%C3%A5%20teste%20spillet%20f%C3%B8r%20det%20kommer%20i%20salg%3A%20ja%20/%20nei%0A">Få earlybird-rabatt</a>
+            <p class="kjop-frakt">Snart i salg. Meld interesse, så får du rabattkoden på e-post når salget åpner.</p>
           </div>
+          <p class="l-kort">2–5 lag · 10 planker · 200 sanger</p>
         </div>
       </section>
 
       <!-- 2. Skjønner jeg spillet? Ett eksempel med fasit, og ett å gjette på. -->
-      <section class="l-del l-to">
+      <section class="l-del l-to l-tekst-forst">
         <img
           class="l-bilde"
           src="bilder/brikken.webp"
@@ -152,10 +147,10 @@
           <div class="kjop" id="kjop" data-kjop>
             <p class="kjop-tittel">Vær blant de første</p>
             <p class="kjop-tekst">
-              Gehør er snart klart. Send oss en e-post, så sier vi fra når salget åpner. Skriv gjerne om du vil teste spillet
-              først.
+              Gehør er snart i salg. Meld interesse nå, så sender vi deg en rabattkode som gjelder de første dagene. Du
+              får én e-post fra oss, den dagen salget åpner.
             </p>
-            <a class="kjop-knapp" href="mailto:even@evenlangas.no?subject=Si%20fra%20n%C3%A5r%20Geh%C3%B8r%20er%20i%20salg&amp;body=Hei%21%0A%0AJeg%20vil%20gjerne%20f%C3%A5%20beskjed%20n%C3%A5r%20Geh%C3%B8r%20kommer%20i%20salg.%0A%0AJeg%20vil%20ogs%C3%A5%20teste%20spillet%20f%C3%B8r%20det%20kommer%20i%20salg%3A%20ja%20/%20nei%0A">Send oss en e-post</a>
+            <a class="kjop-knapp" data-interesse href="mailto:even@evenlangas.no?subject=Earlybird-rabatt%20p%C3%A5%20Geh%C3%B8r&amp;body=Hei%21%0A%0AJeg%20vil%20gjerne%20ha%20beskjed%20og%20rabattkode%20n%C3%A5r%20Geh%C3%B8r%20kommer%20i%20salg.%0A%0AJeg%20vil%20ogs%C3%A5%20teste%20spillet%20f%C3%B8r%20det%20kommer%20i%20salg%3A%20ja%20/%20nei%0A">Få earlybird-rabatt</a>
           </div>
         </div>
       </section>
@@ -173,7 +168,7 @@
       </footer>
     </main>
 
-    <!-- Pris og knapp fast nederst på mobil. Fylles inn når salget er åpent. -->
+    <!-- Knappen fast nederst på mobil: interessen før salget åpner, pris og kjøp etterpå. -->
     <div class="kjop-fast" data-kjop-fast hidden inert></div>
   </body>
 </html>

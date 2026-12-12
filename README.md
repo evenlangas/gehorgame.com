@@ -12,19 +12,33 @@ Sida er ren HTML, CSS og litt JavaScript. Det er ingen byggesteg: det som ligger
 | --- | --- |
 | `index.html` | Hele sida |
 | `style.css` | Utseendet: farger, skrifter og oppsett |
-| `oppsett.js` | Adressen til appen, og alt om salget |
-| `script.js` | Fyller inn kjøpet og selgeren fra `oppsett.js` |
+| `oppsett.js` | Adressen til appen, skjemaet for interesse, og alt om salget |
+| `script.js` | Fyller inn interessen, kjøpet og selgeren fra `oppsett.js` |
 | `404.html` | Vises når adressen ikke finnes |
 | `bilder/` | Bildene på sida, og `og.jpg` som vises når sida deles |
 | `fonts/` | Skriftene, med lisens i `fonts/LISENS.txt` |
 | `CNAME` | Domenet GitHub Pages skal svare på |
 | `.nojekyll` | Sier til GitHub Pages at filene skal ut som de er |
 
+## Før salget åpner: meld interesse
+
+Knappen «Få earlybird-rabatt» står i toppen, nederst på sida og fast nederst på
+skjermen på mobil. Den åpner skjemaet hos Tally i et vindu over sida når ID-en til
+skjemaet står i `INTERESSE` i `oppsett.js`:
+
+```js
+const INTERESSE = {
+  tally: 'wABC12', // det som står etter tally.so/r/ i adressen til skjemaet
+}
+```
+
+Uten ID-en åpner knappen en ferdig utfylt e-post. Adressen og teksten i e-posten står
+i `index.html`. Ingenting lastes fra Tally før noen trykker på knappen.
+
 ## Åpne salget
 
-Alt står i `oppsett.js`. Kjøpsknappen vises først når både `pris` og `kjopUrl` er
-satt. Fram til da står det «Vær blant de første» nederst på sida, med en knapp som
-åpner en ferdig utfylt e-post. Adressen og teksten i e-posten står i `index.html`.
+Resten står også i `oppsett.js`. Kjøpsknappen vises først når både `pris` og `kjopUrl`
+er satt, og tar da plassen til «Få earlybird-rabatt» alle tre stedene.
 
 ```js
 const SALG = {
@@ -45,9 +59,9 @@ Adressen gehorgame.com står på boksen, og QR-kodene i boksen er lenker hit med
 etter `#` (`…/#boks=…` og `…/#brett=…`). `oppsett.js` sender dem rett videre til
 appen. Koden står etter `#`, så den sendes aldri til noen server.
 
-Den som skriver inn adressen for hånd, finner merkene for App Store og Google Play
-under overskrifta, og «Har du boksen? Last ned appen» i bunnteksten. De er bare
-tekst til adressene står i `BUTIKKER` i `oppsett.js`. Da blir de lenker.
+Den som skriver inn adressen for hånd, finner «Har du boksen? Last ned appen» i
+bunnteksten. Navnene på butikkene er bare tekst til adressene står i `BUTIKKER` i
+`oppsett.js`. Da blir de lenker.
 
 Flytter appen, endres `APP` i `oppsett.js`.
 

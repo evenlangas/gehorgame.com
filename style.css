@@ -174,49 +174,6 @@ h1 {
   font: 500 0.95rem/1.3 var(--display);
 }
 
-/* Appen i butikkene: to merker side om side, slik butikkene selv viser dem. */
-.l-app {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 6px;
-}
-.l-app-snart {
-  color: var(--damp);
-  font: 500 0.8rem/1.3 var(--display);
-}
-.l-merker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.l-merke {
-  min-height: 48px;
-  min-width: 150px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 6px 16px;
-  border: 1px solid var(--damp);
-  border-radius: 10px;
-  background: #000;
-  color: #fff;
-  font: 600 1.05rem/1.15 var(--display);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.l-merke small {
-  font-weight: 500;
-  font-size: 0.68rem;
-}
-span.l-merke {
-  opacity: 0.55;
-}
-a.l-merke:focus-visible {
-  outline: 2px solid var(--aksent);
-  outline-offset: 3px;
-}
-
 /* Kjøpet: prisen stor, knappen flat og solgul som hovedknappene i appen. */
 .kjop {
   display: flex;
@@ -283,6 +240,14 @@ a.l-merke:focus-visible {
 .kjop-fast.vis {
   transform: none;
 }
+/* Før salget åpner står knappen alene og fyller bredden. */
+.kjop-fast .kjop-knapp:only-child {
+  flex: 1;
+}
+/* Plass til den faste knappen under bunnteksten. */
+body:has(.kjop-fast:not([hidden])) .landing {
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
 .kjop-fast-pris {
   font: 800 1.3rem/1 var(--wide);
 }
@@ -300,6 +265,10 @@ a.l-merke:focus-visible {
 .l-bilde {
   width: 100%;
   border-radius: var(--radius);
+}
+/* På mobil kommer eksemplene før bildet: de er grunnen til å lese videre. */
+.l-tekst-forst .l-bilde {
+  order: 1;
 }
 .l-tekst {
   display: flex;
@@ -441,6 +410,9 @@ a.l-merke:focus-visible {
     gap: 56px;
     align-items: center;
   }
+  .l-tekst-forst .l-bilde {
+    order: 0;
+  }
   .l-snudd .l-bilde {
     order: 2;
   }
@@ -453,5 +425,8 @@ a.l-merke:focus-visible {
   }
   .kjop-fast {
     display: none;
+  }
+  body:has(.kjop-fast:not([hidden])) .landing {
+    padding-bottom: 40px;
   }
 }
