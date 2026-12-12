@@ -8,6 +8,16 @@ const APP = 'https://gehor-phi.vercel.app/'
 // aldri til serveren, verken her eller der.
 if (/^#(boks|brett)=/.test(location.hash)) location.replace(APP + location.hash)
 
+// Appen i butikkene. «Last ned appen» viser bare navnene til adressene er satt. Da
+// blir de lenker.
+//
+//   googlePlay: 'https://play.google.com/store/apps/details?id=…'
+//   appStore:   'https://apps.apple.com/app/…'
+const BUTIKKER = {
+  googlePlay: null,
+  appStore: null,
+}
+
 // Salget. Kjøpsknappen vises først når både pris og kjopUrl er satt. Fram til da
 // kan folk melde interesse på e-post (adressen står i index.html). Før salget åpner
 // skal også selger og vilkarUrl fylles ut: en nettbutikk må si hvem som selger og

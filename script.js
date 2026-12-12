@@ -1,5 +1,5 @@
-// Fyller inn kjøpet, selgeren og lenkene til appen fra oppsett.js. Uten JavaScript
-// står sida som den er, med «Send oss en e-post».
+// Fyller inn kjøpet, selgeren og lenkene til appbutikkene fra oppsett.js. Uten
+// JavaScript står sida som den er, med «Send oss en e-post».
 
 const aapent = Boolean(SALG.pris && SALG.kjopUrl)
 
@@ -16,7 +16,13 @@ function knapp() {
   return a
 }
 
-for (const a of document.querySelectorAll('[data-app]')) a.href = APP
+for (const el of document.querySelectorAll('[data-butikk]')) {
+  const url = BUTIKKER[el.dataset.butikk]
+  if (!url) continue
+  const a = lag('a', '', el.textContent)
+  a.href = url
+  el.replaceWith(a)
+}
 
 const kjop = [...document.querySelectorAll('[data-kjop]')]
 if (aapent) {
