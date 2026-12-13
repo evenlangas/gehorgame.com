@@ -79,21 +79,15 @@
       #rop { top: 960px; padding: 26px 56px 32px; }
       #svar { top: 980px; padding: 26px 44px 32px; font-size: 96px; }
 
-      /* Koblingen: samme kort som eksemplene på sida. */
+      /* Koblingen: kortet med sangen og spørsmålet, i stilen til eksemplene på sida. */
       #kort { position: absolute; left: 64px; right: 64px; top: 300px; padding: 56px 56px 64px; border: 2px solid var(--strek); border-radius: 44px; background: var(--kull); }
-      #kort .om { display: flex; gap: 56px; white-space: nowrap; }
-      #kort .om small { display: block; font: 500 25px/1 var(--wide); letter-spacing: .16em; text-transform: uppercase; color: var(--damp); }
-      #kort .om b { margin-top: 16px; display: flex; align-items: center; gap: 18px; font: 600 54px/1.1 var(--display); color: var(--kritt); }
-      #kort .prikker { display: inline-flex; gap: 9px; }
-      #kort .prikker i { width: 26px; height: 26px; border-radius: 50%; background: var(--strek); }
-      #kort .prikker .pa { background: var(--aksent); }
-      #kort .tittel { margin-top: 56px; font: 700 112px/1.05 var(--display); color: var(--kritt); }
+      #kort .tittel { font: 700 112px/1.05 var(--display); color: var(--kritt); }
       #kort .artist { margin-top: 14px; font: 400 60px/1.1 var(--display); color: var(--damp); }
       #kort .spor { margin-top: 56px; font: 500 58px/1.2 var(--display); color: var(--kritt); opacity: 0; }
       #kort .spor b { color: var(--aksent); font-weight: 700; }
       #kort .svar { margin-top: 48px; font: 800 108px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); transform-origin: 0 50%; opacity: 0; }
-      /* Ekkoet rundt svaret: omriss i båndfargene som brer seg ut fra ordet, slik de gjør
-         rundt G-nøkkelen i den fulle logofilmen. */
+      /* Ekkoet rundt svaret: gule omriss som brer seg ut fra ordet, slik de gjør rundt
+         G-nøkkelen i logofilmen. */
       #ekko { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none; }
       /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
          og rolige. */
@@ -186,19 +180,15 @@
         <div class="tekst nede" id="t-hor">Hør sangen.</div>
       </div>
 
-      <!-- Finn koblingen: kategorien, vanskelighetsgraden og sangen, så spørsmålet og svaret. -->
+      <!-- Finn koblingen: sangen og artisten, så spørsmålet og svaret. -->
       <div class="lag" id="finn">
         <canvas class="band" id="band-finn" width="432" height="540"></canvas>
         <canvas class="korn ruglete" width="1080" height="1350"></canvas><canvas class="korn lyse" width="1080" height="1350"></canvas>
         <div class="tekst oppe" id="t-finn">Finn koblingen.</div>
         <div id="kort">
-          <div class="om">
-            <div><small>Kategori</small><b>Land</b></div>
-            <div><small>Vanskelighetsgrad</small><b><span class="prikker"><i class="pa"></i><i class="pa"></i><i class="pa"></i><i></i><i></i></span>3 av 5 poeng</b></div>
-          </div>
           <div class="tittel">«Down Under»</div>
           <div class="artist">Men at Work</div>
-          <div class="spor">Hva har denne<br />med <b>land</b> å gjøre?</div>
+          <div class="spor">Hvilket <b>land</b> skal vi<br />frem til?</div>
           <div class="svar">Australia</div>
         </div>
         <canvas id="ekko" width="1080" height="1350"></canvas>
@@ -437,7 +427,7 @@
       // strek langs omrisset, med innsiden visket ut, gir en tynn linje i avstanden. Ordet
       // spretter mens ekkoet starter, så ekkoet tegnes i samme forstørring k som ordet har,
       // rundt samme feste.
-      const EKKO = ['#c9f6ff', '#3f6df0', '#6f5cf2', '#f0503c', '#ffb347', '#52b83c']
+      const EKKO = '#ffe14a' // hovedfargen, som G-nøkkelen
       function ekko(t, k) {
         const x = $('ekko').getContext('2d'), e = t - (FINN[0] + 5) - 0.1
         x.setTransform(1, 0, 0, 1, 0, 0)
@@ -453,7 +443,7 @@
           if (b <= 0) continue
           const d = (7 + n * 10) * (0.12 + 0.88 * ut5(p)), tykk = 2.6 - p
           x.globalCompositeOperation = 'source-over'
-          x.strokeStyle = rgba(EKKO[n], 0.9 * (1 - p) ** 1.5)
+          x.strokeStyle = rgba(EKKO, 0.8 * (1 - p) ** 1.5)
           x.lineWidth = 2 * d + tykk
           x.strokeText(SVARET.tekst, SVARET.x, SVARET.y)
           x.globalCompositeOperation = 'destination-out'
@@ -533,7 +523,7 @@
           ring($(`lyd-ring-${n + 1}`), nr >= 0 ? (t - HOR[0] - PAUSE - nr * SLAG) / 0.95 : 0, ...LYD, 30, 170, 0.5)
         }
 
-        // 3. Finn koblingen: først teksten, så kortet med kategori, vanskelighetsgrad og sang.
+        // 3. Finn koblingen: først teksten, så kortet med sangen og artisten.
         // Så kommer spørsmålet, og til slutt svaret, med et ekko rundt. Lysbåndene ligger
         // dempet bak.
         $('finn').style.opacity = vises(t, FINN)
