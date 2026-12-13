@@ -4,17 +4,43 @@
 //   node film/lag-film.mjs
 //
 // Skriver bilder/film.mp4 og bilder/film-plakat.webp.
+//
+// Klippene i filmen er laget med KI og ligger i Gehør-repoet, i film/. Skriptet venter
+// å finne det repoet ved siden av dette. Ligger det et annet sted, si hvor:
+//
+//   GEHOR=/sti/til/gehor node film/lag-film.mjs
 import { createRequire } from 'node:module'
 import { spawn, execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
 const PLAKAT = 26.5 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
+
+// Klippene: kilden i Gehør-repoet, og hvordan den klippes til 1080 × 1350 uten lyd.
+// «hor» er de første 3,6 sekundene, med et utsnitt som flytter seg litt mot venstre.
+// «legg» er fra 0,3 til 7,4 sekunder, før hånda går tilbake til haugen.
+const gehor = resolve(process.env.GEHOR || join(rot, '../gehor'))
+const KLIPP = {
+  hor: { kilde: 'vennegjengen.mp4', inn: ['-t', '3.6'], crf: '19',
+    vf: "crop=576:720:'150-60*clip((t-1.2)/0.8,0,1)':0,scale=1080:1350:flags=lanczos,unsharp=5:5:0.5" },
+  legg: { kilde: 'handa-legger-brikken.mp4', inn: ['-ss', '0.3', '-t', '7.1'], crf: '20',
+    vf: 'scale=1080:1920:flags=lanczos,crop=1080:1350:0:420,unsharp=5:5:0.5' },
+}
+mkdirSync(join(rot, 'film/klipp'), { recursive: true })
+for (const [navn, k] of Object.entries(KLIPP)) {
+  const kilde = join(gehor, 'film', k.kilde)
+  if (!existsSync(kilde)) {
+    console.error(`Finner ikke ${kilde}. Klippene ligger i Gehør-repoet. Sett GEHOR til mappa det ligger i.`)
+    process.exit(1)
+  }
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...k.inn, '-i', kilde, '-an', '-vf', k.vf, '-c:v', 'libx264', '-preset', 'slow',
+    '-crf', k.crf, '-pix_fmt', 'yuv420p', '-movflags', '+faststart', join(rot, `film/klipp/${navn}.mp4`)])
+}
 
 const tjener = spawn('python3', ['-m', 'http.server', '8177', '--bind', '127.0.0.1'], { cwd: rot, stdio: 'ignore' })
 const ut = mkdtempSync(join(tmpdir(), 'gehor-film-'))
@@ -23,9 +49,9 @@ try {
   const nettleser = await chromium.launch()
   const side = await nettleser.newPage({ viewport: { width: 1080, height: 1350 } })
   // Klippene i filmen gis til sida som stillbilder, så hvert bilde i filmen blir riktig.
-  for (const navn of ['hor', 'legg']) {
+  for (const navn of Object.keys(KLIPP)) {
     mkdirSync(join(ut, 'klipp', navn), { recursive: true })
-    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(rot, `film/${navn}.mp4`), '-vf', `fps=${FPS}`, '-start_number', '0',
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(rot, `film/klipp/${navn}.mp4`), '-vf', `fps=${FPS}`, '-start_number', '0',
       '-q:v', '2', join(ut, 'klipp', navn, '%04d.jpg')])
   }
   await side.route('**/film/klipp/**/*.jpg', (r) => r.fulfill({ path: join(ut, 'klipp', ...r.request().url().split('/').slice(-2)) }))

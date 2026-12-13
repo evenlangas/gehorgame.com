@@ -137,7 +137,7 @@
       <!-- Rop lagfargen, si svaret, legg brikken: klippet av hånda som legger den røde
            brikken på Land 3. Det står stille på første bilde til ropet og svaret er sagt. -->
       <div class="lag" id="legg">
-        <video class="foto" id="legg-klipp" src="legg.mp4" muted playsinline preload="auto"></video>
+        <video class="foto" id="legg-klipp" src="klipp/legg.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="legg-bilde" alt="" hidden />
         <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-rop">Rop lagfargen.</div>
@@ -150,7 +150,7 @@
       <!-- Hør sangen: klippet av vennegjengen. lag-film.mjs gir klippene bilde for bilde; i
            nettleseren spilles de av. -->
       <div class="lag" id="hor">
-        <video class="foto" id="hor-klipp" src="hor.mp4" muted playsinline preload="auto"></video>
+        <video class="foto" id="hor-klipp" src="klipp/hor.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="hor-bilde" alt="" hidden />
         <div class="skygge"></div>
         <div class="sang" style="bottom: 216px"><span class="takt"><i></i><i></i><i></i><i></i><i></i></span><span>«Down Under» <small>Men at Work</small></span></div>
@@ -245,7 +245,8 @@
         $('kamera').style.transform = `translate(${x}px, ${y}px) scale(${s})`
       }
 
-      // Klippene: «hor» i «Hør sangen» og «legg» i «Legg brikken». Med BILDER (satt av
+      // Klippene: «hor» i «Hør sangen» og «legg» i «Legg brikken». De ligger i film/klipp/,
+      // som lag-film.mjs lager av kildene i Gehør-repoet. Med BILDER (satt av
       // lag-film.mjs) vises ett stillbilde per bilde i filmen, og window.klar løses når det
       // er tegnet. Ellers vises klippet i nettleseren. kt er tida i klippet.
       const KLIPP_FPS = 30, KLIPP_BILDER = { hor: 108, legg: 214 }

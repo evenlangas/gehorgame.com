@@ -94,18 +94,23 @@ over i hverandre på et slag, og tekst, kort og bobler spretter inn på et slag.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
-appen. To klipp er laget med KI: vennegjengen i «Hør sangen», `film/hor.mp4`, og
-hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det siste står stille
+appen. To klipp er laget med KI: vennegjengen i «Hør sangen», og hånda som legger
+den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
+(`evenlangas/gehor`, mappa `film/`). Det siste står stille
 på første bilde mens laget roper fargen og sier svaret, og går så i halvannen ganger
 fart. Til slutt spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og flyter
 rolig, uten takt. De er tegnet som lysbåndene i designet. Filmen hentes først når den
 er på skjermen.
-Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
-slik (krever Playwright med Chromium, og ffmpeg):
+Åpne `film/film.html` via den lokale tjeneren for å se den (klippene vises først
+når skriptet har kjørt én gang), og lag fila på nytt
+slik (krever Playwright med Chromium, og ffmpeg). Skriptet henter klippene fra
+Gehør-repoet, som det venter å finne ved siden av dette, og klipper dem til i
+`film/klipp/`. Den mappa sjekkes ikke inn.
 
 ```bash
 node film/lag-film.mjs
+GEHOR=/sti/til/gehor node film/lag-film.mjs   # hvis Gehør-repoet ligger et annet sted
 ```
 
 ## Bildene
