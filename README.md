@@ -93,7 +93,9 @@ finnes, laget roper fargen, sier svaret og legger brikken. Hver tekst står i mi
 fra designet og en planke tegnet etter designet lagt på et bord med brikkene og en
 mobil med appen. To klipp er laget med KI: vennegjengen i «Hør sangen»,
 `film/hor.mp4`, og hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det
-siste står stille på første bilde mens laget roper fargen og sier svaret. Filmen
+siste står stille på første bilde mens laget roper fargen og sier svaret, og går så
+i halvannen ganger fart. Til slutt kommer fem linjer om spillet opp, én om gangen,
+over lysbånd som flyter sakte rundt. De er tegnet som lysbåndene i designet. Filmen
 hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
 slik (krever Playwright med Chromium, og ffmpeg):
