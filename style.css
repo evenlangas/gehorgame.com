@@ -291,7 +291,7 @@ body:has(.kjop-fast:not([hidden])) .landing {
 /* Sangen som spilles: G-nøkkelen fra logoen vokser ut fra kula i én strek, ensfarget
    gul, slår når den er ferdig, og trekkes tilbake samme vei til kula, som blir stående.
    Tegningen er som i starten av logofilmen. Én runde
-   er fire sekunder, åtte slag i filmens takt. Tittelen og artisten står ved siden av,
+   er tre sekunder, seks slag i filmens takt. Tittelen og artisten står ved siden av,
    mindre enn overskriften. Den som har bedt om mindre bevegelse, får nøkkelen ferdig
    tegnet og stille (script.js). */
 .l-gjett-sang {
