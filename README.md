@@ -83,6 +83,12 @@ GitHub Pages publiserer `main` hver gang noe endres. Oppsettet står under
 Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringer, og
 `www` med en CNAME til `evenlangas.github.io`.
 
+GitHub Pages lar nettlesere gjemme filene i ti minutter. For at ingen skal få ny
+`index.html` med gammel stil eller gammelt skript, har lenkene til `style.css`,
+`oppsett.js` og `script.js` et versjonsnummer (`?v=…`) i `index.html` og `404.html`.
+Endres noen av de filene, må nummeret endres i samme commit, for eksempel til dato og
+klokkeslett.
+
 ## Filmen
 
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
