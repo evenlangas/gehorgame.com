@@ -287,17 +287,37 @@ body:has(.kjop-fast:not([hidden])) .landing {
   gap: 10px;
   margin: 6px 0 4px;
 }
+/* Sangen som spilles, som i en spiller: stolper i solgult, tittelen og artisten under.
+   Mindre enn overskriften. Stolpene står stille, som resten av sida. */
 .l-gjett-sang {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font: 700 clamp(2rem, 8.5vw, 2.8rem)/1.02 var(--display);
-  letter-spacing: -0.01em;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: center;
 }
-.l-gjett-sang span {
+.l-gjett-takt {
+  grid-row: span 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 34px;
+}
+.l-gjett-takt i {
+  width: 6px;
+  border-radius: 3px;
+  background: var(--aksent);
+}
+.l-gjett-takt i:nth-child(1) { height: 45%; }
+.l-gjett-takt i:nth-child(2) { height: 100%; }
+.l-gjett-takt i:nth-child(3) { height: 65%; }
+.l-gjett-takt i:nth-child(4) { height: 30%; }
+.l-gjett-sang b {
+  font: 600 1.25rem/1.15 var(--display);
+}
+.l-gjett-sang > span:last-child {
   color: var(--damp);
-  font: 400 1.2rem/1.2 var(--display);
-  letter-spacing: 0;
+  font: 400 1.05rem/1.2 var(--display);
 }
 .l-gjett-spor {
   margin-top: 6px;
