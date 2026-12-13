@@ -68,11 +68,18 @@
       #svar { top: 1010px; padding: 26px 44px 32px; font-size: 96px; }
 
       /* Koblingen: samme kort som eksemplene på sida. */
-      #kort { position: absolute; left: 64px; right: 64px; top: 440px; padding: 60px 56px 64px; border: 2px solid var(--strek); border-radius: 44px; background: var(--kull); }
-      #kort .kat { font: 500 32px/1 var(--wide); letter-spacing: .16em; text-transform: uppercase; color: var(--damp); }
-      #kort .tittel { margin-top: 44px; font: 700 112px/1.05 var(--display); color: var(--kritt); }
+      #kort { position: absolute; left: 64px; right: 64px; top: 300px; padding: 56px 56px 64px; border: 2px solid var(--strek); border-radius: 44px; background: var(--kull); }
+      #kort .om { display: flex; gap: 56px; white-space: nowrap; }
+      #kort .om small { display: block; font: 500 25px/1 var(--wide); letter-spacing: .16em; text-transform: uppercase; color: var(--damp); }
+      #kort .om b { margin-top: 16px; display: flex; align-items: center; gap: 18px; font: 600 54px/1.1 var(--display); color: var(--kritt); }
+      #kort .prikker { display: inline-flex; gap: 9px; }
+      #kort .prikker i { width: 26px; height: 26px; border-radius: 50%; background: var(--strek); }
+      #kort .prikker .pa { background: var(--aksent); }
+      #kort .tittel { margin-top: 56px; font: 700 112px/1.05 var(--display); color: var(--kritt); }
       #kort .artist { margin-top: 14px; font: 400 60px/1.1 var(--display); color: var(--damp); }
-      #kort .svar { margin-top: 64px; font: 800 104px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); transform-origin: 0 50%; opacity: 0; }
+      #kort .spor { margin-top: 56px; font: 500 58px/1.2 var(--display); color: var(--kritt); opacity: 0; }
+      #kort .spor b { color: var(--aksent); font-weight: 700; }
+      #kort .svar { margin-top: 48px; font: 800 108px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); transform-origin: 0 50%; opacity: 0; }
       #svart { position: absolute; inset: 0; background: #000; opacity: 0; }
     </style>
   </head>
@@ -131,14 +138,18 @@
         <div class="tekst nede">Hør sangen.</div>
       </div>
 
-      <!-- Finn koblingen: sangen og kategorien, så svaret. -->
+      <!-- Finn koblingen: kategorien, vanskelighetsgraden og sangen, så spørsmålet og svaret. -->
       <div class="lag" id="finn">
         <div class="tekst oppe">Finn koblingen.</div>
         <div id="kort">
-          <div class="kat">Land · 4 poeng</div>
+          <div class="om">
+            <div><small>Kategori</small><b>Land</b></div>
+            <div><small>Vanskelighetsgrad</small><b><span class="prikker"><i class="pa"></i><i class="pa"></i><i class="pa"></i><i class="pa"></i><i></i></span>4 av 5 poeng</b></div>
+          </div>
           <div class="tittel">«Down Under»</div>
           <div class="artist">Men at Work</div>
-          <div class="svar">= Australia</div>
+          <div class="spor">Hva har denne<br />med <b>land</b> å gjøre?</div>
+          <div class="svar">Australia</div>
         </div>
       </div>
 
@@ -152,7 +163,7 @@
 
     <script>
       // Delene i filmen: [start, slutt]. Hver har én tekst, som står i minst 2,5 sekunder.
-      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 11.4], ROP = [11.2, 13.9], SVAR = [13.9, 16.5], LEGG = [16.5, 19.7], SLUTT = [19.5, 22.5]
+      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 22.3], SLUTT = [22.1, 25.1]
       const LENGDE = SLUTT[1]
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
@@ -255,9 +266,14 @@
           s.style.height = (0.26 + 0.74 * Math.abs(Math.sin(t * (5.1 + i * 0.9) + i * 1.7))) * 100 + '%'
         }
 
-        // 3. Finn koblingen: kortet med sangen står stille, og svaret kommer etter en stund.
+        // 3. Finn koblingen: kortet med kategori, vanskelighetsgrad og sang står stille. Så
+        // kommer spørsmålet, og til slutt svaret.
         $('finn').style.opacity = inne(t, FINN[0], FINN[1])
-        const sv = fra(t, FINN[0] + 1.5, FINN[0] + 1.85)
+        const sp = fra(t, FINN[0] + 1.9, FINN[0] + 2.3)
+        const spor = document.querySelector('#kort .spor')
+        spor.style.opacity = sp
+        spor.style.transform = `translateY(${(1 - ut(sp)) * 24}px)`
+        const sv = fra(t, FINN[0] + 4.2, FINN[0] + 4.55)
         const svar = document.querySelector('#kort .svar')
         svar.style.opacity = Math.min(1, sv * 3)
         svar.style.transform = `scale(${0.7 + 0.3 * sprett(sv)})`
