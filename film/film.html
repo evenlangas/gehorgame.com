@@ -60,12 +60,13 @@
       .app-knapp { margin-top: auto; height: 56px; border-radius: 16px; background: var(--aksent); color: var(--blekk); display: flex; align-items: center; justify-content: center; font: 700 16px/1 var(--wide); }
       #trykk { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(255,255,255,.6); opacity: 0; }
 
+      #legg .foto { transform-origin: 25% 55%; }
       /* Ropet og svaret: én snakkeboble om gangen, i lagfargen, med spissen mot den røde haugen. */
       .boble { position: absolute; right: 56px; border-radius: 44px; background: #e3574a; color: var(--blekk); font: 800 132px/1 var(--wide); white-space: nowrap; opacity: 0;
         box-shadow: 0 24px 50px rgba(0,0,0,.6); transform-origin: 80% 100%; }
       .boble::after { content: ''; position: absolute; right: 96px; bottom: -40px; border: 24px solid transparent; border-top-color: #e3574a; border-right-color: #e3574a; }
-      #rop { top: 990px; padding: 26px 56px 32px; }
-      #svar { top: 1010px; padding: 26px 44px 32px; font-size: 96px; }
+      #rop { top: 960px; padding: 26px 56px 32px; }
+      #svar { top: 980px; padding: 26px 44px 32px; font-size: 96px; }
 
       /* Koblingen: samme kort som eksemplene på sida. */
       #kort { position: absolute; left: 64px; right: 64px; top: 300px; padding: 56px 56px 64px; border: 2px solid var(--strek); border-radius: 44px; background: var(--kull); }
@@ -85,7 +86,7 @@
   </head>
   <body>
     <div id="scene">
-      <!-- Bordet: «Velg en rute», og senere ropet, svaret og brikken. -->
+      <!-- Bordet: «Velg en rute». -->
       <div class="lag" id="bord">
         <div id="kamera">
           <img class="bordflate" src="bord.webp" alt="" />
@@ -121,6 +122,14 @@
         </div>
         <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-velg">Velg en rute.</div>
+      </div>
+
+      <!-- Rop lagfargen, si svaret, legg brikken: klippet av hånda som legger den røde
+           brikken på Land 3. Det står stille på første bilde til ropet og svaret er sagt. -->
+      <div class="lag" id="legg">
+        <video class="foto" id="legg-klipp" src="legg.mp4" muted playsinline preload="auto"></video>
+        <img class="foto" id="legg-bilde" alt="" hidden />
+        <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-rop">Rop lagfargen.</div>
         <div class="tekst oppe" id="t-svar">Si svaret.</div>
         <div class="tekst oppe" id="t-legg">Legg brikken.</div>
@@ -128,11 +137,11 @@
         <div class="boble" id="svar">Australia!</div>
       </div>
 
-      <!-- Hør sangen: klippet av vennegjengen. lag-film.mjs gir det bilde for bilde; i
-           nettleseren spilles det av. -->
+      <!-- Hør sangen: klippet av vennegjengen. lag-film.mjs gir klippene bilde for bilde; i
+           nettleseren spilles de av. -->
       <div class="lag" id="hor">
-        <video class="foto" id="klipp" src="hor.mp4" muted playsinline preload="auto"></video>
-        <img class="foto" id="klipp-bilde" alt="" hidden />
+        <video class="foto" id="hor-klipp" src="hor.mp4" muted playsinline preload="auto"></video>
+        <img class="foto" id="hor-bilde" alt="" hidden />
         <div class="skygge"></div>
         <div class="sang" style="bottom: 216px"><span class="takt"><i></i><i></i><i></i><i></i><i></i></span><span>«Down Under» <small>Men at Work</small></span></div>
         <div class="tekst nede">Hør sangen.</div>
@@ -163,7 +172,7 @@
 
     <script>
       // Delene i filmen: [start, slutt]. Hver har én tekst, som står i minst 2,5 sekunder.
-      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 22.3], SLUTT = [22.1, 25.1]
+      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 23.5], SLUTT = [23.3, 26.3]
       const LENGDE = SLUTT[1]
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
@@ -173,11 +182,6 @@
       // Sprett litt forbi og tilbake.
       const sprett = (x) => { x = kl(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }
       const inne = (t, a, b, f = 0.3) => Math.min(fra(t, a, a + f), 1 - fra(t, b - f, b))
-
-      // Rutene på brettet på bordet: midten av kolonne k (0–3) og rad r (0–4).
-      const S = 600 / 1120
-      const KX = [163, 428, 693, 958].map((x) => 50 + x * S)
-      const RY = [502, 737.5, 972.5, 1207, 1442].map((y) => 372 + y * S)
 
       const FARGE = { rod: '#e3574a', gul: '#f2c94c', gronn: '#4cc38a', bla: '#3b82f0', lilla: '#e68fe8' }
       function brikke(farge, x, y) {
@@ -192,10 +196,8 @@
       for (const [f, x, y] of [
         ['bla', 60, 1296], ['bla', 110, 1268], ['gronn', 214, 1300], ['gronn', 268, 1272],
         ['gul', 372, 1298], ['gul', 426, 1270],
-        ['rod', 556, 1296], ['rod', 628, 1304],
+        ['rod', 556, 1296], ['rod', 628, 1304], ['rod', 594, 1268],
       ]) brikke(f, x, y)
-      // Brikken som legges: fra den røde haugen til Land, 3 poeng.
-      const ROD = { el: brikke('rod', 594, 1268), x: 594, y: 1268, tx: KX[0], ty: RY[2] }
 
       // Rutene i appen.
       for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) {
@@ -210,44 +212,52 @@
       // Kameraet: [forstørring, x, y], der bildet = bordet × forstørring + (x, y).
       const HELE = [1, 0, 0]
       const MOBIL = [1.5, 540 - 868 * 1.5, 770 - 770 * 1.5]
-      const BRETT = [1.3, 130 * 1.3, -290 * 1.3]
       function kamera(a, b, p) {
         const [s, x, y] = a.map((v, i) => v + (b[i] - v) * p)
         $('kamera').style.transform = `translate(${x}px, ${y}px) scale(${s})`
       }
 
-      // Klippet i «Hør sangen». Med BILDER (satt av lag-film.mjs) vises ett stillbilde per
-      // bilde i filmen, og window.klar løses når det er tegnet. Ellers spilles klippet av.
-      const KLIPP_FPS = 30, KLIPP_BILDER = 108
+      // Klippene: «hor» i «Hør sangen» og «legg» i «Legg brikken». Med BILDER (satt av
+      // lag-film.mjs) vises ett stillbilde per bilde i filmen, og window.klar løses når det
+      // er tegnet. Ellers vises klippet i nettleseren. kt er tida i klippet.
+      const KLIPP_FPS = 30, KLIPP_BILDER = { hor: 108, legg: 214 }
       window.klar = Promise.resolve()
-      function klipp(kt) {
-        const v = $('klipp'), b = $('klipp-bilde')
+      function klipp(navn, kt, synlig) {
+        const v = $(navn + '-klipp'), b = $(navn + '-bilde')
         if (window.BILDER) {
           v.hidden = true
           b.hidden = false
-          const nr = Math.max(0, Math.min(KLIPP_BILDER - 1, Math.round(kt * KLIPP_FPS)))
-          const src = `klipp/${String(nr).padStart(4, '0')}.jpg`
+          const nr = Math.max(0, Math.min(KLIPP_BILDER[navn] - 1, Math.round(kt * KLIPP_FPS)))
+          const src = `klipp/${navn}/${String(nr).padStart(4, '0')}.jpg`
           if (b.dataset.src !== src) {
             b.dataset.src = src
             b.src = src
-            window.klar = b.decode()
+            window.klar = Promise.all([window.klar, b.decode()])
           }
-        } else if (kt < 0 || kt > 3.5) {
-          v.pause()
-        } else {
-          if (Math.abs(v.currentTime - kt) > 0.3) v.currentTime = kt
-          v.play().catch(() => {})
+        } else if (synlig && Math.abs(v.currentTime - kt) > 0.04) {
+          v.currentTime = kt
         }
+      }
+      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Hånda henter brikken og
+      // legger den litt raskere enn i klippet, og hviler kortere på ruta.
+      const LEGG_STILLE = 0.2
+      const LEGG_TID = [[0, 0.35], [2.7, 4.4], [3.2, 6.1], [3.9, 7.0]]
+      function leggTid(u) {
+        if (u <= 0) return LEGG_STILLE
+        for (let i = 1; i < LEGG_TID.length; i++) {
+          const [u0, k0] = LEGG_TID[i - 1], [u1, k1] = LEGG_TID[i]
+          if (u <= u1) return k0 + ((k1 - k0) * (u - u0)) / (u1 - u0)
+        }
+        return LEGG_TID.at(-1)[1]
       }
 
       function sett(t) {
-        // Bordet er framme to ganger: først for å velge rute, så for ropet, svaret og brikken.
-        $('bord').style.opacity = Math.max(inne(t, VELG[0], VELG[1]), inne(t, ROP[0], LEGG[1], 0.35))
+        window.klar = Promise.resolve()
+        $('bord').style.opacity = inne(t, VELG[0], VELG[1])
 
         // 1. Velg en rute: hele bordet, så inn på mobilen, og ett trykk på Land, 3 poeng.
         $('t-velg').style.opacity = t < HOR[1] ? fra(t, 0.2, 0.5) : 0
-        if (t < HOR[1]) kamera(HELE, MOBIL, fra(t, 1.3, 2.2))
-        else kamera(BRETT, BRETT, 0)
+        kamera(HELE, MOBIL, fra(t, 1.3, 2.2))
         const valgt = $('app-valgt')
         const tr = fra(t, 2.6, 2.85)
         $('trykk').style.left = valgt.offsetLeft + valgt.offsetWidth / 2 + 'px'
@@ -260,7 +270,7 @@
 
         // 2. Hør sangen: klippet, med sangen som tekst.
         $('hor').style.opacity = inne(t, HOR[0], HOR[1])
-        klipp(t - HOR[0])
+        klipp('hor', t - HOR[0], t >= HOR[0] && t <= HOR[1])
         for (const s of document.querySelectorAll('.takt i')) {
           const i = [...s.parentElement.children].indexOf(s)
           s.style.height = (0.26 + 0.74 * Math.abs(Math.sin(t * (5.1 + i * 0.9) + i * 1.7))) * 100 + '%'
@@ -278,7 +288,13 @@
         svar.style.opacity = Math.min(1, sv * 3)
         svar.style.transform = `scale(${0.7 + 0.3 * sprett(sv)})`
 
-        // 4. Rop lagfargen. 5. Si svaret. Én boble om gangen, fra den røde haugen.
+        // 4. Rop lagfargen. 5. Si svaret. Én boble om gangen, fra den røde haugen. Bordet i
+        // klippet står stille bak, og kommer sakte nærmere.
+        $('legg').style.opacity = inne(t, ROP[0], LEGG[1], 0.35)
+        klipp('legg', leggTid(t - LEGG[0]), t >= ROP[0] && t <= LEGG[1])
+        const zoom = `scale(${1 + 0.05 * kl((t - ROP[0]) / (LEGG[1] - ROP[0]))})`
+        $('legg-klipp').style.transform = zoom
+        $('legg-bilde').style.transform = zoom
         $('t-rop').style.opacity = inne(t, ROP[0], ROP[1], 0.2)
         $('t-svar').style.opacity = inne(t, SVAR[0], SVAR[1], 0.2)
         const r = fra(t, ROP[0] + 0.5, ROP[0] + 0.85)
@@ -288,14 +304,8 @@
         $('svar').style.opacity = Math.min(1, s * 3) * (1 - fra(t, LEGG[0] - 0.15, LEGG[0] + 0.05))
         $('svar').style.transform = `rotate(2deg) scale(${0.3 + 0.7 * sprett(s)})`
 
-        // 6. Legg brikken: den løftes fra den røde haugen og legges på ruta.
+        // 6. Legg brikken: hånda i klippet henter en rød brikke og legger den på Land 3.
         $('t-legg').style.opacity = inne(t, LEGG[0], LEGG[1], 0.2)
-        const p = fra(t, LEGG[0] + 0.6, LEGG[0] + 1.5)
-        const loft = Math.sin(Math.PI * p)
-        ROD.el.style.left = ROD.x + (ROD.tx - ROD.x) * p + 'px'
-        ROD.el.style.top = ROD.y + (ROD.ty - ROD.y) * p + 'px'
-        ROD.el.style.transform = `scale(${1 + 0.3 * loft})`
-        ROD.el.style.boxShadow = `0 ${5 + 24 * loft}px ${10 + 28 * loft}px rgba(0,0,0,${0.55 - 0.15 * loft})`
 
         // 7. Boksen.
         $('slutt').style.opacity = fra(t, SLUTT[0], SLUTT[0] + 0.4)

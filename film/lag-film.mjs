@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
-const PLAKAT = 21.6 // tida plakaten tas fra: brikken ligger på ruta
+const PLAKAT = 22.7 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 
 const tjener = spawn('python3', ['-m', 'http.server', '8177', '--bind', '127.0.0.1'], { cwd: rot, stdio: 'ignore' })
 const ut = mkdtempSync(join(tmpdir(), 'gehor-film-'))
@@ -22,11 +22,13 @@ try {
   await new Promise((r) => setTimeout(r, 800))
   const nettleser = await chromium.launch()
   const side = await nettleser.newPage({ viewport: { width: 1080, height: 1350 } })
-  // Klippet i filmen gis til sida som stillbilder, så hvert bilde i filmen blir riktig.
-  mkdirSync(join(ut, 'klipp'))
-  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(rot, 'film/hor.mp4'), '-vf', `fps=${FPS}`, '-start_number', '0',
-    '-q:v', '2', join(ut, 'klipp/%04d.jpg')])
-  await side.route('**/film/klipp/*.jpg', (r) => r.fulfill({ path: join(ut, 'klipp', r.request().url().split('/').pop()) }))
+  // Klippene i filmen gis til sida som stillbilder, så hvert bilde i filmen blir riktig.
+  for (const navn of ['hor', 'legg']) {
+    mkdirSync(join(ut, 'klipp', navn), { recursive: true })
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(rot, `film/${navn}.mp4`), '-vf', `fps=${FPS}`, '-start_number', '0',
+      '-q:v', '2', join(ut, 'klipp', navn, '%04d.jpg')])
+  }
+  await side.route('**/film/klipp/**/*.jpg', (r) => r.fulfill({ path: join(ut, 'klipp', ...r.request().url().split('/').slice(-2)) }))
   await side.addInitScript(() => { window.BILDER = true })
   await side.goto('http://127.0.0.1:8177/film/film.html')
   await side.evaluate(() => document.fonts.ready)
