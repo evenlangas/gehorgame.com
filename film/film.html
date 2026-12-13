@@ -11,7 +11,7 @@
       body::after { display: none; }
       #scene { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--blekk); }
       .lag { position: absolute; inset: 0; opacity: 0; }
-      .lag > img.foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+      .lag > .foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
       .skygge { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.92) 0%, rgba(10,10,10,.55) 26%, rgba(10,10,10,0) 52%); }
       .tekst { position: absolute; left: 64px; right: 64px; font: 800 82px/1.08 var(--wide); letter-spacing: -0.01em; color: var(--aksent); }
       .nede { bottom: 84px; }
@@ -137,7 +137,9 @@
       </div>
 
       <div class="lag" id="hor">
-        <img class="foto" src="../bilder/hero.webp" style="object-position: 26% 50%" alt="" />
+        <!-- Klippet av vennegjengen. lag-film.mjs gir det bilde for bilde; i nettleseren spilles det av. -->
+        <video class="foto" id="klipp" src="hor.mp4" muted playsinline preload="auto"></video>
+        <img class="foto" id="klipp-bilde" alt="" hidden />
         <div class="skygge"></div>
         <div class="sang" style="bottom: 300px"><span class="takt"><i></i><i></i><i></i><i></i><i></i></span><span>«Down Under» <small>Men at Work</small></span></div>
         <div class="tekst nede">Hør sangen.</div>
@@ -230,6 +232,30 @@
         }
       }
 
+      // Klippet i «Hør sangen». Med BILDER (satt av lag-film.mjs) vises ett stillbilde per
+      // bilde i filmen, og window.klar løses når det er tegnet. Ellers spilles klippet av.
+      const KLIPP_FPS = 30, KLIPP_BILDER = 108
+      window.klar = Promise.resolve()
+      function klipp(kt) {
+        const v = $('klipp'), b = $('klipp-bilde')
+        if (window.BILDER) {
+          v.hidden = true
+          b.hidden = false
+          const nr = Math.max(0, Math.min(KLIPP_BILDER - 1, Math.round(kt * KLIPP_FPS)))
+          const src = `klipp/${String(nr).padStart(4, '0')}.jpg`
+          if (b.dataset.src !== src) {
+            b.dataset.src = src
+            b.src = src
+            window.klar = b.decode()
+          }
+        } else if (kt < 0 || kt > 3.5) {
+          v.pause()
+        } else {
+          if (Math.abs(v.currentTime - kt) > 0.3) v.currentTime = kt
+          v.play().catch(() => {})
+        }
+      }
+
       function sett(t) {
         takt(t)
         // Bordet er framme tre ganger: ruta velges, koblingen finnes og brikken legges,
@@ -254,7 +280,7 @@
 
         // 2. Hør sangen.
         $('hor').style.opacity = inne(t, 3.2, 6.5, 0.3)
-        zoom('hor', t, 3.2, 6.5, 1.02, 1.12)
+        klipp(t - 3.2)
         const inn1 = ut(fra(t, 3.4, 3.85))
         $('hor').querySelector('.tekst').style.cssText = `opacity:${inn1};transform:translateY(${(1 - inn1) * 40}px)`
         const inn1b = ut(fra(t, 3.7, 4.15))

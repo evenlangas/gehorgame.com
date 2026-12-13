@@ -6,7 +6,7 @@
 // Skriver bilder/film.mp4 og bilder/film-plakat.webp.
 import { createRequire } from 'node:module'
 import { spawn, execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -22,16 +22,22 @@ try {
   await new Promise((r) => setTimeout(r, 800))
   const nettleser = await chromium.launch()
   const side = await nettleser.newPage({ viewport: { width: 1080, height: 1350 } })
+  // Klippet i filmen gis til sida som stillbilder, så hvert bilde i filmen blir riktig.
+  mkdirSync(join(ut, 'klipp'))
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(rot, 'film/hor.mp4'), '-vf', `fps=${FPS}`, '-start_number', '0',
+    '-q:v', '2', join(ut, 'klipp/%04d.jpg')])
+  await side.route('**/film/klipp/*.jpg', (r) => r.fulfill({ path: join(ut, 'klipp', r.request().url().split('/').pop()) }))
+  await side.addInitScript(() => { window.BILDER = true })
   await side.goto('http://127.0.0.1:8177/film/film.html')
   await side.evaluate(() => document.fonts.ready)
   await side.waitForLoadState('networkidle')
   const lengde = await side.evaluate(() => LENGDE)
   const scene = side.locator('#scene')
   for (let i = 0; i < lengde * FPS; i++) {
-    await side.evaluate((t) => sett(t), i / FPS)
+    await side.evaluate(async (t) => { sett(t); await window.klar }, i / FPS)
     await scene.screenshot({ path: join(ut, String(i).padStart(4, '0') + '.png') })
   }
-  await side.evaluate((t) => sett(t), PLAKAT)
+  await side.evaluate(async (t) => { sett(t); await window.klar }, PLAKAT)
   await scene.screenshot({ path: join(ut, 'plakat.png') })
   await nettleser.close()
 
