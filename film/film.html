@@ -144,7 +144,7 @@
         <div id="kort">
           <div class="om">
             <div><small>Kategori</small><b>Land</b></div>
-            <div><small>Vanskelighetsgrad</small><b><span class="prikker"><i class="pa"></i><i class="pa"></i><i class="pa"></i><i class="pa"></i><i></i></span>4 av 5 poeng</b></div>
+            <div><small>Vanskelighetsgrad</small><b><span class="prikker"><i class="pa"></i><i class="pa"></i><i class="pa"></i><i></i><i></i></span>3 av 5 poeng</b></div>
           </div>
           <div class="tittel">«Down Under»</div>
           <div class="artist">Men at Work</div>
@@ -194,15 +194,15 @@
         ['gul', 372, 1298], ['gul', 426, 1270],
         ['rod', 556, 1296], ['rod', 628, 1304],
       ]) brikke(f, x, y)
-      // Brikken som legges: fra den røde haugen til Land, 4 poeng.
-      const ROD = { el: brikke('rod', 594, 1268), x: 594, y: 1268, tx: KX[0], ty: RY[3] }
+      // Brikken som legges: fra den røde haugen til Land, 3 poeng.
+      const ROD = { el: brikke('rod', 594, 1268), x: 594, y: 1268, tx: KX[0], ty: RY[2] }
 
       // Rutene i appen.
       for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) {
         const i = document.createElement('i')
         i.textContent = r + 1
         i.style.setProperty('--g', `var(--g${r + 1})`)
-        if (k === 0 && r === 3) i.id = 'app-valgt'
+        if (k === 0 && r === 2) i.id = 'app-valgt'
         $('app-ruter').append(i)
       }
       for (const [i, g] of ['#f5efd8', '#f8ebb4', '#fbe790', '#fde46d', '#ffe14a'].entries()) $('mobil').style.setProperty(`--g${i + 1}`, g)
@@ -244,7 +244,7 @@
         // Bordet er framme to ganger: først for å velge rute, så for ropet, svaret og brikken.
         $('bord').style.opacity = Math.max(inne(t, VELG[0], VELG[1]), inne(t, ROP[0], LEGG[1], 0.35))
 
-        // 1. Velg en rute: hele bordet, så inn på mobilen, og ett trykk på Land, 4 poeng.
+        // 1. Velg en rute: hele bordet, så inn på mobilen, og ett trykk på Land, 3 poeng.
         $('t-velg').style.opacity = t < HOR[1] ? fra(t, 0.2, 0.5) : 0
         if (t < HOR[1]) kamera(HELE, MOBIL, fra(t, 1.3, 2.2))
         else kamera(BRETT, BRETT, 0)
