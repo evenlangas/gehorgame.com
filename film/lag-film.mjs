@@ -22,7 +22,7 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
 const CRF = 29 // 4,2 MB. Lavere tall gir skarpere bilde og større fil.
-const PLAKAT = 26.5 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
+const PLAKAT = 23.75 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 
 // Klippene: kilden i Gehør-repoet, og hvordan den klippes til 1080 × 1350 uten lyd.
 // «hor» er de første 3,6 sekundene, med et utsnitt som flytter seg litt mot venstre.

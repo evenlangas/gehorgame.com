@@ -227,7 +227,7 @@
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
-      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 15.5], ROP = [15.5, 18.5], SVAR = [18.5, 21.5], LEGG = [21.5, 27], SLUTT = [27, 34.5], LOGO = [34.5, 44]
+      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 15.5], ROP = [15.5, 18.5], SVAR = [18.5, 21.5], LEGG = [21.5, 24], SLUTT = [24, 31.5], LOGO = [31.5, 41]
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
@@ -356,12 +356,15 @@
           v.currentTime = kt
         }
       }
-      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Klippet står stille på
-      // LEGG_STILLE til da, og går så i halvannen ganger fart til hånda er på vei bort.
-      const LEGG_STILLE = 0.4, LEGG_SLUTT = 7.0, LEGG_FART = 1.5
-      const leggTid = (u) => Math.min(LEGG_SLUTT, LEGG_STILLE + LEGG_FART * Math.max(0, u))
-      // Brikken ligger på ruta 5,85 sekunder ute i klippet. Det faller på et slag i filmen.
-      const LANDER = LEGG[0] + 0.85 + (5.85 - LEGG_STILLE) / LEGG_FART
+      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Bak ropet og svaret står
+      // klippet stille på LEGG_STILLE, før hånda kommer inn. «Legg brikken» klippes rett inn
+      // der hånda holder brikken over brettet (LEGG_START), og går i nesten vanlig fart, så
+      // brikken lander på ruta 5,85 sekunder ute i klippet, halvannet sekund etter teksten.
+      // Det er tre slag, så den lander på et slag.
+      const LEGG_STILLE = 0.4, LEGG_START = 4.5, LEGG_SLUTT = 7.0, LEGG_LANDER = 5.85
+      const LANDER = LEGG[0] + 3 * SLAG
+      const LEGG_FART = (LEGG_LANDER - LEGG_START) / (LANDER - LEGG[0])
+      const leggTid = (u) => (u < 0 ? LEGG_STILLE : Math.min(LEGG_SLUTT, LEGG_START + LEGG_FART * u))
       const LANDER_HER = [200, 727]
 
       // Lysbåndene: to brede, bølgende bånd som går fra kant til kant, ett øverst og ett
@@ -431,13 +434,14 @@
         x.fillRect(0, 0, cv.width, cv.height)
       }
 
-      // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp, og ett der noe skjer:
+      // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp (også der «Legg brikken»
+      // hopper fram i klippet med hånda), og ett der noe skjer:
       // svaret, ropet og brikken som lander.
       const ROD = '#e3574a', LYS = '#fff3b0'
       const GLIMT = [
         [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [FINN[0] + 5, 0.3, LYS, 400, 1010],
         [ROP[0], 0.3, LYS, 540, 675], [ROP[0] + PAUSE, 0.2, ROD, 800, 1060], [SVAR[0] + PAUSE, 0.2, ROD, 760, 1060],
-        [LANDER, 0.26, LYS, ...LANDER_HER], [SLUTT[0], 0.3, LYS, 540, 675],
+        [LEGG[0], 0.3, LYS, 540, 675], [LANDER, 0.26, LYS, ...LANDER_HER], [SLUTT[0], 0.3, LYS, 540, 675],
       ]
 
       // Ekkoet rundt svaret: omriss i jevn avstand fra bokstavene, ytterst først. En bred
@@ -550,8 +554,8 @@
         // sakte nærmere.
         const bordet = [ROP[0], LEGG[1]]
         $('legg').style.opacity = vises(t, bordet)
-        $('legg').style.transform = `scale(${dytt(t, ROP[0])})`
-        klipp('legg', leggTid(t - LEGG[0] - 0.85), vises(t, bordet))
+        $('legg').style.transform = `scale(${dytt(t, t < LEGG[0] ? ROP[0] : LEGG[0])})`
+        klipp('legg', leggTid(t - LEGG[0]), vises(t, bordet))
         const zoom = `scale(${1 + 0.05 * kl((t - ROP[0]) / (LEGG[1] - ROP[0]))})`
         $('legg-klipp').style.transform = zoom
         $('legg-bilde').style.transform = zoom
@@ -568,8 +572,8 @@
         ring($('rop-ring-1'), (t - ropt) / 0.8, 905, 1168, 24, 290, 1, 1, 2.4)
         ring($('rop-ring-2'), (t - ropt - 0.12) / 0.8, 905, 1168, 24, 290, 0.6, 1, 2.4)
 
-        // 6. Legg brikken: hånda i klippet henter en rød brikke og legger den på Land 3. Der
-        // den lander, brer det seg ringer ut over brettet.
+        // 6. Legg brikken: hånda i klippet holder en rød brikke over brettet og legger den på
+        // Land 3. Der den lander, brer det seg ringer ut over brettet.
         tittel($('t-legg'), t, LEGG[0], LEGG[1])
         // Ringene er borte et halvt sekund etter, før bildet lag-film.mjs tar plakaten fra.
         ring($('land-ring-1'), (t - LANDER) / 0.5, ...LANDER_HER, 26, 150, 0.8, 0.78)

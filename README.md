@@ -118,13 +118,14 @@ og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
 appen. To klipp er laget med KI: vennegjengen i «Hør sangen», og hånda som legger
 den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
 (`evenlangas/gehor`, mappa `film/`). Det siste står stille
-på første bilde mens laget roper fargen og sier svaret, og går så i halvannen ganger
-fart. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
+på første bilde mens laget roper fargen og sier svaret. «Legg brikken» klippes rett
+inn der hånda holder brikken over brettet, og brikken lander halvannet sekund etter,
+på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
 tydelig, uten takt. I «Finn koblingen» står sangen og spørsmålet rett på dem, uten kort. De er tegnet som lysbåndene i designet.
 
 De siste ni og et halvt sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
-én strek og blir til logoen, med slagordet under. Den fulle logofilmen har også
+én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Den fulle logofilmen har også
 lysbånd, plater og plakater imellom, og en lysring rundt logoen. De er ikke med her.
 Linjene om spillet går ut og bildet toner til svart før den, og den starter på et
 slag. Den har sine egne tider, og tekstene i den står kortere enn tekstene i runden.
