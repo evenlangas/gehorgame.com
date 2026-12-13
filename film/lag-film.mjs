@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
-const PLAKAT = 27.2 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
+const PLAKAT = 26.5 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 
 const tjener = spawn('python3', ['-m', 'http.server', '8177', '--bind', '127.0.0.1'], { cwd: rot, stdio: 'ignore' })
 const ut = mkdtempSync(join(tmpdir(), 'gehor-film-'))

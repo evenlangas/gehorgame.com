@@ -88,15 +88,19 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
 finnes, laget roper fargen, sier svaret og legger brikken. Hver tekst står i minst
-2,5 sekunder, og det teksten handler om, kommer et drøyt sekund etter teksten, så
-øynene rekker å flytte seg. Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet
-fra designet og en planke tegnet etter designet lagt på et bord med brikkene og en
-mobil med appen. To klipp er laget med KI: vennegjengen i «Hør sangen»,
-`film/hor.mp4`, og hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det
-siste står stille på første bilde mens laget roper fargen og sier svaret, og går så
-i halvannen ganger fart. Til slutt kommer fem linjer om spillet opp, én om gangen,
-over lysbånd som flyter sakte rundt. De er tegnet som lysbåndene i designet. Filmen
-hentes først når den er på skjermen.
+2,5 sekunder, og det teksten handler om, kommer ett sekund etter teksten, så øynene
+rekker å flytte seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett
+over i hverandre på et slag, og tekst, kort og bobler spretter inn på et slag.
+
+Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
+og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
+appen. To klipp er laget med KI: vennegjengen i «Hør sangen», `film/hor.mp4`, og
+hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det siste står stille
+på første bilde mens laget roper fargen og sier svaret, og går så i halvannen ganger
+fart. Til slutt spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
+«Finn koblingen», ligger tre dempede lysbånd som går fra kant til kant og rykker til
+i en fast rytme. De er tegnet som lysbåndene i designet. Filmen hentes først når den
+er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
 slik (krever Playwright med Chromium, og ffmpeg):
 
