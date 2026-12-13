@@ -87,10 +87,18 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
-finnes, laget roper fargen, sier svaret og legger brikken. Hver tekst står i minst
-2,5 sekunder, og det teksten handler om, kommer ett sekund etter teksten, så øynene
-rekker å flytte seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett
-over i hverandre på et slag, og tekst, kort og bobler spretter inn på et slag.
+finnes, laget roper fargen, sier svaret og legger brikken. Så kommer fem linjer om
+spillet, og til slutt logofilmen. Hver tekst står i minst 2,5 sekunder, og det
+teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte seg.
+Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på et
+slag, og tekst, kort og bobler spretter inn på et slag.
+
+Filmen ser ut som logofilmen den slutter med. Over alt ligger det samme kornet og en
+mørk kant. Hvert klipp lander med et lysglimt og et lite dytt, og overskriftene
+kommer inn ord for ord. Der noe skjer, brer det seg ringer ut: der ruta trykkes, fra
+sangen som spilles, fra ropet i lagfargen, og der brikken lander. Kameraet stuper inn
+i ruta som velges, og rundt svaret «Australia» ligger konturer i fargene fra
+lysbåndene, som rundt G-nøkkelen i logofilmen.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
@@ -98,15 +106,21 @@ appen. To klipp er laget med KI: vennegjengen i «Hør sangen», og hånda som l
 den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
 (`evenlangas/gehor`, mappa `film/`). Det siste står stille
 på første bilde mens laget roper fargen og sier svaret, og går så i halvannen ganger
-fart. Til slutt spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
+fart. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og flyter
-rolig, uten takt. De er tegnet som lysbåndene i designet. Filmen hentes først når den
-er på skjermen.
+rolig, uten takt. De er tegnet som lysbåndene i designet.
+
+De siste tolv sekundene er logofilmen: G-nøkkelen tegnes i én strek og lander i
+logoen, med slagordet under. Den ligger heller ikke her. Skriptet tegner den bilde
+for bilde fra `logo/gehor-logofilm.html` i Gehør-repoet, i formatet `#nett`
+(1080 × 1350). Endres logofilmen der, må filmen lages på nytt her.
+
+Filmen hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den (klippene vises først
 når skriptet har kjørt én gang), og lag fila på nytt
-slik (krever Playwright med Chromium, og ffmpeg). Skriptet henter klippene fra
-Gehør-repoet, som det venter å finne ved siden av dette, og klipper dem til i
-`film/klipp/`. Den mappa sjekkes ikke inn.
+slik (krever Playwright med Chromium, og ffmpeg). Skriptet henter klippene og
+logofilmen fra Gehør-repoet, som det venter å finne ved siden av dette, og legger
+dem i `film/klipp/`. Den mappa sjekkes ikke inn.
 
 ```bash
 node film/lag-film.mjs
