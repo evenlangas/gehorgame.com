@@ -81,9 +81,10 @@
       #kort .spor { margin-top: 56px; font: 500 58px/1.2 var(--display); color: var(--kritt); opacity: 0; }
       #kort .spor b { color: var(--aksent); font-weight: 700; }
       #kort .svar { margin-top: 48px; font: 800 108px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); transform-origin: 0 50%; opacity: 0; }
-      /* Lysbåndene bak «Finn koblingen» og slutten: de går over hele bildet, er dempet, og
-         rykker til i takt. */
-      .band { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; filter: blur(11px); mix-blend-mode: screen; }
+      /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
+         og rolige. */
+      .band { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; filter: blur(13px); mix-blend-mode: screen; opacity: .2; }
+      #band-finn { opacity: .13; }
       #slutt .korn { position: absolute; inset: 0; mix-blend-mode: overlay; opacity: .55;
         background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
       #fakta { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
@@ -209,20 +210,6 @@
         el.style.opacity = t >= t0 && t < slutt ? Math.min(1, p * 4) : 0
         el.style.transform = `translateY(${(1 - sprett(p)) * 34}px) scale(${0.9 + 0.1 * sprett(p)})`
       }
-      // Rytmen: anslagene i en takt på to sekunder, som [tid, styrke]. puls er 1 rett på et
-      // sterkt anslag og dør raskt ut. rykk vokser litt for hvert anslag, og driver båndene.
-      const TAKT = 4 * SLAG, RYTME = [[0, 1], [0.5, 0.55], [0.75, 0.8], [1, 1], [1.5, 0.6]]
-      const RYTME_SUM = RYTME.reduce((sum, [, st]) => sum + st, 0)
-      function rytme(t) {
-        const n = Math.floor(t / TAKT), u = t - n * TAKT
-        let puls = 0, rykk = n * RYTME_SUM
-        for (const [a, st] of RYTME) {
-          if (u < a) continue
-          puls = Math.max(puls, st * Math.exp(-(u - a) * 7))
-          rykk += st * ut(kl((u - a) / 0.3))
-        }
-        return { puls, rykk }
-      }
 
       const FARGE = { rod: '#e3574a', gul: '#f2c94c', gronn: '#4cc38a', bla: '#3b82f0', lilla: '#e68fe8' }
       function brikke(farge, x, y) {
@@ -284,9 +271,9 @@
       const LEGG_STILLE = 0.4, LEGG_SLUTT = 7.0, LEGG_FART = 1.5
       const leggTid = (u) => Math.min(LEGG_SLUTT, LEGG_STILLE + LEGG_FART * Math.max(0, u))
 
-      // Lysbåndene: tre bølgende bånd som går fra kant til kant, tegnet på samme måte og med
-      // samme farger som lysbåndene i designet. De flyter sakte, og rykker til og sveller litt
-      // på hvert anslag i rytmen.
+      // Lysbåndene: to brede, bølgende bånd som går fra kant til kant, ett øverst og ett
+      // nederst, tegnet på samme måte og med samme farger som lysbåndene i designet. De
+      // flyter rolig, uten takt.
       const BAND_FARGER = [
         ['#f0503c', '#52b83c', '#3f6df0', '#c9f6ff', '#3f6df0', '#52b83c', '#f0503c'],
         ['#6f5cf2', '#3f6df0', '#52b83c', '#c9f6ff', '#ffb347', '#52b83c', '#6f5cf2'],
@@ -295,21 +282,18 @@
       function tegnBand(cv, t) {
         const S = Math.sin, ctx = cv.getContext('2d')
         const img = ctx.createImageData(cv.width, cv.height), d = img.data
-        const { puls, rykk } = rytme(t)
-        const a = 0.3 * t + 0.55 * rykk, vid = 1 + 0.25 * puls
+        const a = 0.22 * t
         for (let py = 0; py < cv.height; py++) for (let px = 0; px < cv.width; px++) {
           const x = px / 2, y = py / 2
-          // Ett bånd øverst, ett nederst, og ett som krysser ned fra toppen til høyre kant.
-          const b1 = y - (56 + 0.34 * x + 22 * S(x / 46 + 0.5 + a) + 7 * S(x / 19 + 2 - 0.7 * a)), w1 = (15 + 6 * S(x / 31 + y / 90 + 0.5 * a)) * vid
-          const b2 = y - (216 - 0.24 * x + 20 * S(x / 52 + 2.2 - 0.8 * a) + 6 * S(x / 23 + 0.6 * a)), w2 = (13 + 5 * S(x / 37 + 1 - 0.4 * a)) * vid
-          const b3 = x - (152 + 0.45 * y + 13 * S(y / 40 + 1 + 0.9 * a) + 5 * S(y / 17 - 0.5 * a)), w3 = (10 + 4 * S(y / 29 + 2 + 0.3 * a)) * vid
+          const b1 = y - (30 + 0.2 * x + 15 * S(x / 50 + 0.5 + a) + 6 * S(x / 21 + 2 - 0.7 * a)), w1 = 21 + 7 * S(x / 33 + 0.5 * a)
+          const b2 = y - (236 - 0.16 * x + 15 * S(x / 56 + 2.2 - 0.8 * a) + 6 * S(x / 24 + 0.6 * a)), w2 = 20 + 6 * S(x / 39 + 1 - 0.4 * a)
           const o4 = (py * cv.width + px) * 4
           d[o4 + 3] = 255
           let r = 0, g = 0, bl = 0
           // Paletten glir over flaten, så båndene skifter farge underveis.
           const m = 1 + S(x / 61 + y / 83 + 1.3 + 0.4 * a) * 0.9 + S(x / 37 - y / 49 - 0.3 * a) * 0.1
           const lo = Math.max(0, Math.min(1, Math.floor(m))), f = kl(m - lo), pa = BAND_FARGER[lo], pb = BAND_FARGER[lo + 1]
-          for (const b of [(b1 + w1) / (2 * w1), (b2 + w2) / (2 * w2), (b3 + w3) / (2 * w3)]) {
+          for (const b of [(b1 + w1) / (2 * w1), (b2 + w2) / (2 * w2)]) {
             if (!(b > 0 && b < 1)) continue
             const u = b * 8, i = Math.min(7, Math.floor(u)), k = u - i, e = k * k * (3 - 2 * k)
             for (let n = 0; n < 3; n++) {
@@ -324,7 +308,6 @@
           d[o4] = Math.min(255, r); d[o4 + 1] = Math.min(255, g); d[o4 + 2] = Math.min(255, bl)
         }
         ctx.putImageData(img, 0, 0)
-        return puls
       }
 
       function sett(t) {
@@ -357,7 +340,7 @@
         // 3. Finn koblingen: først teksten, så kortet med kategori, vanskelighetsgrad og sang.
         // Så kommer spørsmålet, og til slutt svaret. Lysbåndene ligger dempet bak.
         $('finn').style.opacity = vises(t, FINN)
-        if (vises(t, FINN)) $('band-finn').style.opacity = 0.2 + 0.07 * tegnBand($('band-finn'), t)
+        if (vises(t, FINN)) tegnBand($('band-finn'), t)
         pop($('t-finn'), t, FINN[0])
         pop($('kort'), t, FINN[0] + PAUSE)
         pop(document.querySelector('#kort .spor'), t, FINN[0] + 3)
@@ -386,10 +369,10 @@
         // 6. Legg brikken: hånda i klippet henter en rød brikke og legger den på Land 3.
         pop($('t-legg'), t, LEGG[0], LEGG[1])
 
-        // 7. Slutten: lysbåndene går i takt, og linjene spretter inn én om gangen, på hvert
+        // 7. Slutten: lysbåndene flyter rolig bak, og linjene spretter inn én om gangen, på hvert
         // andre slag, og blir stående.
         $('slutt').style.opacity = vises(t, SLUTT)
-        if (vises(t, SLUTT)) $('band-slutt').style.opacity = 0.32 + 0.1 * tegnBand($('band-slutt'), t)
+        if (vises(t, SLUTT)) tegnBand($('band-slutt'), t)
         document.querySelectorAll('#fakta li').forEach((li, i) => pop(li, t, SLUTT[0] + SLAG + i * 2 * SLAG))
         // Svart i skjøten, så filmen kan gå i løkke.
         $('svart').style.opacity = Math.max(1 - fra(t, 0, 0.2), fra(t, LENGDE - 0.25, LENGDE - 0.02))

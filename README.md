@@ -98,8 +98,8 @@ appen. To klipp er laget med KI: vennegjengen i «Hør sangen», `film/hor.mp4`,
 hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det siste står stille
 på første bilde mens laget roper fargen og sier svaret, og går så i halvannen ganger
 fart. Til slutt spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
-«Finn koblingen», ligger tre dempede lysbånd som går fra kant til kant og rykker til
-i en fast rytme. De er tegnet som lysbåndene i designet. Filmen hentes først når den
+«Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og flyter
+rolig, uten takt. De er tegnet som lysbåndene i designet. Filmen hentes først når den
 er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
 slik (krever Playwright med Chromium, og ffmpeg):
