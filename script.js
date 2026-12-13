@@ -48,11 +48,11 @@ if (gjett) {
   const svar = gjett.querySelector('[data-gjett-svar]')
   const vis = gjett.querySelector('[data-gjett-vis]')
   let feil = 0
-  // Med mindre bevegelse står G-nøkkelen ved sangen ferdig tegnet.
+  // Med mindre bevegelse står G-nøkkelen ved sangen stille.
   const spiller = gjett.querySelector('.l-spiller')
   if (spiller && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     spiller.pauseAnimations()
-    spiller.setCurrentTime(1.8)
+    spiller.setCurrentTime(0.8)
   }
   felt.hidden = false
   const riktig = (tekst) =>
