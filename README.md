@@ -101,10 +101,12 @@ et slag, og tekst, kort og bobler spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
 med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der noe
-skjer, brer det seg ringer ut: der ruta trykkes, fra sangen som spilles, fra ropet i
-lagfargen, og der brikken lander. Kameraet stuper inn i ruta som velges, og rundt
-svaret «Australia» brer det seg gule konturer ut, som rundt G-nøkkelen i
-logofilmen.
+skjer, brer det seg ringer ut: der ruta trykkes, fra ropet i lagfargen, og der
+brikken lander. Kameraet stuper inn i ruta som velges, og rundt svaret «Australia»
+brer det seg gule konturer ut, som rundt G-nøkkelen i logofilmen. Sangen som spilles,
+står som sangen i eksempelet på sida: tittelen, artisten under og G-nøkkelen som slår
+hvert sekund med et gult ekko, samme puls som `logo/gehor-g-nokkel-puls.svg` i
+Gehør-repoet.
 
 Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene bak «Finn
 koblingen» og bak linjene om spillet, og i logofilmen. Kort, tekst, bobler og klipp
