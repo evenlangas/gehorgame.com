@@ -85,13 +85,13 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 
 ## Filmen
 
-Den lydløse filmen under toppen viser en runde: ruta velges, sangen spilles,
-koblingen finnes, laget roper fargen og sier svaret, og brikken legges. Eksempelet
-er «Down Under» fra planken «To generasjoner». Filmen er tegnet i `film/film.html`:
-brettet fra designet og en planke tegnet etter designet ligger på et bord med
-brikkene og en mobil med appen, mellom bildene fra sida. Vennegjengen i «Hør
-sangen» er et klipp laget med KI, `film/hor.mp4`. Filmen hentes først når den er
-på skjermen.
+Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
+generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
+finnes, laget roper fargen, sier svaret og legger brikken. Hver tekst står i minst
+2,5 sekunder. Filmen er tegnet i `film/film.html`: brettet fra designet og en planke
+tegnet etter designet ligger på et bord med brikkene og en mobil med appen.
+Vennegjengen i «Hør sangen» er et klipp laget med KI, `film/hor.mp4`. Filmen hentes
+først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den, og lag fila på nytt
 slik (krever Playwright med Chromium, og ffmpeg):
 
