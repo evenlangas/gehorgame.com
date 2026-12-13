@@ -290,6 +290,7 @@ body:has(.kjop-fast:not([hidden])) .landing {
 }
 /* Sangen som spilles: G-nøkkelen fra logoen står ensfarget gul, spretter og sender ut et
    gult ekko hvert sekund, annethvert slag i filmens takt, som slaget i logofilmen.
+   Samme puls som logo/gehor-g-nokkel-puls.svg i Gehør-repoet, skrevet inn for hånd.
    Tittelen og artisten står ved siden av, mindre enn overskriften. Den som har bedt om
    mindre bevegelse, får nøkkelen stille (script.js). */
 .l-gjett-sang {
