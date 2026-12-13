@@ -288,7 +288,7 @@ body:has(.kjop-fast:not([hidden])) .landing {
   gap: 10px;
   margin: 6px 0 4px;
 }
-/* Sangen som spilles: G-nøkkelen fra logoen tegnes i én strek med et lysende hode, slår
+/* Sangen som spilles: G-nøkkelen fra logoen tegnes i én strek, ensfarget gul, slår
    når den er ferdig, og viskes bort langs streken, som i starten av logofilmen. Én runde
    er fire sekunder, åtte slag i filmens takt. Tittelen og artisten står ved siden av,
    mindre enn overskriften. Den som har bedt om mindre bevegelse, får nøkkelen ferdig
@@ -307,13 +307,9 @@ body:has(.kjop-fast:not([hidden])) .landing {
   overflow: visible;
   fill: var(--aksent);
 }
-.l-spiller-hode {
-  fill: url(#g-hode);
-}
 .l-spiller-ekko {
   fill: none;
   stroke: var(--aksent);
-  stroke-width: 3;
 }
 .l-gjett-sang b {
   font: 600 1.25rem/1.15 var(--display);
