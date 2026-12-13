@@ -172,7 +172,7 @@
 
     <script>
       // Delene i filmen: [start, slutt]. Hver har én tekst, som står i minst 2,5 sekunder.
-      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 23.5], SLUTT = [23.3, 26.3]
+      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 26.1], SLUTT = [25.9, 28.9]
       const LENGDE = SLUTT[1]
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
@@ -238,18 +238,10 @@
           v.currentTime = kt
         }
       }
-      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Hånda henter brikken og
-      // legger den litt raskere enn i klippet, og hviler kortere på ruta.
-      const LEGG_STILLE = 0.2
-      const LEGG_TID = [[0, 0.35], [2.7, 4.4], [3.2, 6.1], [3.9, 7.0]]
-      function leggTid(u) {
-        if (u <= 0) return LEGG_STILLE
-        for (let i = 1; i < LEGG_TID.length; i++) {
-          const [u0, k0] = LEGG_TID[i - 1], [u1, k1] = LEGG_TID[i]
-          if (u <= u1) return k0 + ((k1 - k0) * (u - u0)) / (u1 - u0)
-        }
-        return LEGG_TID.at(-1)[1]
-      }
+      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Klippet står stille på
+      // LEGG_STILLE til da, og går så i vanlig fart til hånda er på vei bort.
+      const LEGG_STILLE = 0.4, LEGG_SLUTT = 7.0
+      const leggTid = (u) => Math.min(LEGG_SLUTT, LEGG_STILLE + Math.max(0, u))
 
       function sett(t) {
         window.klar = Promise.resolve()
