@@ -437,27 +437,56 @@ body:has(.kjop-fast:not([hidden])) .landing {
   font: 800 clamp(2.2rem, 10vw, 3rem)/1.05 var(--wide);
 }
 
-/* 3. Tre tall og fakta. */
+/* 3. Lag, spillere og tid, som nede til venstre på lokket: et tynt ikon i kremhvitt,
+   tallet i gult med den brede skriften og ordet etter i vanlig skrift. */
 .l-tall {
   margin: 0;
+  padding: 0;
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--strek);
-  text-align: center;
+  gap: 12px;
 }
-.l-tall > div {
-  padding: 20px 8px;
+.l-tall li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 500 1.15rem/1 var(--display);
 }
-.l-tall > div + div {
-  border-left: 1px solid var(--strek);
+.l-tall-ikon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.l-tall dt {
+.l-tall b,
+.l-tall small {
   color: var(--aksent);
-  font: 800 clamp(1.5rem, 6vw, 2.3rem) / 1 var(--wide);
+  font: 700 1.2rem/1 var(--wide);
 }
-.l-tall dd {
-  margin: 8px 0 0;
-  font: 500 clamp(0.85rem, 2.6vw, 1.05rem) / 1.25 var(--display);
+.l-tall small {
+  margin-right: -4px;
+  font-size: 0.78rem;
+}
+.l-tall-uendelig {
+  display: block;
+  width: 1.3em;
+  height: 0.65em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+}
+.l-tall-skjult {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .l-fakta {
   margin: 0;

@@ -22,10 +22,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=202612131900" />
+    <link rel="stylesheet" href="style.css?v=202612132215" />
     <!-- Først: sender QR-kodene fra boksen videre til appen. -->
-    <script src="oppsett.js?v=202612131900"></script>
-    <script src="script.js?v=202612131900" defer></script>
+    <script src="oppsett.js?v=202612132215"></script>
+    <script src="script.js?v=202612132215" defer></script>
   </head>
   <body>
     <!-- Første skjerm skal kunne selge alene, og resten svarer på tvilen i den
@@ -118,20 +118,12 @@
           loading="lazy"
           alt="Boksen til Gehør, poengbrettet med en planke og brikker, løse brikker i fem farger og en mobil"
         />
-        <dl class="l-tall">
-          <div>
-            <dt>2–5</dt>
-            <dd>lag</dd>
-          </div>
-          <div>
-            <dt>10</dt>
-            <dd>planker, én quiz på hver</dd>
-          </div>
-          <div>
-            <dt>200</dt>
-            <dd>sanger</dd>
-          </div>
-        </dl>
+        <!-- Som nede til venstre på lokket av boksen: ikon, tallet i gult og hva det gjelder. -->
+        <ul class="l-tall">
+          <li><svg class="l-tall-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1M15.5 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14.2a5 5 0 0 1 3 4.8v1" /></svg><b>2–5</b> lag</li>
+          <li><svg class="l-tall-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M5.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1" /></svg><b><svg class="l-tall-uendelig" viewBox="0 0 28 14" aria-hidden="true"><path d="M14 7C11.5 3.8 9.3 2.5 7 2.5a4.5 4.5 0 0 0 0 9c2.3 0 4.5-1.3 7-4.5s4.7-4.5 7-4.5a4.5 4.5 0 0 1 0 9c-2.3 0-4.5-1.3-7-4.5z" /></svg><span class="l-tall-skjult">Så mange</span></b> spillere</li>
+          <li><svg class="l-tall-ikon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.5 2" /></svg><small>ca.</small> <b>40</b> min</li>
+        </ul>
         <dl class="l-fakta">
           <dt>I boksen</dt>
           <dd>Poengbrett, 10 planker, 115 brikker og startkoden</dd>
