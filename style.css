@@ -1,5 +1,6 @@
 /* gehorgame.com: nesten svart bunn med korn, solgul som hovedfarge, som på boksen og
-   i appen. Lite tekst, tre bilder og én lydløs film. Ellers beveger ingenting seg av seg selv. */
+   i appen. Lite tekst, tre bilder og én lydløs film. Ellers beveger bare G-nøkkelen ved
+   sangen i eksempelet seg av seg selv. */
 
 @font-face {
   font-family: 'Outfit';
@@ -287,31 +288,54 @@ body:has(.kjop-fast:not([hidden])) .landing {
   gap: 10px;
   margin: 6px 0 4px;
 }
-/* Sangen som spilles, som i en spiller: stolper i solgult, tittelen og artisten under.
-   Mindre enn overskriften. Stolpene står stille, som resten av sida. */
+/* Sangen som spilles: G-nøkkelen fra logoen slår i takt, 120 slag i minuttet som i
+   filmen, og de to notene fra logoen stiger opp fra den, én om gangen. Tittelen og
+   artisten står ved siden av, mindre enn overskriften. Den som har bedt om mindre
+   bevegelse, får nøkkelen og notene stille. */
 .l-gjett-sang {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 14px;
+  column-gap: 8px;
   row-gap: 2px;
   align-items: center;
 }
-.l-gjett-takt {
+.l-spiller {
   grid-row: span 2;
-  display: flex;
-  align-items: flex-end;
-  gap: 4px;
-  height: 34px;
+  width: 56px;
+  height: 48px;
+  overflow: visible;
+  fill: var(--aksent);
 }
-.l-gjett-takt i {
-  width: 6px;
-  border-radius: 3px;
-  background: var(--aksent);
+.l-spiller use {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
 }
-.l-gjett-takt i:nth-child(1) { height: 45%; }
-.l-gjett-takt i:nth-child(2) { height: 100%; }
-.l-gjett-takt i:nth-child(3) { height: 65%; }
-.l-gjett-takt i:nth-child(4) { height: 30%; }
+.l-spiller-nokkel {
+  animation: slag 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) infinite;
+}
+.l-spiller-note {
+  opacity: 0;
+  transform-origin: 50% 50%;
+  animation: note 2s ease-out infinite;
+}
+.l-spiller-note.to {
+  animation-delay: 1s;
+}
+@keyframes slag {
+  0% { transform: scale(1.07, 1.04); }
+  45%, 100% { transform: none; }
+}
+@keyframes note {
+  0% { opacity: 0; transform: translate(-8px, 24px) scale(0.6) rotate(-14deg); }
+  20% { opacity: 1; }
+  70% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(8px, -26px) scale(1) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l-spiller use { animation: none; }
+  .l-spiller-note { opacity: 1; transform: translateY(6px); }
+  .l-spiller-note.to { opacity: 0; }
+}
 .l-gjett-sang b {
   font: 600 1.25rem/1.15 var(--display);
 }
