@@ -52,7 +52,7 @@ if (gjett) {
   const spiller = gjett.querySelector('.l-spiller')
   if (spiller && matchMedia('(prefers-reduced-motion: reduce)').matches) {
     spiller.pauseAnimations()
-    spiller.setCurrentTime(2.8)
+    spiller.setCurrentTime(2.7)
   }
   felt.hidden = false
   const riktig = (tekst) =>
