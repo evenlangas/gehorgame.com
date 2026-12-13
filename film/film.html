@@ -164,15 +164,16 @@
 
       <div class="lag" id="slutt">
         <img class="foto" src="../bilder/boksen.webp" style="object-position: 24% 50%" alt="" />
-        <div class="skygge"></div>
-        <div class="tekst nede">Musikkquiz<br />i en boks.</div>
       </div>
       <div id="svart"></div>
     </div>
 
     <script>
       // Delene i filmen: [start, slutt]. Hver har én tekst, som står i minst 2,5 sekunder.
-      const VELG = [0, 4.2], HOR = [4.0, 7.6], FINN = [7.4, 14.0], ROP = [13.8, 16.5], SVAR = [16.5, 19.1], LEGG = [19.1, 26.1], SLUTT = [25.9, 28.9]
+      // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
+      // flytte seg.
+      const PAUSE = 1.1
+      const VELG = [0, 4.2], HOR = [4.0, 8.0], FINN = [7.8, 15.6], ROP = [15.4, 18.8], SVAR = [18.8, 22.2], LEGG = [22.2, 30.1], SLUTT = [29.9, 32.3]
       const LENGDE = SLUTT[1]
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
@@ -262,20 +263,27 @@
 
         // 2. Hør sangen: klippet, med sangen som tekst.
         $('hor').style.opacity = inne(t, HOR[0], HOR[1])
-        klipp('hor', t - HOR[0], t >= HOR[0] && t <= HOR[1])
+        klipp('hor', (t - HOR[0]) * 0.9, t >= HOR[0] && t <= HOR[1])
+        const sa = fra(t, HOR[0] + PAUSE, HOR[0] + PAUSE + 0.35)
+        const sang = document.querySelector('#hor .sang')
+        sang.style.opacity = sa
+        sang.style.transform = `translateY(${(1 - ut(sa)) * 24}px)`
         for (const s of document.querySelectorAll('.takt i')) {
           const i = [...s.parentElement.children].indexOf(s)
           s.style.height = (0.26 + 0.74 * Math.abs(Math.sin(t * (5.1 + i * 0.9) + i * 1.7))) * 100 + '%'
         }
 
-        // 3. Finn koblingen: kortet med kategori, vanskelighetsgrad og sang står stille. Så
-        // kommer spørsmålet, og til slutt svaret.
+        // 3. Finn koblingen: først teksten, så kortet med kategori, vanskelighetsgrad og sang.
+        // Så kommer spørsmålet, og til slutt svaret.
         $('finn').style.opacity = inne(t, FINN[0], FINN[1])
-        const sp = fra(t, FINN[0] + 1.9, FINN[0] + 2.3)
+        const ko = fra(t, FINN[0] + PAUSE, FINN[0] + PAUSE + 0.4)
+        $('kort').style.opacity = ko
+        $('kort').style.transform = `translateY(${(1 - ut(ko)) * 30}px)`
+        const sp = fra(t, FINN[0] + 3.1, FINN[0] + 3.5)
         const spor = document.querySelector('#kort .spor')
         spor.style.opacity = sp
         spor.style.transform = `translateY(${(1 - ut(sp)) * 24}px)`
-        const sv = fra(t, FINN[0] + 4.2, FINN[0] + 4.55)
+        const sv = fra(t, FINN[0] + 5.4, FINN[0] + 5.75)
         const svar = document.querySelector('#kort .svar')
         svar.style.opacity = Math.min(1, sv * 3)
         svar.style.transform = `scale(${0.7 + 0.3 * sprett(sv)})`
@@ -283,16 +291,16 @@
         // 4. Rop lagfargen. 5. Si svaret. Én boble om gangen, fra den røde haugen. Bordet i
         // klippet står stille bak, og kommer sakte nærmere.
         $('legg').style.opacity = inne(t, ROP[0], LEGG[1], 0.35)
-        klipp('legg', leggTid(t - LEGG[0]), t >= ROP[0] && t <= LEGG[1])
+        klipp('legg', leggTid(t - LEGG[0] - PAUSE + 0.2), t >= ROP[0] && t <= LEGG[1])
         const zoom = `scale(${1 + 0.05 * kl((t - ROP[0]) / (LEGG[1] - ROP[0]))})`
         $('legg-klipp').style.transform = zoom
         $('legg-bilde').style.transform = zoom
         $('t-rop').style.opacity = inne(t, ROP[0], ROP[1], 0.2)
         $('t-svar').style.opacity = inne(t, SVAR[0], SVAR[1], 0.2)
-        const r = fra(t, ROP[0] + 0.5, ROP[0] + 0.85)
+        const r = fra(t, ROP[0] + 0.2 + PAUSE, ROP[0] + 0.55 + PAUSE)
         $('rop').style.opacity = Math.min(1, r * 3) * (1 - fra(t, SVAR[0] - 0.15, SVAR[0] + 0.05))
         $('rop').style.transform = `rotate(-4deg) scale(${0.3 + 0.7 * sprett(r)})`
-        const s = fra(t, SVAR[0] + 0.15, SVAR[0] + 0.5)
+        const s = fra(t, SVAR[0] + 0.2 + PAUSE, SVAR[0] + 0.55 + PAUSE)
         $('svar').style.opacity = Math.min(1, s * 3) * (1 - fra(t, LEGG[0] - 0.15, LEGG[0] + 0.05))
         $('svar').style.transform = `rotate(2deg) scale(${0.3 + 0.7 * sprett(s)})`
 

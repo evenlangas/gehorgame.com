@@ -88,7 +88,8 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
 finnes, laget roper fargen, sier svaret og legger brikken. Hver tekst står i minst
-2,5 sekunder. Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet
+2,5 sekunder, og det teksten handler om, kommer et drøyt sekund etter teksten, så
+øynene rekker å flytte seg. Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet
 fra designet og en planke tegnet etter designet lagt på et bord med brikkene og en
 mobil med appen. To klipp er laget med KI: vennegjengen i «Hør sangen»,
 `film/hor.mp4`, og hånda som legger den røde brikken på Land 3, `film/legg.mp4`. Det
