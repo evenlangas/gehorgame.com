@@ -75,21 +75,21 @@
 
       #legg .foto { transform-origin: 25% 55%; }
 
-      /* Koblingen: sangen og spørsmålet, i skriftene til eksemplene på sida. */
-      /* Uten egen bakgrunn: teksten står rett på lysbåndene, i flukt med overskriften. */
-      #kort { position: absolute; left: 64px; right: 64px; top: 340px; }
-      #kort .kort-sang { display: grid; grid-template-columns: auto 1fr; column-gap: 40px; row-gap: 14px; align-items: center; }
-      #kort .spiller { width: 98px; height: 186px; }
-      #kort .tittel { font: 700 112px/1.05 var(--display); color: var(--kritt); }
-      #kort .artist { font: 400 60px/1.1 var(--display); color: var(--damp); }
-      #kort .spor { margin-top: 56px; font: 500 58px/1.2 var(--display); color: var(--kritt); opacity: 0; }
-      #kort .spor b { color: var(--aksent); font-weight: 700; }
-      /* Oppfordringen: «Kan du svaret?» og «Rop lagfargen!» i gult. Svaret kommer så i stedet. */
-      #kort .oppfordring { position: relative; margin-top: 48px; }
-      #kort .kan { font: 700 58px/1.2 var(--display); color: var(--aksent); opacity: 0; }
-      #kort .ropet { margin-top: 10px; font: 800 84px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); white-space: nowrap; transform-origin: 0 50%; opacity: 0; }
-      #kort .fasit { position: absolute; left: 0; top: 0; font: 800 108px/1.05 var(--wide); letter-spacing: -0.01em; color: var(--aksent); transform-origin: 0 50%; opacity: 0; }
-      /* Ekkoet rundt «Rop lagfargen!»: gule omriss som brer seg ut fra ordene, slik de gjør
+      /* Koblingen: sangen øverst, og under den én melding om gangen, i skriftene til
+         eksemplene på sida. Uten egen bakgrunn: teksten står rett på lysbåndene. */
+      #kort { position: absolute; left: 64px; right: 64px; top: 150px; }
+      #kort .kort-sang { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; row-gap: 8px; align-items: center; }
+      #kort .spiller { width: 76px; height: 144px; }
+      #kort .tittel { font: 700 84px/1.05 var(--display); color: var(--kritt); }
+      #kort .artist { font: 400 50px/1.1 var(--display); color: var(--damp); }
+      .melding { position: absolute; left: 64px; right: 64px; top: 600px; font: 700 74px/1.2 var(--display); color: var(--aksent); opacity: 0; }
+      .melding.spor { font-weight: 500; color: var(--kritt); }
+      .melding.spor b { color: var(--aksent); font-weight: 700; }
+      /* Ropet og svaret tar hele bildet, stort og gult, midt på. */
+      .ropt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+      .ropt span { font: 800 250px/1 var(--wide); letter-spacing: -0.01em; color: var(--aksent); white-space: nowrap; }
+      #svaret span { font-size: 112px; }
+      /* Ekkoet rundt «GUL!»: gule omriss som brer seg ut fra ordet, slik de gjør
          rundt G-nøkkelen i logofilmen. */
       #ekko { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none; }
       /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
@@ -176,16 +176,19 @@
         <div class="tekst nede" id="t-hor">Hør sangen.</div>
       </div>
 
-      <!-- Finn koblingen: sangen fra «Hør sangen» vokser og flytter seg opp hit, og så kommer
-           spørsmålet og svaret. -->
+      <!-- Finn koblingen: sangen fra «Hør sangen» flytter seg opp hit, og så kommer én melding
+           om gangen under den. Ropet og svaret tar hele bildet. -->
       <div class="lag" id="finn">
         <canvas class="band" id="band-finn" width="432" height="540"></canvas>
         <canvas class="korn ruglete" width="1080" height="1350"></canvas><canvas class="korn lyse" width="1080" height="1350"></canvas>
         <div id="kort">
           <div class="kort-sang"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><div class="tittel">Down Under</div><div class="artist">Men at Work</div></div>
-          <div class="spor">Hvilket <b>land</b> skal vi<br />frem til?</div>
-          <div class="oppfordring"><div class="kan">Kan du svaret?</div><div class="ropet">Rop lagfargen!</div><div class="fasit">Australia</div></div>
         </div>
+        <div class="melding spor">Hvilket <b>land</b> skal vi frem til?</div>
+        <div class="melding" id="kan">Kan du svaret?</div>
+        <div class="melding" id="rop">Rop lagfargen!</div>
+        <div class="ropt" id="gul"><span>GUL!</span></div>
+        <div class="ropt" id="svaret"><span>AUSTRALIA!</span></div>
         <canvas id="ekko" width="1080" height="1350"></canvas>
       </div>
 
@@ -222,10 +225,11 @@
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
-      // I «Finn koblingen» kommer spørsmålet ett slag inn. To sekunder etter kommer «Kan du
-      // svaret?», og ett slag etter det «Rop lagfargen!», med et ekko rundt, som om det ropes.
-      // To sekunder etter det kommer svaret i stedet.
-      const SPOR = FINN[0] + SLAG, KAN = SPOR + 4 * SLAG, ROPES = KAN + SLAG, FASIT = ROPES + 4 * SLAG
+      // I «Finn koblingen» kommer én melding om gangen under sangen: spørsmålet ett slag inn,
+      // «Kan du svaret?» to sekunder etter, og «Rop lagfargen!» ett sekund etter det. Ett
+      // sekund etter roper laget «GUL!» over hele bildet, med et ekko rundt, og ett sekund
+      // etter det kommer svaret, «AUSTRALIA!».
+      const SPOR = FINN[0] + SLAG, KAN = SPOR + 4 * SLAG, ROP = KAN + 2 * SLAG, ROPES = ROP + 2 * SLAG, FASIT = ROPES + 2 * SLAG
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
       const lin = (t, a, b) => kl((t - a) / (b - a))
@@ -428,19 +432,18 @@
         x.fillRect(0, 0, cv.width, cv.height)
       }
 
-      // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp (også der «Legg brikken»
-      // hopper fram i klippet med hånda), og ett der noe skjer:
-      // svaret, ropet og brikken som lander.
+      // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp, og ett der noe skjer:
+      // ropet, svaret og brikken som lander.
       const LYS = '#fff3b0'
       const GLIMT = [
-        [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [ROPES, 0.3, LYS, 400, 960], [FASIT, 0.2, LYS, 400, 920],
+        [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [ROPES, 0.3, LYS, 540, 675], [FASIT, 0.2, LYS, 540, 675],
         [LEGG[0], 0.3, LYS, 540, 675], [LANDER, 0.26, LYS, ...LANDER_HER], [SLUTT[0], 0.3, LYS, 540, 675],
       ]
 
       // Ekkoet rundt ropet: omriss i jevn avstand fra bokstavene, ytterst først. En bred
       // strek langs omrisset, med innsiden visket ut, gir en tynn linje i avstanden. Ordet
       // spretter mens ekkoet starter, så ekkoet tegnes i samme forstørring k som ordet har,
-      // rundt samme feste.
+      // rundt midten av ordet. Avstandene følger skriftstørrelsen.
       const EKKO = '#ffe14a' // hovedfargen, som G-nøkkelen
       function ekko(t, k) {
         const x = $('ekko').getContext('2d'), e = t - ROPES - 0.1
@@ -448,14 +451,15 @@
         x.clearRect(0, 0, 1080, 1350)
         if (e < 0 || e > 1.6) return
         x.setTransform(k, 0, 0, k, ROPET.ox * (1 - k), ROPET.oy * (1 - k))
-        x.font = '800 84px Unbounded'
-        x.letterSpacing = '-0.84px'
+        x.font = `800 ${ROPET.str}px Unbounded`
+        x.letterSpacing = `${-0.01 * ROPET.str}px`
+        const m = ROPET.str / 120
         x.textBaseline = 'alphabetic'
         x.lineJoin = 'round'
         for (let n = 5; n >= 0; n--) {
           const b = e - n * 0.03, p = lin(b, 0, 1.3)
           if (b <= 0) continue
-          const d = (7 + n * 10) * (0.12 + 0.88 * ut5(p)), tykk = 2.6 - p
+          const d = m * (7 + n * 10) * (0.12 + 0.88 * ut5(p)), tykk = (2.6 - p) * Math.sqrt(m)
           x.globalCompositeOperation = 'source-over'
           x.strokeStyle = rgba(EKKO, 0.8 * (1 - p) ** 1.5)
           x.lineWidth = 2 * d + tykk
@@ -474,15 +478,14 @@
       // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. FLYTT sier
       // hvor langt og hvor mye nøkkelen, tittelen og artisten i kortet flytter og vokser fra
       // sangen i «Hør sangen». ROPET er der grunnlinja til
-      // svaret starter (x, y), og festet ordet forstørres rundt (ox, oy): venstre kant, midt
-      // i høyden. Delene måles der de står i ro, uten forstørring og sprett. Oppsettet
+      // ropet starter (x, y), midten ordet forstørres rundt (ox, oy) og skriftstørrelsen. Delene måles der de står i ro, uten forstørring og sprett. Oppsettet
       // er først riktig når skriftene er lastet, så det måles én gang til da. window.maalt
       // løses når det er gjort, og lag-film.mjs venter på den.
       let RUTE, ROPET, FLYTT = []
       function maal() {
-        const svar = document.querySelector('#kort .ropet'), merke = document.createElement('i')
+        const svar = document.querySelector('#gul span'), merke = document.createElement('i')
         const kortet = [...document.querySelectorAll('#kort .kort-sang > *')]
-        const iRo = [$('kamera'), $('hor'), document.querySelector('#hor .sang'), $('finn'), $('kort'), svar, ...kortet]
+        const iRo = [$('kamera'), $('hor'), document.querySelector('#hor .sang'), $('finn'), $('kort'), $('gul'), svar, ...kortet]
         const foer = iRo.map((el) => el.style.transform)
         for (const el of iRo) el.style.transform = 'none'
         merke.style.cssText = 'display:inline-block;width:0;height:0'
@@ -499,11 +502,11 @@
           return { el: til, dx: x0 - x1, dy: y0 - y1, k: i ? str(fra) / str(til) : b0 / b1 }
         })
         merke.remove()
-        ROPET = { tekst: svar.textContent, x: m.left - s.left, y: m.top - s.top, ox: o.left - s.left, oy: o.top + o.height / 2 - s.top }
+        ROPET = { tekst: svar.textContent, x: m.left - s.left, y: m.top - s.top, ox: o.left + o.width / 2 - s.left, oy: o.top + o.height / 2 - s.top, str: parseFloat(getComputedStyle(svar).fontSize) }
         iRo.forEach((el, i) => (el.style.transform = foer[i]))
       }
       maal()
-      window.maalt = Promise.all(['800 84px Unbounded', '800 108px Unbounded', '700 112px Outfit', '700 58px Outfit', '400 60px Outfit'].map((skrift) => document.fonts.load(skrift))).then(maal)
+      window.maalt = Promise.all(['800 250px Unbounded', '700 84px Outfit', '700 74px Outfit', '500 74px Outfit', '400 50px Outfit'].map((skrift) => document.fonts.load(skrift))).then(maal)
 
       function sett(t) {
         window.klar = Promise.resolve()
@@ -536,29 +539,32 @@
         pop(document.querySelector('#hor .sang'), t, HOR[0] + PAUSE)
         puls(document.querySelector('#hor .spiller'), t, HOR[0] + PAUSE + 2 * SLAG)
 
-        // 3. Finn koblingen: sangen fra «Hør sangen» flytter seg opp, og så kommer spørsmålet
-        // med en gang. Så «Kan du svaret? Rop lagfargen!», med et ekko rundt ropet, og til
-        // slutt svaret i stedet. Lysbåndene ligger dempet bak.
+        // 3. Finn koblingen: sangen fra «Hør sangen» flytter seg opp, og så kommer én melding
+        // om gangen under den: spørsmålet, «Kan du svaret?» og «Rop lagfargen!». Så roper
+        // laget «GUL!» over hele bildet, med et ekko rundt, og til slutt kommer svaret.
+        // Lysbåndene bølger dempet bak hele tida.
         $('finn').style.opacity = vises(t, FINN)
         if (vises(t, FINN)) tegnBand($('band-finn'), t)
-        // Sangen vokser og flytter seg opp fra der den sto i «Hør sangen», på ett slag. G-nøkkelen
-        // slår videre i samme takt når den er på plass.
+        // Sangen flytter seg opp fra der den sto i «Hør sangen», på ett slag. G-nøkkelen slår
+        // videre i samme takt når den er på plass. Den er borte mens ropet og svaret vises.
         const fp = ut(lin(t, FINN[0], FINN[0] + SLAG))
         for (const { el, dx, dy, k } of FLYTT) {
           el.style.transformOrigin = '0 50%'
           el.style.transform = `translate(${dx * (1 - fp)}px, ${dy * (1 - fp)}px) scale(${k + (1 - k) * fp})`
         }
+        $('kort').style.opacity = t < ROPES ? 1 : 0
         puls(document.querySelector('#kort .spiller'), t, FINN[0] + 2 * SLAG)
-        pop(document.querySelector('#kort .spor'), t, SPOR)
-        pop(document.querySelector('#kort .kan'), t, KAN, FASIT)
-        const rp = kl((t - ROPES) / 0.3), ropet = document.querySelector('#kort .ropet')
-        ropet.style.opacity = t < FASIT ? Math.min(1, rp * 4) : 0
+        pop(document.querySelector('.melding.spor'), t, SPOR, KAN)
+        pop($('kan'), t, KAN, ROP)
+        pop($('rop'), t, ROP, ROPES)
+        const rp = kl((t - ROPES) / 0.3), gul = $('gul')
+        gul.style.opacity = t < FASIT ? Math.min(1, rp * 4) : 0
         const ropStr = 0.7 + 0.3 * sprett(rp)
-        ropet.style.transform = `scale(${ropStr})`
+        gul.firstChild.style.transform = `scale(${ropStr})`
         ekko(vises(t, FINN) && t < FASIT ? t : -1, ropStr)
-        const fs = kl((t - FASIT) / 0.3), fasit = document.querySelector('#kort .fasit')
-        fasit.style.opacity = Math.min(1, fs * 4)
-        fasit.style.transform = `scale(${0.7 + 0.3 * sprett(fs)})`
+        const fs = kl((t - FASIT) / 0.3), svaret = $('svaret')
+        svaret.style.opacity = Math.min(1, fs * 4)
+        svaret.firstChild.style.transform = `scale(${0.7 + 0.3 * sprett(fs)})`
 
         // 4. Legg brikken: hånda i klippet holder en rød brikke over brettet og legger den på
         // Land 3. Bordet kommer sakte nærmere. Der brikken lander, brer det seg ringer ut.
