@@ -98,8 +98,12 @@ med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der no
 skjer, brer det seg ringer ut: der ruta trykkes, fra sangen som spilles, fra ropet i
 lagfargen, og der brikken lander. Kameraet stuper inn i ruta som velges, og rundt
 svaret «Australia» ligger konturer i fargene fra lysbåndene, som rundt G-nøkkelen i
-logofilmen. Kornet fra logofilmen ligger ikke over runden: det ble glattet bort når
-filmen ble pakket, og gjorde bare fila større.
+den fulle logofilmen.
+
+Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene bak «Finn
+koblingen» og bak linjene om spillet, og i logofilmen. Kort, tekst, bobler og klipp
+står rene over det. Kornet står stille. Korn som skifter fra bilde til bilde, blir
+glattet bort når filmen pakkes, og gjør bare fila større.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
@@ -111,13 +115,15 @@ fart. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, 
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og flyter
 rolig, uten takt. De er tegnet som lysbåndene i designet.
 
-De siste tolv og et halvt sekundene er logofilmen, hel: G-nøkkelen tegnes i én strek
-og lander i logoen, med slagordet under. Linjene om spillet går ut og bildet toner
-til svart før den, og den starter på et slag. Den har sine egne tider, og tekstene i
-den står kortere enn tekstene i runden. Logofilmen ligger heller ikke her. Skriptet
-tegner den bilde for bilde fra `logo/gehor-logofilm.html` i Gehør-repoet, i formatet
-`#nett` (1080 × 1350). Endres logofilmen der, må filmen lages på nytt her. Har den
-fått en annen lengde, stopper skriptet og ber deg rette `LOGO` i `film/film.html`.
+De siste ni og et halvt sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
+én strek og blir til logoen, med slagordet under. Den fulle logofilmen har også
+lysbånd, plater og plakater imellom, og en lysring rundt logoen. De er ikke med her.
+Linjene om spillet går ut og bildet toner til svart før den, og den starter på et
+slag. Den har sine egne tider, og tekstene i den står kortere enn tekstene i runden.
+Logofilmen ligger heller ikke her. Skriptet tegner den bilde for bilde fra
+`logo/gehor-logofilm.html` i Gehør-repoet, i formatet `#nett` (1080 × 1350) og
+varianten `enkel-utenring`. Endres logofilmen der, må filmen lages på nytt her. Har
+den fått en annen lengde, stopper skriptet og ber deg rette `LOGO` i `film/film.html`.
 
 Filmen hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den (klippene vises først

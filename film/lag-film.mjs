@@ -5,9 +5,9 @@
 //
 // Skriver bilder/film.mp4 og bilder/film-plakat.webp.
 //
-// Klippene i filmen er laget med KI og ligger i Gehør-repoet, i film/. Slutten er
-// logofilmen, som tegnes fra logo/gehor-logofilm.html samme sted. Skriptet venter å
-// finne det repoet ved siden av dette. Ligger det et annet sted, si hvor:
+// Klippene i filmen er laget med KI og ligger i Gehør-repoet, i film/. Slutten er den
+// enkle logofilmen, som tegnes fra logo/gehor-logofilm.html samme sted. Skriptet venter
+// å finne det repoet ved siden av dette. Ligger det et annet sted, si hvor:
 //
 //   GEHOR=/sti/til/gehor node film/lag-film.mjs
 import { createRequire } from 'node:module'
@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
-const CRF = 29 // 4,5 MB. Logofilmen er over halvparten: kornet og bevegelsen i den koster. 27 gir 6 MB.
+const CRF = 29 // 4,2 MB. Lavere tall gir skarpere bilde og større fil.
 const PLAKAT = 26.5 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 
 // Klippene: kilden i Gehør-repoet, og hvordan den klippes til 1080 × 1350 uten lyd.
@@ -34,8 +34,9 @@ const KLIPP = {
   legg: { kilde: 'handa-legger-brikken.mp4', inn: ['-ss', '0.3', '-t', '7.1'], crf: '20',
     vf: 'scale=1080:1920:flags=lanczos,crop=1080:1350:0:420,unsharp=5:5:0.5' },
 }
-// Logofilmen: sida den tegnes fra, og formatet (1080 × 1350). Hele logofilmen brukes.
-const LOGO = { side: join(gehor, 'logo/gehor-logofilm.html'), format: 'nett' }
+// Logofilmen: sida den tegnes fra, formatet (1080 × 1350) og varianten. Den enkle uten
+// lysring tegner bare G-nøkkelen og ordmerket. Hele den brukes.
+const LOGO = { side: join(gehor, 'logo/gehor-logofilm.html'), format: 'nett', variant: 'enkel-utenring' }
 if (!existsSync(LOGO.side)) {
   console.error(`Finner ikke ${LOGO.side}. Logofilmen ligger i Gehør-repoet: hent siste versjon av det, eller sett GEHOR til mappa det ligger i.`)
   process.exit(1)
@@ -63,10 +64,12 @@ try {
   // Logofilmen tegnes bilde for bilde fra sida i Gehør-repoet. Bildene brukes urørt i
   // filmen, og settes også sammen til film/klipp/logo.mp4, som film.html viser i nettleseren.
   mkdirSync(join(ut, 'klipp/logo'), { recursive: true })
-  await side.goto(`${pathToFileURL(LOGO.side)}#${LOGO.format}`)
+  await side.goto(`${pathToFileURL(LOGO.side)}#${LOGO.format}-${LOGO.variant}`)
   await side.evaluate(() => window.klar)
-  if ((await side.evaluate(() => document.getElementById('film').dataset.format)) !== LOGO.format) {
-    throw new Error(`Logofilmen i ${gehor} har ikke formatet «${LOGO.format}». Hent siste versjon av Gehør-repoet.`)
+  // Sida sier selv hva den tegner. En eldre utgave kjenner ikke varianten og tegner hele logofilmen.
+  const tegner = await side.evaluate(() => ({ ...document.getElementById('film').dataset }))
+  if (tegner.format !== LOGO.format || tegner.variant !== LOGO.variant) {
+    throw new Error(`Logofilmen i ${gehor} har ikke formatet «${LOGO.format}» i varianten «${LOGO.variant}». Hent siste versjon av Gehør-repoet.`)
   }
   // film.html setter av plass til logofilmen. Er den blitt lengre eller kortere, må LOGO
   // der rettes, ellers blir slutten kuttet eller stående svart.
