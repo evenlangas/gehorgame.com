@@ -93,23 +93,23 @@ klokkeslett.
 
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
-finnes, laget roper fargen, sier svaret og legger brikken. Så kommer fem linjer om
+finnes, laget roper fargen, svaret kommer og brikken legges. Så kommer fem linjer om
 spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
 det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
 seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
-et slag, og tekst, kort og bobler spretter inn på et slag.
+et slag, og tekstene spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
 med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der noe
-skjer, brer det seg ringer ut: der ruta trykkes, fra ropet i lagfargen, og der
-brikken lander. Kameraet stuper inn i ruta som velges, og rundt svaret «Australia»
-brer det seg gule konturer ut, som rundt G-nøkkelen i logofilmen. Sangen som spilles,
+skjer, brer det seg ringer ut: der ruta trykkes, og der brikken lander. Kameraet
+stuper inn i ruta som velges, og rundt ropet «GUL!» og svaret «AUSTRALIA!» brer det
+seg gule konturer ut, som rundt G-nøkkelen i logofilmen. Sangen som spilles,
 står som sangen i eksempelet på sida: tittelen, artisten under og G-nøkkelen som slår
 hvert sekund med et gult ekko, samme puls som `logo/gehor-g-nokkel-puls.svg` i
 Gehør-repoet.
 
 Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene bak «Finn
-koblingen» og bak linjene om spillet, og i logofilmen. Kort, tekst, bobler og klipp
+koblingen» og bak linjene om spillet, og i logofilmen. Tekst og klipp
 står rene over det. Kornet står stille. Korn som skifter fra bilde til bilde, blir
 glattet bort når filmen pakkes, og gjør bare fila større.
 
@@ -117,15 +117,18 @@ Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra design
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
 appen. To klipp er laget med KI: vennegjengen i «Hør sangen», og hånda som legger
 den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
-(`evenlangas/gehor`, mappa `film/`). Det siste står stille
-på første bilde mens laget roper fargen og sier svaret. «Legg brikken» klippes rett
+(`evenlangas/gehor`, mappa `film/`). «Legg brikken» klippes rett
 inn der hånda holder brikken over brettet, og brikken lander halvannet sekund etter,
-på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
+på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem linjer om
+spillet inn, én hvert sekund, og et sekund etter den siste går filmen videre. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
 tydelig, uten takt. De er tegnet som lysbåndene i designet. «Finn koblingen» har ingen
-overskrift: sangen fra «Hør sangen» vokser og flytter seg opp på ett slag, og
-spørsmålet kommer med en gang etter. Sangen og spørsmålet står rett på lysbåndene,
-uten kort.
+overskrift: sangen fra «Hør sangen» flytter seg opp øverst på ett slag, og under den
+kommer én melding om gangen: «Hvilket land skal vi frem til?», «Kan du svaret?» og
+«Rop lagfargen!». Hver melding går et kvart sekund før den neste kommer, så det synes
+at den bytter. Så roper laget «GUL!» over hele bildet, og så kommer svaret,
+«AUSTRALIA!», like stort. Teksten står rett på lysbåndene, uten kort. Brikken i
+klippet er rød, selv om laget roper gul.
 
 De siste ni og et halvt sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
 én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Den fulle logofilmen har også
@@ -147,7 +150,12 @@ dem i `film/klipp/`. Den mappa sjekkes ikke inn.
 ```bash
 node film/lag-film.mjs
 GEHOR=/sti/til/gehor node film/lag-film.mjs   # hvis Gehør-repoet ligger et annet sted
+ARBEIDERE=2 node film/lag-film.mjs             # færre faner, hvis maskina har lite minne
 ```
+
+Skriptet tegner bildene i flere faner samtidig, opptil fire. Klippene og bildene av
+logofilmen gjemmes i `film/klipp/` sammen med et fingeravtrykk av kilden, og lages
+bare på nytt når kilden er endret.
 
 ## Bildene
 
