@@ -39,6 +39,50 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   ).observe(film)
 }
 
+// Eksempelet: gjett selv. Svaret godtas med eller uten «en», i flertall og på engelsk.
+// Etter to feil kommer et hint. «Vis svaret» står der hele tiden.
+const gjett = document.querySelector('[data-gjett]')
+if (gjett) {
+  const felt = gjett.querySelector('[data-gjett-felt]')
+  const input = gjett.querySelector('input')
+  const svar = gjett.querySelector('[data-gjett-svar]')
+  const vis = gjett.querySelector('[data-gjett-vis]')
+  let feil = 0
+  felt.hidden = false
+  const riktig = (tekst) =>
+    tekst
+      .toLowerCase()
+      .replace(/[^a-zæøåäö ]/g, ' ')
+      .split(/\s+/)
+      .some((ord) => /ørn|^oe?rn(e|en|er|ene)?$|^eagles?$/.test(ord))
+  function fasit() {
+    gjett.classList.remove('galt')
+    gjett.classList.add('riktig')
+    const b = lag('b', '', 'Ørn!')
+    svar.replaceChildren(b, 'Riktig. Bandet heter Eagles, og eagle betyr ørn.')
+    input.readOnly = true
+    vis.hidden = true
+  }
+  gjett.addEventListener('submit', (e) => {
+    e.preventDefault()
+    const tekst = input.value.trim()
+    if (!tekst) return input.focus()
+    if (riktig(tekst)) return fasit()
+    feil++
+    gjett.classList.remove('galt')
+    void gjett.offsetWidth // start ristingen på nytt
+    gjett.classList.add('galt')
+    svar.textContent = feil < 2 ? `Ikke ${tekst.toLowerCase()}. Prøv igjen.` : `Ikke ${tekst.toLowerCase()} heller. Hint: se på hvem som spiller.`
+    input.select()
+  })
+  vis.addEventListener('toggle', () => {
+    if (vis.open) {
+      felt.hidden = true
+      svar.textContent = ''
+    }
+  })
+}
+
 const kjop = [...document.querySelectorAll('[data-kjop]')]
 const fast = document.querySelector('[data-kjop-fast]')
 

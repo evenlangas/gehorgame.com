@@ -84,40 +84,23 @@
         </video>
         <div class="l-tekst">
           <h2>Skjønner du koblingen?</h2>
-          <div class="l-eks">
-            <dl class="l-eks-om">
-              <div>
-                <dt>Kategori</dt>
-                <dd>Dyr</dd>
-              </div>
-              <div>
-                <dt>Vanskelighetsgrad</dt>
-                <dd><span class="l-prikker" aria-hidden="true"><i class="pa"></i><i></i><i></i><i></i><i></i></span> 1 av 5 poeng</dd>
-              </div>
-            </dl>
-            <p class="l-eks-sang">«Eye of the Tiger» <span>Survivor</span></p>
-            <p class="l-eks-spor">Hva har denne med <strong>dyr</strong> å gjøre?</p>
-            <p class="l-eks-svar">Tiger</p>
-          </div>
-          <div class="l-eks">
-            <dl class="l-eks-om">
-              <div>
-                <dt>Kategori</dt>
-                <dd>Land</dd>
-              </div>
-              <div>
-                <dt>Vanskelighetsgrad</dt>
-                <dd><span class="l-prikker" aria-hidden="true"><i class="pa"></i><i class="pa"></i><i class="pa"></i><i></i><i></i></span> 3 av 5 poeng</dd>
-              </div>
-            </dl>
-            <p class="l-eks-sang">«Down Under» <span>Men at Work</span></p>
-            <p class="l-eks-spor">Hva har denne med <strong>land</strong> å gjøre?</p>
-            <details>
-              <summary>Vis koblingen</summary>
-              <p class="l-eks-svar">Australia</p>
+          <!-- Ett eksempel å gjette selv, fra planken «Musikkquiz desember 2022». Uten JavaScript kan
+               svaret bare vises. -->
+          <form class="l-gjett" data-gjett autocomplete="off">
+            <p class="l-gjett-kat">Kategori: dyr</p>
+            <p class="l-gjett-sang">«Hotel California»<span>Eagles</span></p>
+            <label class="l-gjett-spor" for="gjett">Hva har denne med <strong>dyr</strong> å gjøre?</label>
+            <div class="l-gjett-linje" hidden data-gjett-felt>
+              <input id="gjett" name="gjett" type="text" placeholder="Skriv et dyr" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" />
+              <button type="submit">Sjekk</button>
+            </div>
+            <p class="l-gjett-svar" role="status" aria-live="polite" data-gjett-svar></p>
+            <details class="l-gjett-vis" data-gjett-vis>
+              <summary>Vis svaret</summary>
+              <p><b>Ørn.</b> Bandet heter Eagles. Eagle betyr ørn.</p>
             </details>
-          </div>
-          <p>Rop lagfargen for å svare. Riktig? Legg en brikke på ruta. Jo flere poeng, jo bedre gjemt er svaret.</p>
+          </form>
+          <p>I spillet roper laget fargen sin for å svare. Riktig? Legg en brikke på ruta.</p>
         </div>
       </section>
 

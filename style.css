@@ -279,89 +279,149 @@ body:has(.kjop-fast:not([hidden])) .landing {
   font-size: 1.1rem;
 }
 
-/* 2. Eksemplene: kategori og vanskelighetsgrad, sangen, spørsmålet, og koblingen i
-   solgult som fasiten i appen. */
-.l-eks {
-  padding: 16px 18px;
-  border: 1px solid var(--strek);
-  border-radius: 16px;
-  background: var(--kull);
+/* 2. Eksempelet: gjett selv. Ingen bokser: teksten står rett på bunnen, svaret skrives
+   på en strek, og fasiten kommer i solgult som i appen. */
+.l-gjett {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
+  margin: 6px 0 4px;
 }
-/* Kategori og vanskelighetsgrad med ledetekst, så det ikke kan misforstås. */
-.l-eks-om {
-  margin: 0 0 8px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 28px;
-}
-.l-eks-om dt {
-  font: 500 0.62rem/1 var(--wide);
+.l-gjett-kat {
+  font: 500 0.7rem/1 var(--wide);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--damp);
 }
-.l-eks-om dd {
-  margin: 7px 0 0;
+.l-gjett-sang {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font: 600 1.05rem/1.2 var(--display);
-}
-/* Fem prikker: så mange som er solgule, så vanskelig er det. */
-.l-prikker {
-  display: inline-flex;
+  flex-direction: column;
   gap: 4px;
+  font: 700 clamp(2rem, 8.5vw, 2.8rem)/1.02 var(--display);
+  letter-spacing: -0.01em;
 }
-.l-prikker i {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--strek);
-}
-.l-prikker .pa {
-  background: var(--aksent);
-}
-.l-eks-sang {
-  font: 600 1.3rem/1.2 var(--display);
-}
-.l-eks-sang span {
+.l-gjett-sang span {
   color: var(--damp);
-  font-weight: 400;
-  font-size: 1.05rem;
+  font: 400 1.2rem/1.2 var(--display);
+  letter-spacing: 0;
 }
-/* Spørsmålet laget skal svare på, med kategorien i solgult. */
-.l-eks-spor {
-  margin-bottom: 4px;
-  font: 500 1.05rem/1.3 var(--display);
+.l-gjett-spor {
+  margin-top: 6px;
+  font: 500 1.15rem/1.3 var(--display);
 }
-.l-eks-spor strong {
+.l-gjett-spor strong {
   color: var(--aksent);
   font-weight: 700;
 }
-.l-eks-svar {
-  color: var(--aksent);
-  font: 800 1.5rem/1.1 var(--wide);
+/* Svaret skrives på en strek, og «Sjekk» står som tekst i solgult ved enden av den. */
+.l-gjett-linje {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 2px solid var(--strek);
+  transition: border-color 0.2s;
 }
-.l-eks summary {
+.l-gjett-linje:focus-within {
+  border-color: var(--kritt);
+}
+.l-gjett-linje[hidden] {
+  display: none;
+}
+.l-gjett input {
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kritt);
+  font: 700 1.6rem/1 var(--display);
+  outline: none;
+}
+.l-gjett input::placeholder {
+  color: #5c5c5c;
+  font-weight: 500;
+}
+.l-gjett button {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--aksent);
+  font: 700 0.95rem/1 var(--wide);
+  cursor: pointer;
+}
+.l-gjett button:focus-visible,
+.l-gjett-vis summary:focus-visible {
+  outline: 2px solid var(--kritt);
+  outline-offset: 4px;
+}
+.l-gjett-svar {
+  min-height: 1.4em;
+  color: var(--damp);
+  font: 500 1.05rem/1.35 var(--display);
+}
+/* Uten JavaScript er det ikke noe felt, og da heller ikke plass til svar. */
+.l-gjett-linje[hidden] ~ .l-gjett-svar:empty {
+  display: none;
+}
+.l-gjett-svar b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--aksent);
+  font: 800 clamp(2.2rem, 10vw, 3rem)/1.05 var(--wide);
+}
+/* Riktig: streken blir solgul og fasiten spretter inn. Galt: linja rister litt. */
+.l-gjett.riktig .l-gjett-linje {
+  border-color: var(--aksent);
+}
+.l-gjett.riktig .l-gjett-svar {
+  color: var(--kritt);
+}
+.l-gjett.riktig .l-gjett-svar b {
+  animation: sprett 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.l-gjett.galt .l-gjett-linje {
+  border-color: #e3574a;
+  animation: rist 0.32s;
+}
+@keyframes sprett {
+  from { transform: translateY(0.5em) scale(0.85); opacity: 0; }
+}
+@keyframes rist {
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l-gjett * { animation: none !important; }
+}
+.l-gjett-vis summary {
   width: fit-content;
   min-height: 44px;
   display: flex;
   align-items: center;
-  padding: 0 16px;
-  border-radius: 12px;
-  background: var(--strek);
-  font: 600 1rem/1 var(--display);
+  color: var(--damp);
+  font: 500 1rem/1 var(--display);
+  text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
   list-style: none;
 }
-.l-eks summary::-webkit-details-marker {
+.l-gjett-vis summary::-webkit-details-marker {
   display: none;
 }
-.l-eks details[open] summary {
+.l-gjett-vis[open] summary {
   display: none;
+}
+.l-gjett-vis p {
+  font: 500 1.05rem/1.35 var(--display);
+}
+.l-gjett-vis b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--aksent);
+  font: 800 clamp(2.2rem, 10vw, 3rem)/1.05 var(--wide);
 }
 
 /* 3. Tre tall og fakta. */
