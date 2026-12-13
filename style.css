@@ -488,6 +488,15 @@ body:has(.kjop-fast:not([hidden])) .landing {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+/* Overskriften med det som er i boksen rett under. */
+.l-hode {
+  display: grid;
+  gap: 8px;
+}
+.l-hode p {
+  margin: 0;
+  font: 500 clamp(1.05rem, 3.2vw, 1.25rem) / 1.35 var(--display);
+}
 .l-fakta {
   margin: 0;
   display: grid;
