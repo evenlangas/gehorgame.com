@@ -287,12 +287,6 @@ body:has(.kjop-fast:not([hidden])) .landing {
   gap: 10px;
   margin: 6px 0 4px;
 }
-.l-gjett-kat {
-  font: 500 0.7rem/1 var(--wide);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--damp);
-}
 .l-gjett-sang {
   display: flex;
   flex-direction: column;
