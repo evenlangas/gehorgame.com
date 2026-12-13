@@ -122,7 +122,10 @@ på første bilde mens laget roper fargen og sier svaret. «Legg brikken» klipp
 inn der hånda holder brikken over brettet, og brikken lander halvannet sekund etter,
 på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
-tydelig, uten takt. I «Finn koblingen» står sangen og spørsmålet rett på dem, uten kort. De er tegnet som lysbåndene i designet.
+tydelig, uten takt. De er tegnet som lysbåndene i designet. «Finn koblingen» har ingen
+overskrift: sangen fra «Hør sangen» vokser og flytter seg opp på ett slag, og
+spørsmålet kommer med en gang etter. Sangen og spørsmålet står rett på lysbåndene,
+uten kort.
 
 De siste ni og et halvt sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
 én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Den fulle logofilmen har også

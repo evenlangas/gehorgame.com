@@ -32,7 +32,7 @@
          eksempelet på sida: G-nøkkelen som slår i takt, tittelen og artisten under. */
       .sang { position: absolute; left: 64px; display: grid; grid-template-columns: auto auto; column-gap: 30px; row-gap: 4px;
         align-items: center; color: var(--kritt); white-space: nowrap; text-shadow: 0 2px 24px rgba(0,0,0,.7); }
-      .sang b { font: 600 60px/1.1 var(--display); }
+      .sang b { font: 700 60px/1.1 var(--display); }
       .sang span { font: 400 46px/1.15 var(--display); color: var(--damp); }
       .spiller { grid-row: span 2; overflow: visible; fill: var(--aksent); }
       .spiller .ekko { fill: none; stroke: var(--aksent); }
@@ -185,11 +185,11 @@
         <div class="tekst nede" id="t-hor">Hør sangen.</div>
       </div>
 
-      <!-- Finn koblingen: sangen og artisten, så spørsmålet og svaret. -->
+      <!-- Finn koblingen: sangen fra «Hør sangen» vokser og flytter seg opp hit, og så kommer
+           spørsmålet og svaret. -->
       <div class="lag" id="finn">
         <canvas class="band" id="band-finn" width="432" height="540"></canvas>
         <canvas class="korn ruglete" width="1080" height="1350"></canvas><canvas class="korn lyse" width="1080" height="1350"></canvas>
-        <div class="tekst oppe" id="t-finn">Finn koblingen.</div>
         <div id="kort">
           <div class="kort-sang"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><div class="tittel">Down Under</div><div class="artist">Men at Work</div></div>
           <div class="spor">Hvilket <b>land</b> skal vi<br />frem til?</div>
@@ -227,10 +227,12 @@
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
-      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 15.5], ROP = [15.5, 18.5], SVAR = [18.5, 21.5], LEGG = [21.5, 24], SLUTT = [24, 31.5], LOGO = [31.5, 41]
+      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 13], ROP = [13, 16], SVAR = [16, 19], LEGG = [19, 21.5], SLUTT = [21.5, 29], LOGO = [29, 38.5]
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
+      // I «Finn koblingen» kommer spørsmålet ett slag inn, og svaret to sekunder etter det.
+      const SPOR = FINN[0] + SLAG, SVARER = SPOR + 4 * SLAG
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
       const lin = (t, a, b) => kl((t - a) / (b - a))
@@ -439,7 +441,7 @@
       // svaret, ropet og brikken som lander.
       const ROD = '#e3574a', LYS = '#fff3b0'
       const GLIMT = [
-        [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [FINN[0] + 5, 0.3, LYS, 400, 1010],
+        [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [SVARER, 0.3, LYS, 400, 1010],
         [ROP[0], 0.3, LYS, 540, 675], [ROP[0] + PAUSE, 0.2, ROD, 800, 1060], [SVAR[0] + PAUSE, 0.2, ROD, 760, 1060],
         [LEGG[0], 0.3, LYS, 540, 675], [LANDER, 0.26, LYS, ...LANDER_HER], [SLUTT[0], 0.3, LYS, 540, 675],
       ]
@@ -450,7 +452,7 @@
       // rundt samme feste.
       const EKKO = '#ffe14a' // hovedfargen, som G-nøkkelen
       function ekko(t, k) {
-        const x = $('ekko').getContext('2d'), e = t - (FINN[0] + 5) - 0.1
+        const x = $('ekko').getContext('2d'), e = t - SVARER - 0.1
         x.setTransform(1, 0, 0, 1, 0, 0)
         x.clearRect(0, 0, 1080, 1350)
         if (e < 0 || e > 1.6) return
@@ -478,15 +480,18 @@
         x.globalCompositeOperation = 'source-over'
       }
 
-      // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. SVARET er der grunnlinja til
+      // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. FLYTT sier
+      // hvor langt og hvor mye nøkkelen, tittelen og artisten i kortet flytter og vokser fra
+      // sangen i «Hør sangen». SVARET er der grunnlinja til
       // svaret starter (x, y), og festet ordet forstørres rundt (ox, oy): venstre kant, midt
       // i høyden. Delene måles der de står i ro, uten forstørring og sprett. Oppsettet
       // er først riktig når skriftene er lastet, så det måles én gang til da. window.maalt
       // løses når det er gjort, og lag-film.mjs venter på den.
-      let RUTE, SVARET
+      let RUTE, SVARET, FLYTT = []
       function maal() {
         const svar = document.querySelector('#kort .svar'), merke = document.createElement('i')
-        const iRo = [$('kamera'), $('hor'), document.querySelector('#hor .sang'), $('finn'), $('kort'), svar]
+        const kortet = [...document.querySelectorAll('#kort .kort-sang > *')]
+        const iRo = [$('kamera'), $('hor'), document.querySelector('#hor .sang'), $('finn'), $('kort'), svar, ...kortet]
         const foer = iRo.map((el) => el.style.transform)
         for (const el of iRo) el.style.transform = 'none'
         merke.style.cssText = 'display:inline-block;width:0;height:0'
@@ -494,12 +499,20 @@
         const s = $('scene').getBoundingClientRect(), m = merke.getBoundingClientRect(), o = svar.getBoundingClientRect()
         const midt = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top] }
         RUTE = midt($('app-valgt'))
+        // Venstre kant, midt i høyden, og bredden eller skriftstørrelsen, for hver del av sangen.
+        const feste = (el) => { const r = el.getBoundingClientRect(); return [r.left - s.left, r.top + r.height / 2 - s.top, r.width] }
+        const str = (el) => parseFloat(getComputedStyle(el).fontSize)
+        FLYTT = ['.spiller', 'b', 'span'].map((sel, i) => {
+          const fra = document.querySelector(`#hor .sang ${sel}`), til = kortet[i]
+          const [x0, y0, b0] = feste(fra), [x1, y1, b1] = feste(til)
+          return { el: til, dx: x0 - x1, dy: y0 - y1, k: i ? str(fra) / str(til) : b0 / b1 }
+        })
         merke.remove()
         SVARET = { tekst: svar.textContent, x: m.left - s.left, y: m.top - s.top, ox: o.left - s.left, oy: o.top + o.height / 2 - s.top }
         iRo.forEach((el, i) => (el.style.transform = foer[i]))
       }
       maal()
-      window.maalt = Promise.all(['800 108px Unbounded', '600 48px Outfit'].map((skrift) => document.fonts.load(skrift))).then(maal)
+      window.maalt = Promise.all(['800 108px Unbounded', '700 112px Outfit', '400 60px Outfit'].map((skrift) => document.fonts.load(skrift))).then(maal)
 
       function sett(t) {
         window.klar = Promise.resolve()
@@ -532,17 +545,20 @@
         pop(document.querySelector('#hor .sang'), t, HOR[0] + PAUSE)
         puls(document.querySelector('#hor .spiller'), t, HOR[0] + PAUSE + 2 * SLAG)
 
-        // 3. Finn koblingen: først teksten, så kortet med sangen og artisten.
-        // Så kommer spørsmålet, og til slutt svaret, med et ekko rundt. Lysbåndene ligger
-        // dempet bak.
+        // 3. Finn koblingen: sangen fra «Hør sangen» flytter seg opp, og så kommer spørsmålet
+        // med en gang, og til slutt svaret, med et ekko rundt. Lysbåndene ligger dempet bak.
         $('finn').style.opacity = vises(t, FINN)
-        $('finn').style.transform = `scale(${dytt(t, FINN[0])})`
         if (vises(t, FINN)) tegnBand($('band-finn'), t)
-        tittel($('t-finn'), t, FINN[0])
-        pop($('kort'), t, FINN[0] + PAUSE)
-        puls(document.querySelector('#kort .spiller'), t, FINN[0] + PAUSE + 2 * SLAG)
-        pop(document.querySelector('#kort .spor'), t, FINN[0] + 3)
-        const sv = kl((t - FINN[0] - 5) / 0.3)
+        // Sangen vokser og flytter seg opp fra der den sto i «Hør sangen», på ett slag. G-nøkkelen
+        // slår videre i samme takt når den er på plass.
+        const fp = ut(lin(t, FINN[0], FINN[0] + SLAG))
+        for (const { el, dx, dy, k } of FLYTT) {
+          el.style.transformOrigin = '0 50%'
+          el.style.transform = `translate(${dx * (1 - fp)}px, ${dy * (1 - fp)}px) scale(${k + (1 - k) * fp})`
+        }
+        puls(document.querySelector('#kort .spiller'), t, FINN[0] + 2 * SLAG)
+        pop(document.querySelector('#kort .spor'), t, SPOR)
+        const sv = kl((t - SVARER) / 0.3)
         const svar = document.querySelector('#kort .svar')
         svar.style.opacity = Math.min(1, sv * 4)
         const svarStr = 0.7 + 0.3 * sprett(sv)
