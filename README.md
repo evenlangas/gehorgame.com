@@ -88,17 +88,18 @@ Hos domeneleverandøren peker `gehorgame.com` til GitHub Pages med A-oppføringe
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
 finnes, laget roper fargen, sier svaret og legger brikken. Så kommer fem linjer om
-spillet, og til slutt logofilmen. Hver tekst står i minst 2,5 sekunder, og det
-teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte seg.
-Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på et
-slag, og tekst, kort og bobler spretter inn på et slag.
+spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
+det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
+seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
+et slag, og tekst, kort og bobler spretter inn på et slag.
 
-Filmen ser ut som logofilmen den slutter med. Over alt ligger det samme kornet og en
-mørk kant. Hvert klipp lander med et lysglimt og et lite dytt, og overskriftene
-kommer inn ord for ord. Der noe skjer, brer det seg ringer ut: der ruta trykkes, fra
-sangen som spilles, fra ropet i lagfargen, og der brikken lander. Kameraet stuper inn
-i ruta som velges, og rundt svaret «Australia» ligger konturer i fargene fra
-lysbåndene, som rundt G-nøkkelen i logofilmen.
+Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
+med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der noe
+skjer, brer det seg ringer ut: der ruta trykkes, fra sangen som spilles, fra ropet i
+lagfargen, og der brikken lander. Kameraet stuper inn i ruta som velges, og rundt
+svaret «Australia» ligger konturer i fargene fra lysbåndene, som rundt G-nøkkelen i
+logofilmen. Kornet fra logofilmen ligger ikke over runden: det ble glattet bort når
+filmen ble pakket, og gjorde bare fila større.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
@@ -110,10 +111,13 @@ fart. Etter brikken spretter fem linjer om spillet inn, én om gangen. Bak dem, 
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og flyter
 rolig, uten takt. De er tegnet som lysbåndene i designet.
 
-De siste tolv sekundene er logofilmen: G-nøkkelen tegnes i én strek og lander i
-logoen, med slagordet under. Den ligger heller ikke her. Skriptet tegner den bilde
-for bilde fra `logo/gehor-logofilm.html` i Gehør-repoet, i formatet `#nett`
-(1080 × 1350). Endres logofilmen der, må filmen lages på nytt her.
+De siste tolv og et halvt sekundene er logofilmen, hel: G-nøkkelen tegnes i én strek
+og lander i logoen, med slagordet under. Linjene om spillet går ut og bildet toner
+til svart før den, og den starter på et slag. Den har sine egne tider, og tekstene i
+den står kortere enn tekstene i runden. Logofilmen ligger heller ikke her. Skriptet
+tegner den bilde for bilde fra `logo/gehor-logofilm.html` i Gehør-repoet, i formatet
+`#nett` (1080 × 1350). Endres logofilmen der, må filmen lages på nytt her. Har den
+fått en annen lengde, stopper skriptet og ber deg rette `LOGO` i `film/film.html`.
 
 Filmen hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den (klippene vises først

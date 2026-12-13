@@ -21,7 +21,7 @@ import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
-const CRF = 29 // kornet koster: 27 gir 9 MB, 29 gir 5,5 MB uten at det synes
+const CRF = 29 // 4,5 MB. Logofilmen er over halvparten: kornet og bevegelsen i den koster. 27 gir 6 MB.
 const PLAKAT = 26.5 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 
 // Klippene: kilden i Gehør-repoet, og hvordan den klippes til 1080 × 1350 uten lyd.
@@ -34,13 +34,10 @@ const KLIPP = {
   legg: { kilde: 'handa-legger-brikken.mp4', inn: ['-ss', '0.3', '-t', '7.1'], crf: '20',
     vf: 'scale=1080:1920:flags=lanczos,crop=1080:1350:0:420,unsharp=5:5:0.5' },
 }
-// Logofilmen: sida den tegnes fra, formatet (1080 × 1350), og tida i den filmen
-// klippet går fra og til. Det starter 0,3 sekunder ute, der bildet er tonet inn og rett
-// før kula spretter fram, og varer ut. Da faller slagene i logofilmen på slagene i
-// filmen. film.html regner med akkurat disse tidene.
-const LOGO = { side: join(gehor, 'logo/gehor-logofilm.html'), format: 'nett', fra: 0.3, til: 12.5 }
+// Logofilmen: sida den tegnes fra, og formatet (1080 × 1350). Hele logofilmen brukes.
+const LOGO = { side: join(gehor, 'logo/gehor-logofilm.html'), format: 'nett' }
 if (!existsSync(LOGO.side)) {
-  console.error(`Finner ikke ${LOGO.side}. Logofilmen ligger i Gehør-repoet. Sett GEHOR til mappa det ligger i.`)
+  console.error(`Finner ikke ${LOGO.side}. Logofilmen ligger i Gehør-repoet: hent siste versjon av det, eller sett GEHOR til mappa det ligger i.`)
   process.exit(1)
 }
 // Fargene regnes om etter BT.709 og merkes slik, som spillere venter av film i HD.
@@ -71,13 +68,24 @@ try {
   if ((await side.evaluate(() => document.getElementById('film').dataset.format)) !== LOGO.format) {
     throw new Error(`Logofilmen i ${gehor} har ikke formatet «${LOGO.format}». Hent siste versjon av Gehør-repoet.`)
   }
+  // film.html setter av plass til logofilmen. Er den blitt lengre eller kortere, må LOGO
+  // der rettes, ellers blir slutten kuttet eller stående svart.
+  const logoLengde = await side.evaluate(() => window.LENGDE)
+  const plan = await nettleser.newPage()
+  await plan.goto('http://127.0.0.1:8177/film/film.html')
+  const logoPlass = await plan.evaluate(() => LOGO[1] - LOGO[0])
+  await plan.close()
+  if (Math.abs(logoPlass - logoLengde) > 1e-6) {
+    throw new Error(`Logofilmen er ${logoLengde} sekunder, men film/film.html setter av ${logoPlass}. Rett LOGO der.`)
+  }
   const lerret = side.locator('#film')
-  for (let i = 0; i < Math.round((LOGO.til - LOGO.fra) * FPS); i++) {
-    await side.evaluate((t) => window.sett(t), LOGO.fra + i / FPS)
+  for (let i = 0; i < Math.round(logoLengde * FPS); i++) {
+    await side.evaluate((t) => window.sett(t), i / FPS)
     await lerret.screenshot({ path: join(ut, 'klipp/logo', String(i).padStart(4, '0') + '.png') })
   }
+  // Et nøkkelbilde hvert halve sekund, så film.html kan hoppe i klippet uten å hakke.
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', join(ut, 'klipp/logo/%04d.png'), ...FARGER,
-    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-movflags', '+faststart', '-an', join(rot, 'film/klipp/logo.mp4')])
+    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-g', '15', '-movflags', '+faststart', '-an', join(rot, 'film/klipp/logo.mp4')])
   // De andre klippene gis også til sida som stillbilder, så hvert bilde i filmen blir riktig.
   for (const navn of Object.keys(KLIPP)) {
     mkdirSync(join(ut, 'klipp', navn), { recursive: true })

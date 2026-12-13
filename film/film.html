@@ -25,7 +25,7 @@
          lander. De er de samme som ringene rundt kula i starten av logofilmen. */
       .ring { position: absolute; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--aksent); opacity: 0; pointer-events: none; }
       /* Ropet er i lagfargen. Rødt på tre og røde brikker trenger lys rundt seg for å synes. */
-      .ring.rop { border-color: #ff7765; box-shadow: 0 0 22px rgba(227, 87, 74, 0.9), inset 0 0 22px rgba(227, 87, 74, 0.9); }
+      .ring.rop { border-color: #e3574a; box-shadow: 0 0 22px rgba(227, 87, 74, 0.9), inset 0 0 22px rgba(227, 87, 74, 0.9); }
       .nede { bottom: 84px; }
       .oppe { top: 60px; }
       /* Sangen som høres. Filmen er uten lyd, så den står som tekst. */
@@ -103,12 +103,11 @@
         font: 600 68px/1.1 var(--display); color: var(--kritt); white-space: nowrap; }
       #fakta li { opacity: 0; }
       #fakta b { font: 800 84px/1 var(--wide); color: var(--aksent); margin: 0 .06em; text-shadow: 0 0 26px rgba(255,225,74,.35); }
-      /* Over alle delene unntatt logofilmen, som har sitt eget: et lysglimt i klippene,
-         mørkere kanter og kornet fra trykket, så hele filmen ser ut som logofilmen. */
-      #glimt, #vignett, #korn { position: absolute; inset: 0; pointer-events: none; }
+      /* Over alle delene unntatt logofilmen, som har sitt eget: et lysglimt i klippene og
+         mørkere kanter, som i logofilmen. */
+      #glimt, #vignett { position: absolute; inset: 0; pointer-events: none; }
       #glimt { mix-blend-mode: screen; opacity: 0; }
       #vignett { background: radial-gradient(circle 968px at 50% 50%, rgba(0,0,0,0) 50%, rgba(0,0,0,.34) 100%); }
-      #korn { mix-blend-mode: overlay; opacity: .32; background-size: 368px 368px; }
       #svart { position: absolute; inset: 0; background: #000; opacity: 0; }
     </style>
   </head>
@@ -214,7 +213,6 @@
       </div>
       <div id="glimt"></div>
       <div id="vignett"></div>
-      <div id="korn"></div>
       <div id="svart"></div>
     </div>
 
@@ -225,9 +223,9 @@
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
-      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 15.5], ROP = [15.5, 18.5], SVAR = [18.5, 21.5], LEGG = [21.5, 27], SLUTT = [27, 34.3], LOGO = [34.3, 46.5]
-      // Klippet av logofilmen starter 0,3 sekunder ute i den (se lag-film.mjs). Da faller
-      // slagene i den på slagene her, og bildene i klippet på bildene i filmen.
+      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 15.5], ROP = [15.5, 18.5], SVAR = [18.5, 21.5], LEGG = [21.5, 27], SLUTT = [27, 34.5], LOGO = [34.5, 47]
+      // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
+      // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
       const $ = (id) => document.getElementById(id)
       const kl = (x) => Math.max(0, Math.min(1, x))
@@ -241,13 +239,6 @@
       const sprett = (x) => { x = kl(x); const c = 2.2; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2) }
       const vises = (t, [a, b]) => (t >= a && t < b ? 1 : 0)
       const rgba = (h, a) => `rgba(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16))},${a})`
-      // Tilfeldige tall som er de samme hver gang.
-      const tilfeldig = (fro) => () => {
-        fro = (fro + 0x6d2b79f5) | 0
-        let x = Math.imul(fro ^ (fro >>> 15), 1 | fro)
-        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x
-        return ((x ^ (x >>> 14)) >>> 0) / 4294967296
-      }
       // Inn med et sprett: opp fra litt under på 0,22 sekunder. Borte før t0 og fra slutt.
       function pop(el, t, t0, slutt = Infinity) {
         const p = kl((t - t0) / 0.22)
@@ -261,7 +252,7 @@
       function tittel(el, t, t0, slutt = Infinity) {
         el.style.opacity = t >= t0 && t < slutt ? 1 : 0
         ;[...el.children].forEach((ord, i) => {
-          const p = kl((t - t0 - i * 0.09) / 0.42)
+          const p = kl((t - t0 - i * 0.08) / 0.4)
           ord.firstChild.style.transform = `translateY(${(1 - sprett(p)) * 1.15}em)`
           ord.firstChild.style.opacity = Math.min(1, p * 4)
         })
@@ -329,7 +320,7 @@
       // ligger i film/klipp/, som lag-film.mjs lager av kildene i Gehør-repoet. Med BILDER
       // (satt av lag-film.mjs) vises ett stillbilde per bilde i filmen, og window.klar løses
       // når det er tegnet. Ellers vises klippet i nettleseren. kt er tida i klippet.
-      const KLIPP_FPS = 30, KLIPP_BILDER = { hor: [108, 'jpg'], legg: [214, 'jpg'], logo: [366, 'png'] }
+      const KLIPP_FPS = 30, KLIPP_BILDER = { hor: [108, 'jpg'], legg: [214, 'jpg'], logo: [Math.round((LOGO[1] - LOGO[0]) * KLIPP_FPS), 'png'] }
       window.klar = Promise.resolve()
       function klipp(navn, kt, synlig) {
         const v = $(navn + '-klipp'), b = $(navn + '-bilde')
@@ -395,20 +386,6 @@
         ctx.putImageData(img, 0, 0)
       }
 
-      // Kornet fra trykket, som i logofilmen: en flis med støy som flytter seg 15 ganger i
-      // sekundet.
-      $('korn').style.backgroundImage = (() => {
-        const n = 320, l = document.createElement('canvas')
-        l.width = l.height = n
-        const x = l.getContext('2d'), b = x.createImageData(n, n), r = tilfeldig(7)
-        for (let i = 0; i < n * n; i++) {
-          b.data[i * 4] = b.data[i * 4 + 1] = b.data[i * 4 + 2] = 128 + (r() + r() + r() - 1.5) * 92
-          b.data[i * 4 + 3] = 255
-        }
-        x.putImageData(b, 0, 0)
-        return `url(${l.toDataURL()})`
-      })()
-
       // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp, og ett der noe skjer:
       // svaret, ropet og brikken som lander.
       const ROD = '#e3574a', LYS = '#fff3b0'
@@ -419,12 +396,16 @@
       ]
 
       // Ekkoet rundt svaret: omriss i jevn avstand fra bokstavene, ytterst først. En bred
-      // strek langs omrisset, med innsiden visket ut, gir en tynn linje i avstanden.
+      // strek langs omrisset, med innsiden visket ut, gir en tynn linje i avstanden. Ordet
+      // spretter mens ekkoet starter, så ekkoet tegnes i samme forstørring k som ordet har,
+      // rundt samme feste.
       const EKKO = ['#c9f6ff', '#3f6df0', '#6f5cf2', '#f0503c', '#ffb347', '#52b83c']
-      function ekko(t) {
+      function ekko(t, k) {
         const x = $('ekko').getContext('2d'), e = t - (FINN[0] + 5) - 0.1
+        x.setTransform(1, 0, 0, 1, 0, 0)
         x.clearRect(0, 0, 1080, 1350)
         if (e < 0 || e > 1.6) return
+        x.setTransform(k, 0, 0, k, SVARET.ox * (1 - k), SVARET.oy * (1 - k))
         x.font = '800 108px Unbounded'
         x.letterSpacing = '-1.08px'
         x.textBaseline = 'alphabetic'
@@ -450,7 +431,8 @@
 
       // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. LYD er
       // midten av stolpene ved sangen, der lyden kommer fra. SVARET er der grunnlinja til
-      // svaret starter. Delene måles der de står i ro, uten forstørring og sprett. Oppsettet
+      // svaret starter (x, y), og festet ordet forstørres rundt (ox, oy): venstre kant, midt
+      // i høyden. Delene måles der de står i ro, uten forstørring og sprett. Oppsettet
       // er først riktig når skriftene er lastet, så det måles én gang til da. window.maalt
       // løses når det er gjort, og lag-film.mjs venter på den.
       let RUTE, LYD, SVARET
@@ -461,12 +443,12 @@
         for (const el of iRo) el.style.transform = 'none'
         merke.style.cssText = 'display:inline-block;width:0;height:0'
         svar.prepend(merke)
-        const s = $('scene').getBoundingClientRect(), m = merke.getBoundingClientRect()
+        const s = $('scene').getBoundingClientRect(), m = merke.getBoundingClientRect(), o = svar.getBoundingClientRect()
         const midt = (el) => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top] }
         RUTE = midt($('app-valgt'))
         LYD = midt(document.querySelector('.takt'))
         merke.remove()
-        SVARET = { tekst: svar.textContent, x: m.left - s.left, y: m.top - s.top }
+        SVARET = { tekst: svar.textContent, x: m.left - s.left, y: m.top - s.top, ox: o.left - s.left, oy: o.top + o.height / 2 - s.top }
         iRo.forEach((el, i) => (el.style.transform = foer[i]))
       }
       maal()
@@ -525,8 +507,9 @@
         const sv = kl((t - FINN[0] - 5) / 0.3)
         const svar = document.querySelector('#kort .svar')
         svar.style.opacity = Math.min(1, sv * 4)
-        svar.style.transform = `scale(${0.7 + 0.3 * sprett(sv)})`
-        ekko(vises(t, FINN) ? t : -1)
+        const svarStr = 0.7 + 0.3 * sprett(sv)
+        svar.style.transform = `scale(${svarStr})`
+        ekko(vises(t, FINN) ? t : -1, svarStr)
 
         // 4. Rop lagfargen. 5. Si svaret. Én boble om gangen, fra den røde haugen, og ropet
         // brer seg ut som ringer i lagfargen. Bordet i klippet står stille bak, og kommer
@@ -554,17 +537,18 @@
         // 6. Legg brikken: hånda i klippet henter en rød brikke og legger den på Land 3. Der
         // den lander, brer det seg ringer ut over brettet.
         tittel($('t-legg'), t, LEGG[0], LEGG[1])
-        ring($('land-ring-1'), (t - LANDER) / 0.9, ...LANDER_HER, 26, 150, 0.8, 0.78)
-        ring($('land-ring-2'), (t - LANDER - 0.09) / 0.9, ...LANDER_HER, 26, 150, 0.4, 0.78)
+        // Ringene er borte et halvt sekund etter, før bildet lag-film.mjs tar plakaten fra.
+        ring($('land-ring-1'), (t - LANDER) / 0.5, ...LANDER_HER, 26, 150, 0.8, 0.78)
+        ring($('land-ring-2'), (t - LANDER - 0.07) / 0.44, ...LANDER_HER, 26, 150, 0.4, 0.78)
 
         // 7. Tallene: lysbåndene flyter rolig bak, og linjene spretter inn én om gangen, på
-        // hvert andre slag, og blir stående. Til slutt går de ut, og det blir mørkt og stille
-        // før logofilmen.
+        // hvert andre slag, og blir stående. Det siste halve sekundet går de ut, og bildet
+        // toner til svart før logofilmen.
         $('slutt').style.opacity = vises(t, SLUTT)
         $('slutt').style.transform = `scale(${dytt(t, SLUTT[0])})`
         if (vises(t, SLUTT)) tegnBand($('band-slutt'), t)
-        const gaar = SLUTT[1] - 0.25
-        $('band-slutt').style.opacity = 0.2 * (1 - fra(t, gaar, SLUTT[1]))
+        const gaar = SLUTT[1] - 0.5
+        $('band-slutt').style.opacity = 0.2 * (1 - fra(t, gaar, SLUTT[1] - 0.1))
         document.querySelectorAll('#fakta li').forEach((li, i) => {
           pop(li, t, SLUTT[0] + SLAG + i * 2 * SLAG)
           const u = fra(t, gaar + i * 0.02, gaar + 0.16 + i * 0.02)
@@ -575,18 +559,17 @@
         $('logo').style.opacity = vises(t, LOGO)
         klipp('logo', t - LOGO[0], vises(t, LOGO))
 
-        // Over det hele, fram til logofilmen: lysglimtene, mørkere kanter og kornet.
+        // Over det hele, fram til logofilmen: lysglimtene og mørkere kanter.
         const foer = t < LOGO[0] ? 1 : 0
         const g = GLIMT.findLast((g) => g[0] <= t)
         const styrke = g ? g[1] * Math.exp(-(t - g[0]) * 8) : 0
         $('glimt').style.opacity = styrke > 0.004 ? styrke * foer : 0
         if (g) $('glimt').style.background = `radial-gradient(circle 950px at ${g[3]}px ${g[4]}px, ${rgba(g[2], 1)} 0, ${rgba(g[2] === LYS ? '#ffe14a' : g[2], 0.28)} 45%, rgba(0,0,0,0) 100%)`
         $('vignett').style.opacity = foer
-        $('korn').style.display = foer ? '' : 'none'
-        const flytt = tilfeldig(Math.floor(t * 15) + 3)
-        $('korn').style.backgroundPosition = `${Math.floor(flytt() * 320)}px ${Math.floor(flytt() * 320)}px`
-        // Svart i skjøten, så filmen kan gå i løkke. Logofilmen toner selv ut til slutt.
-        $('svart').style.opacity = Math.max(1 - fra(t, 0, 0.2), fra(t, LENGDE - 0.25, LENGDE - 0.02))
+        // Svart i skjøtene: inn fra svart i starten, til svart før logofilmen, som selv toner
+        // inn fra svart, og til svart til slutt, så filmen kan gå i løkke.
+        const tilSvart = t < LOGO[0] ? fra(t, SLUTT[1] - 0.25, SLUTT[1] - 0.02) : fra(t, LENGDE - 0.25, LENGDE - 0.02)
+        $('svart').style.opacity = Math.max(1 - fra(t, 0, 0.2), tilSvart)
       }
 
       sett(0)
