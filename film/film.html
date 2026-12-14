@@ -91,7 +91,12 @@
       .ropt span { font: 800 112px/1 var(--wide); letter-spacing: -0.01em; color: var(--aksent); white-space: nowrap; }
       /* Ekkoet rundt «GUL!» og «AUSTRALIA!»: gule omriss som brer seg ut fra ordet, slik de gjør
          rundt G-nøkkelen i logofilmen. */
-      #ekko { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none; }
+      #ekko, #ekko-velg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none; }
+      /* Ruta som er valgt, Land 3, står over hele bildet med det samme ekkoet, mens bordet
+         dempes bak. Ruta selv dempes ikke, og teksten står under den. */
+      #dempe { position: absolute; inset: 0; opacity: 0; }
+      #valgt-tekst { align-items: flex-start; padding-top: 960px; }
+      #valgt-tekst span { font-size: 84px; }
       /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
          og rolige. */
       .band { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; filter: blur(13px); mix-blend-mode: screen; opacity: .2; }
@@ -156,6 +161,9 @@
         </div>
         <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-velg">Velg en rute.</div>
+        <div id="dempe"></div>
+        <div class="ropt" id="valgt-tekst"><span>LAND, 3 POENG</span></div>
+        <canvas id="ekko-velg" width="1080" height="1350"></canvas>
       </div>
 
       <!-- Legg brikken: klippet av hånda som legger den røde brikken på Land 3. -->
@@ -222,7 +230,10 @@
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
-      const VELG = [0, 4], HOR = [4, 8], FINN = [8, 16.5], LEGG = [16.5, 19], SLUTT = [19, 25], LOGO = [25, 34.5]
+      const VELG = [0, 6], HOR = [6, 10], FINN = [10, 18.5], LEGG = [18.5, 21], SLUTT = [21, 27], LOGO = [27, 36.5]
+      // Et sekund etter trykket på ruta står ruta som er valgt, «LAND, 3 POENG», over hele
+      // bildet med et ekko rundt, mens bordet dempes bak.
+      const VALGT = 7 * SLAG
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
@@ -448,8 +459,8 @@
       // spretter mens ekkoet starter, så ekkoet tegnes i samme forstørring k som ordet har,
       // rundt midten av ordet. Avstandene følger skriftstørrelsen.
       const EKKO = '#ffe14a' // hovedfargen, som G-nøkkelen
-      function ekko(t, ROPET, t0, k) {
-        const x = $('ekko').getContext('2d'), e = t - t0 - 0.1
+      function ekko(t, ROPET, t0, k, lerret = $('ekko')) {
+        const x = lerret.getContext('2d'), e = t - t0 - 0.1
         if (e < 0 || e > 1.6) return
         x.setTransform(k, 0, 0, k, ROPET.ox * (1 - k), ROPET.oy * (1 - k))
         x.font = `800 ${ROPET.str}px Unbounded`
@@ -521,8 +532,23 @@
         // 1. Velg en rute: hele bordet, så raskt inn på mobilen, og ett trykk på Land, 3 poeng.
         // Ringer brer seg ut fra trykket. Rett før klippet farer kameraet inn i ruta.
         $('bord').style.opacity = vises(t, VELG)
-        tittel($('t-velg'), t, 0.25)
+        tittel($('t-velg'), t, 0.25, VALGT)
         kamera(t)
+        // Ruta som er valgt: bordet dempes, og «LAND, 3 POENG» spretter inn med ekko. Det er
+        // borte når kameraet farer inn i ruta.
+        const dykk = VELG[1] - 0.25
+        // Ruta ligger der kameraet står når det har kommet inn på mobilen.
+        const [vx, vy] = [RUTE[0] * MOBIL[0] + MOBIL[1], RUTE[1] * MOBIL[0] + MOBIL[2]]
+        $('dempe').style.background = `radial-gradient(circle at ${vx}px ${vy}px, rgba(10,10,10,0) 0 52px, rgba(10,10,10,.82) 96px)`
+        $('dempe').style.opacity = fra(t, VALGT - 0.2, VALGT + 0.1) * (1 - fra(t, dykk, VELG[1] - 0.05))
+        const ev = $('ekko-velg').getContext('2d')
+        ev.clearRect(0, 0, 1080, 1350)
+        {
+          const p = kl((t - VALGT) / 0.3), el = $('valgt-tekst'), str = 0.7 + 0.3 * sprett(p), her = t >= VALGT && t < dykk
+          el.style.opacity = her ? Math.min(1, p * 4) : 0
+          el.firstChild.style.transform = `scale(${str})`
+          if (her) ekko(t, ROPT['valgt-tekst'], VALGT, str, $('ekko-velg'))
+        }
         const valgt = $('app-valgt')
         const tr = fra(t, 2.5, 2.65)
         const tx = valgt.offsetLeft + valgt.offsetWidth / 2, ty = valgt.offsetTop + valgt.offsetHeight / 2

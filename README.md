@@ -93,7 +93,9 @@ klokkeslett.
 
 Den lydløse filmen under toppen viser en runde med «Down Under» fra planken «To
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
-finnes, laget roper fargen, svaret kommer og brikken legges. Så kommer fem linjer om
+finnes, laget roper fargen, svaret kommer og brikken legges. Når ruta er valgt,
+dempes bordet rundt den, og «LAND, 3 POENG» spretter inn under ruta med samme gule
+ekko som ropet og svaret, før kameraet stuper inn i ruta. Så kommer fem linjer om
 spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
 det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
 seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
