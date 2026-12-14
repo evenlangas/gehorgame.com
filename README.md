@@ -95,7 +95,9 @@ Den lydløse filmen under toppen viser en runde med «Down Under» fra planken �
 generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, koblingen
 finnes, laget roper fargen, svaret kommer og brikken legges. Når ruta er valgt,
 dempes bordet rundt den, og «LAND, 3 POENG» spretter inn under ruta med samme gule
-ekko som ropet og svaret, før kameraet stuper inn i ruta. Så kommer fem linjer om
+ekko som ropet og svaret. Så kommer «Snu telefonen.», og telefonen snus med
+skjermen ned, for det er det som starter sangen. Mens sangen spilles, er tittelen
+uskarp til laget kjenner den igjen, for ingen vet hva som spilles. Så kommer fem linjer om
 spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
 det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
 seg. Unntaket er «Sangen spilles.», som går rett før sangen kommer, så det er én ting
@@ -104,8 +106,7 @@ et slag, og tekstene spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
 med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der noe
-skjer, brer det seg ringer ut der ruta trykkes. Kameraet
-stuper inn i ruta som velges, og rundt ropet «GUL!» og svaret «AUSTRALIA!» brer det
+skjer, brer det seg ringer ut der ruta trykkes. Rundt ropet «GUL!» og svaret «AUSTRALIA!» brer det
 seg gule konturer ut, som rundt G-nøkkelen i logofilmen. Sangen som spilles,
 står som sangen i eksempelet på sida: tittelen, artisten under og G-nøkkelen som slår
 hvert sekund med et gult ekko, samme puls som `logo/gehor-g-nokkel-puls.svg` i
