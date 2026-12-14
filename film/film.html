@@ -99,11 +99,12 @@
       /* Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene, og
          under kort og tekst. Det er det samme som i logofilmen filmen slutter med: det gjør
          båndene ruglete og setter lyse korn i det mørke, og det står stille. Delene har
-         blekket som egen bakgrunn, så kornet blandes med den. */
+         blekket som egen bakgrunn, så kornet blandes med den. Styrken er målt mot
+         poengbrettet i designet: like ruglete bånd, og få lyse korn i det mørke. */
       #finn, #slutt { background: var(--blekk); }
       .korn { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; }
       .korn.ruglete { mix-blend-mode: overlay; opacity: .5; }
-      .korn.lyse { opacity: .1; }
+      .korn.lyse { opacity: .03; }
       #fakta { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
         font: 600 68px/1.1 var(--display); color: var(--kritt); white-space: nowrap; }
       #fakta li { opacity: 0; }

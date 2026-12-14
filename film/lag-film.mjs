@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url'
 const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
-const CRF = 29 // 4,2 MB. Lavere tall gir skarpere bilde og større fil.
+const CRF = 29 // 3,4 MB. Lavere tall gir skarpere bilde og større fil.
 const PLAKAT = 18.75 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
 const ARBEIDERE = Math.max(1, Number(process.env.ARBEIDERE) || Math.min(4, availableParallelism()))
 
