@@ -61,7 +61,15 @@
       /* Mobilen med brettet i appen, forenklet. */
       #mobil { position: absolute; left: 706px; top: 430px; width: 324px; height: 680px; border-radius: 50px; background: #0a0a0a; transform: rotate(3deg);
         box-shadow: 0 0 0 2px #2c2c2c, 0 22px 34px rgba(0,0,0,.6); }
-      #mobil .skjerm { position: absolute; inset: 11px; border-radius: 40px; overflow: hidden; background: var(--blekk); }
+      #mobil .skjerm { position: absolute; inset: 11px; border-radius: 40px; overflow: hidden; background: var(--blekk); backface-visibility: hidden; }
+      /* Baksida av mobilen, som vises når den snus med skjermen ned for å starte sangen. */
+      #mobil { transform-style: preserve-3d; }
+      #mobil .bakside { position: absolute; inset: 0; border-radius: 50px; background: linear-gradient(160deg, #2a2a2c, #161617); transform: rotateY(180deg) translateZ(1px); backface-visibility: hidden;
+        box-shadow: inset 0 0 0 2px #333; }
+      #mobil .bakside i { position: absolute; left: 26px; top: 26px; width: 118px; height: 118px; border-radius: 34px; background: #1f1f20; box-shadow: inset 0 0 0 2px #3a3a3a; }
+      #mobil .bakside i::before, #mobil .bakside i::after { content: ''; position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle, #222 0 40%, #0b0b0b 42% 100%); box-shadow: 0 0 0 3px #2e2e2e; }
+      #mobil .bakside i::before { left: 14px; top: 14px; }
+      #mobil .bakside i::after { left: 64px; top: 64px; }
       .app { position: absolute; inset: 0; padding: 46px 18px 22px; display: flex; flex-direction: column; }
       .app-topp { font: 500 13px/1 var(--wide); letter-spacing: .14em; text-transform: uppercase; color: var(--damp); text-align: center; }
       .app-kat { margin-top: 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; font: 600 12.5px/1.1 var(--display); text-align: center; align-items: end; }
@@ -146,6 +154,7 @@
           </div>
           </div>
           <div id="mobil">
+            <div class="bakside"><i></i></div>
             <div class="skjerm">
               <div class="app">
                 <div class="app-topp">Planke 09</div>
@@ -161,6 +170,7 @@
         </div>
         <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-velg">Velg en rute.</div>
+        <div class="tekst oppe" id="t-snu">Snu telefonen.</div>
         <div id="dempe"></div>
         <div class="ropt" id="valgt-tekst"><span>LAND, 3 POENG</span></div>
         <canvas id="ekko-velg" width="1080" height="1350"></canvas>
@@ -230,10 +240,15 @@
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
-      const VELG = [0, 6], HOR = [6, 10], FINN = [10, 18.5], LEGG = [18.5, 21], SLUTT = [21, 27], LOGO = [27, 36.5]
+      const VELG = [0, 8], HOR = [8, 12], FINN = [12, 20.5], LEGG = [20.5, 23], SLUTT = [23, 29], LOGO = [29, 38.5]
       // Et sekund etter trykket på ruta står ruta som er valgt, «LAND, 3 POENG», over hele
       // bildet med et ekko rundt, mens bordet dempes bak.
       const VALGT = 7 * SLAG
+      // Så snus telefonen med skjermen ned, og da starter sangen: teksten kommer, og et sekund
+      // etter snus den på et halvt sekund. Den ligger med skjermen ned et halvt sekund før
+      // klippet. I «Sangen spilles» er tittelen uskarp til laget kjenner igjen sangen.
+      const SNU = 12 * SLAG, SNUR = SNU + PAUSE, SNUDD = SNUR + SLAG
+      const KJENT = HOR[0] + PAUSE + 3 * SLAG
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
@@ -331,18 +346,9 @@
       // Kameraet: [forstørring, x, y], der bildet = bordet × forstørring + (x, y).
       const HELE = [1, 0, 0]
       const MOBIL = [1.5, 540 - 868 * 1.5, 770 - 770 * 1.5]
-      // Rett før klippet farer kameraet inn i ruta som velges (RUTE, se maal lenger ned), slik
-      // den fulle logofilmen farer inn i G-nøkkelen.
       function kamera(t) {
-        const p = ut((t - 1.5) / 0.6), d = inn((t - (VELG[1] - 0.2)) / 0.2)
-        let [s, x, y] = HELE.map((v, i) => v + (MOBIL[i] - v) * p)
-        if (d > 0) {
-          // Forstørr rundt ruta, mens den glir mot midten av bildet.
-          const z = 1 + 3 * d, rx = RUTE[0] * s + x, ry = RUTE[1] * s + y
-          x = (x - rx) * z + rx + (540 - rx) * d
-          y = (y - ry) * z + ry + (675 - ry) * d
-          s *= z
-        }
+        const p = ut((t - 1.5) / 0.6)
+        const [s, x, y] = HELE.map((v, i) => v + (MOBIL[i] - v) * p)
         $('kamera').style.transform = `translate(${x}px, ${y}px) scale(${s})`
       }
 
@@ -449,7 +455,7 @@
       // ropet og svaret.
       const LYS = '#fff3b0'
       const GLIMT = [
-        [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [ROPES, 0.3, LYS, 540, 675], [FASIT, 0.2, LYS, 540, 675],
+        [SNUDD, 0.2, LYS, 540, 770], [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [ROPES, 0.3, LYS, 540, 675], [FASIT, 0.2, LYS, 540, 675],
         [LEGG[0], 0.3, LYS, 540, 675], [SLUTT[0], 0.3, LYS, 540, 675],
       ]
 
@@ -534,12 +540,12 @@
         tittel($('t-velg'), t, 0.25, VALGT)
         kamera(t)
         // Ruta som er valgt: bordet dempes, og «LAND, 3 POENG» spretter inn med ekko. Det er
-        // borte når kameraet farer inn i ruta.
-        const dykk = VELG[1] - 0.25
+        // borte når «Snu telefonen.» kommer.
+        const dykk = SNU - MELLOM
         // Ruta ligger der kameraet står når det har kommet inn på mobilen.
         const [vx, vy] = [RUTE[0] * MOBIL[0] + MOBIL[1], RUTE[1] * MOBIL[0] + MOBIL[2]]
         $('dempe').style.background = `radial-gradient(circle at ${vx}px ${vy}px, rgba(10,10,10,0) 0 52px, rgba(10,10,10,.82) 96px)`
-        $('dempe').style.opacity = fra(t, VALGT - 0.2, VALGT + 0.1) * (1 - fra(t, dykk, VELG[1] - 0.05))
+        $('dempe').style.opacity = fra(t, VALGT - 0.2, VALGT + 0.1) * (1 - fra(t, dykk, SNU))
         const ev = $('ekko-velg').getContext('2d')
         ev.clearRect(0, 0, 1080, 1350)
         {
@@ -548,6 +554,10 @@
           el.firstChild.style.transform = `scale(${str})`
           if (her) ekko(t, ROPT['valgt-tekst'], VALGT, str, $('ekko-velg'))
         }
+        // Telefonen snus rundt langsida med skjermen ned, og løftes litt mens den snus.
+        tittel($('t-snu'), t, SNU)
+        const snu = fra(t, SNUR, SNUDD)
+        $('mobil').style.transform = `perspective(1600px) rotate(3deg) rotateY(${180 * snu}deg) scale(${1 + 0.08 * Math.sin(Math.PI * snu)})`
         const valgt = $('app-valgt')
         const tr = fra(t, 2.5, 2.65)
         const tx = valgt.offsetLeft + valgt.offsetWidth / 2, ty = valgt.offsetTop + valgt.offsetHeight / 2
@@ -570,6 +580,10 @@
         // Teksten går et halvt slag før sangen kommer, så det er én ting å se på om gangen.
         tittel($('t-hor'), t, HOR[0], HOR[0] + PAUSE - MELLOM)
         pop(document.querySelector('#hor .sang'), t, HOR[0] + PAUSE)
+        // Ingen vet hva som spilles: tittelen og artisten er uskarpe til laget kjenner igjen
+        // sangen, tre slag etter at den kom.
+        const uskarp = 18 * (1 - fra(t, KJENT, KJENT + 0.3))
+        for (const el of document.querySelectorAll('#hor .sang b, #hor .sang span')) el.style.filter = uskarp > 0.1 ? `blur(${uskarp}px)` : ''
         puls(document.querySelector('#hor .spiller'), t, HOR[0] + PAUSE + 2 * SLAG)
 
         // 3. Finn koblingen: sangen fra «Sangen spilles» flytter seg opp, og så kommer én melding
