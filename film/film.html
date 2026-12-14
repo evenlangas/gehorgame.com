@@ -346,7 +346,8 @@
       for (const [i, g] of ['#f5efd8', '#f8ebb4', '#fbe790', '#fde46d', '#ffe14a'].entries()) $('mobil').style.setProperty(`--g${i + 1}`, g)
 
       // Kameraet: [forstørring, x, y], der bildet = bordet × forstørring + (x, y).
-      const HELE = [1, 0, 0]
+      // Hele bordet: brettet, telefonen og brikkene står midt i bildet.
+      const HELE = [1, 0, -175]
       const MOBIL = [1.5, 540 - 868 * 1.5, 770 - 770 * 1.5]
       function kamera(t) {
         const p = ut((t - 1.5) / 0.6)
