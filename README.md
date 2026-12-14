@@ -96,12 +96,11 @@ generasjoner», én ting om gangen: ruta velges i appen, sangen spilles, kobling
 finnes, laget roper fargen, svaret kommer og brikken legges. Når ruta er valgt,
 dempes bordet rundt den, og «LAND, 3 POENG» spretter inn under ruta med samme gule
 ekko som ropet og svaret. Så kommer «Snu telefonen.», og telefonen snus med
-skjermen ned, for det er det som starter sangen. Mens sangen spilles, er tittelen
-uskarp til laget kjenner den igjen, for ingen vet hva som spilles. Så kommer fem linjer om
-spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
-det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
-seg. Unntaket er «Sangen spilles.», som går rett før sangen kommer, så det er én ting
-å se på om gangen. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
+skjermen ned, for det er det som starter sangen. Så kommer fem linjer om
+spillet, og til slutt logofilmen. All tekst står midt i bildet, med et mykt mørkt
+slør bak der den står over et bilde, så øyet kan bli der. Det er én ting å se på om
+gangen: teksten kommer først, og den går et halvt slag før det den handler om kommer,
+ett sekund etter teksten. «LAND, 3 POENG» står rett under ruta. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
 et slag, og tekstene spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
@@ -127,7 +126,7 @@ på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem lin
 spillet inn, én hvert sekund, og et sekund etter den siste går filmen videre. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
 tydelig, uten takt. De er tegnet som lysbåndene i designet. «Finn koblingen» har ingen
-overskrift: sangen fra «Sangen spilles» flytter seg opp øverst på ett slag, og under den
+overskrift: sangen fra «Sangen spilles» flytter seg litt over midten på ett slag, og rett under den
 kommer én melding om gangen: «Hvilket land skal vi frem til?», «Kan du svaret?» og
 «Rop lagfargen!». Hver melding går et kvart sekund før den neste kommer, så det synes
 at den bytter. Så roper laget «GUL!» over hele bildet, og så kommer svaret,
