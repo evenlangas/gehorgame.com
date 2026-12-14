@@ -103,7 +103,7 @@ et slag, og tekstene spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
 med et lysglimt og et lite dytt, og overskriftene kommer inn ord for ord. Der noe
-skjer, brer det seg ringer ut: der ruta trykkes, og der brikken lander. Kameraet
+skjer, brer det seg ringer ut der ruta trykkes. Kameraet
 stuper inn i ruta som velges, og rundt ropet «GUL!» og svaret «AUSTRALIA!» brer det
 seg gule konturer ut, som rundt G-nøkkelen i logofilmen. Sangen som spilles,
 står som sangen i eksempelet på sida: tittelen, artisten under og G-nøkkelen som slår

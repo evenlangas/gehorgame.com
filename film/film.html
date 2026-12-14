@@ -170,7 +170,6 @@
       <div class="lag" id="legg">
         <video class="foto" id="legg-klipp" src="klipp/legg.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="legg-bilde" alt="" hidden />
-        <i class="ring" id="land-ring-1"></i><i class="ring" id="land-ring-2" style="border-color: var(--kritt)"></i>
         <div class="skygge-oppe"></div>
         <div class="tekst oppe" id="t-legg">Legg brikken.</div>
       </div>
@@ -377,7 +376,6 @@
       const LANDER = LEGG[0] + 3 * SLAG
       const LEGG_FART = (LEGG_LANDER - LEGG_START) / (LANDER - LEGG[0])
       const leggTid = (u) => Math.min(LEGG_SLUTT, LEGG_START + LEGG_FART * Math.max(0, u))
-      const LANDER_HER = [200, 727]
 
       // Lysbåndene: to brede, bølgende bånd som går fra kant til kant, ett øverst og ett
       // nederst, tegnet på samme måte og med samme farger som lysbåndene i designet. De
@@ -447,11 +445,11 @@
       }
 
       // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp, og ett der noe skjer:
-      // ropet, svaret og brikken som lander.
+      // ropet og svaret.
       const LYS = '#fff3b0'
       const GLIMT = [
         [HOR[0], 0.3, LYS, 540, 675], [FINN[0], 0.3, LYS, 540, 675], [ROPES, 0.3, LYS, 540, 675], [FASIT, 0.2, LYS, 540, 675],
-        [LEGG[0], 0.3, LYS, 540, 675], [LANDER, 0.26, LYS, ...LANDER_HER], [SLUTT[0], 0.3, LYS, 540, 675],
+        [LEGG[0], 0.3, LYS, 540, 675], [SLUTT[0], 0.3, LYS, 540, 675],
       ]
 
       // Ekkoet rundt ropet: omriss i jevn avstand fra bokstavene, ytterst først. En bred
@@ -600,7 +598,7 @@
         }
 
         // 4. Legg brikken: hånda i klippet holder en rød brikke over brettet og legger den på
-        // Land 3. Bordet kommer sakte nærmere. Der brikken lander, brer det seg ringer ut.
+        // Land 3. Bordet kommer sakte nærmere. Brikken lander uten ringer eller glimt.
         $('legg').style.opacity = vises(t, LEGG)
         $('legg').style.transform = `scale(${dytt(t, LEGG[0])})`
         klipp('legg', leggTid(t - LEGG[0]), vises(t, LEGG))
@@ -608,9 +606,6 @@
         $('legg-klipp').style.transform = zoom
         $('legg-bilde').style.transform = zoom
         tittel($('t-legg'), t, LEGG[0], LEGG[1])
-        // Ringene er borte et halvt sekund etter, før bildet lag-film.mjs tar plakaten fra.
-        ring($('land-ring-1'), (t - LANDER) / 0.5, ...LANDER_HER, 26, 150, 0.8, 0.78)
-        ring($('land-ring-2'), (t - LANDER - 0.07) / 0.44, ...LANDER_HER, 26, 150, 0.4, 0.78)
 
         // 5. Tallene: lysbåndene bølger bak, og linjene spretter inn én om gangen, på
         // hvert andre slag, og blir stående. Det siste halve sekundet går de ut, og bildet
