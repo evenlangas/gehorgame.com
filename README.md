@@ -133,7 +133,7 @@ at den bytter. Så roper laget «GUL!» over hele bildet, og så kommer svaret,
 «AUSTRALIA!», like stort. Teksten står rett på lysbåndene, uten kort. Brikken i
 klippet er rød, selv om laget roper gul.
 
-De siste ni og et halvt sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
+De siste ni sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
 én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Den fulle logofilmen har også
 lysbånd, plater og plakater imellom, og en lysring rundt logoen. De er ikke med her.
 Linjene om spillet går ut og bildet toner til svart før den, og den starter på et
