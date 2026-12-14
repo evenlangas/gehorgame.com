@@ -174,17 +174,17 @@
         <div class="tekst oppe" id="t-legg">Legg brikken.</div>
       </div>
 
-      <!-- Hør sangen: klippet av vennegjengen. lag-film.mjs gir klippene bilde for bilde; i
+      <!-- Sangen spilles: klippet av vennegjengen. lag-film.mjs gir klippene bilde for bilde; i
            nettleseren spilles de av. -->
       <div class="lag" id="hor">
         <video class="foto" id="hor-klipp" src="klipp/hor.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="hor-bilde" alt="" hidden />
         <div class="skygge"></div>
         <div class="sang" style="bottom: 216px"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><b>Down Under</b><span>Men at Work</span></div>
-        <div class="tekst nede" id="t-hor">Hør sangen.</div>
+        <div class="tekst nede" id="t-hor">Sangen spilles.</div>
       </div>
 
-      <!-- Finn koblingen: sangen fra «Hør sangen» flytter seg opp hit, og så kommer én melding
+      <!-- Finn koblingen: sangen fra «Sangen spilles» flytter seg opp hit, og så kommer én melding
            om gangen under den. Ropet og svaret tar hele bildet. -->
       <div class="lag" id="finn">
         <canvas class="band" id="band-finn" width="432" height="540"></canvas>
@@ -225,7 +225,8 @@
     <script>
       // Filmen går i takt: 120 slag i minuttet, altså ett slag hvert halve sekund. Delene
       // [start, slutt] klippes rett over i hverandre på et slag, og alt som kommer inn, kommer
-      // på et slag med et lite sprett. Hver del har én tekst, som står i minst 2,5 sekunder.
+      // på et slag med et lite sprett. Hver del har én tekst, som står i minst 2,5 sekunder,
+      // unntatt «Sangen spilles.», som går når sangen kommer.
       // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
       // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
@@ -345,7 +346,7 @@
         $('kamera').style.transform = `translate(${x}px, ${y}px) scale(${s})`
       }
 
-      // Klippene: «hor» i «Hør sangen», «legg» i «Legg brikken» og «logo» til slutt. De
+      // Klippene: «hor» i «Sangen spilles», «legg» i «Legg brikken» og «logo» til slutt. De
       // ligger i film/klipp/, som lag-film.mjs lager av kildene i Gehør-repoet. Med BILDER
       // (satt av lag-film.mjs) vises ett stillbilde per bilde i filmen, og window.klar løses
       // når det er tegnet. Ellers vises klippet i nettleseren. kt er tida i klippet.
@@ -488,7 +489,7 @@
 
       // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. FLYTT sier
       // hvor langt og hvor mye nøkkelen, tittelen og artisten i kortet flytter og vokser fra
-      // sangen i «Hør sangen». ROPT har, for «GUL!» og «AUSTRALIA!», der grunnlinja
+      // sangen i «Sangen spilles». ROPT har, for «GUL!» og «AUSTRALIA!», der grunnlinja
       // starter (x, y), midten ordet forstørres rundt (ox, oy) og skriftstørrelsen. Delene
       // måles der de står i ro, uten forstørring og sprett. Oppsettet
       // er først riktig når skriftene er lastet, så det måles én gang til da. window.maalt
@@ -562,21 +563,22 @@
         valgt.style.boxShadow = paa ? '0 0 16px rgba(255,225,74,.6)' : ''
         valgt.style.transform = `scale(${paa ? 0.82 + 0.18 * sprett((t - 2.65) / 0.3) : 1})`
 
-        // 2. Hør sangen: klippet, og så sangen som tekst, med G-nøkkelen som slår i takt.
+        // 2. Sangen spilles: klippet, og så sangen som tekst, med G-nøkkelen som slår i takt.
         $('hor').style.opacity = vises(t, HOR)
         $('hor').style.transform = `scale(${dytt(t, HOR[0])})`
         klipp('hor', (t - HOR[0]) * 0.9, vises(t, HOR))
-        tittel($('t-hor'), t, HOR[0])
+        // Teksten går et halvt slag før sangen kommer, så det er én ting å se på om gangen.
+        tittel($('t-hor'), t, HOR[0], HOR[0] + PAUSE - MELLOM)
         pop(document.querySelector('#hor .sang'), t, HOR[0] + PAUSE)
         puls(document.querySelector('#hor .spiller'), t, HOR[0] + PAUSE + 2 * SLAG)
 
-        // 3. Finn koblingen: sangen fra «Hør sangen» flytter seg opp, og så kommer én melding
+        // 3. Finn koblingen: sangen fra «Sangen spilles» flytter seg opp, og så kommer én melding
         // om gangen under den: spørsmålet, «Kan du svaret?» og «Rop lagfargen!». Så roper
         // laget «GUL!» over hele bildet, med et ekko rundt, og til slutt kommer svaret.
         // Lysbåndene bølger dempet bak hele tida.
         $('finn').style.opacity = vises(t, FINN)
         if (vises(t, FINN)) tegnBand($('band-finn'), t)
-        // Sangen flytter seg opp fra der den sto i «Hør sangen», på ett slag. G-nøkkelen slår
+        // Sangen flytter seg opp fra der den sto i «Sangen spilles», på ett slag. G-nøkkelen slår
         // videre i samme takt når den er på plass. Den er borte mens ropet og svaret vises.
         const fp = ut(lin(t, FINN[0], FINN[0] + SLAG))
         for (const { el, dx, dy, k } of FLYTT) {

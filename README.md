@@ -98,7 +98,8 @@ dempes bordet rundt den, og «LAND, 3 POENG» spretter inn under ruta med samme 
 ekko som ropet og svaret, før kameraet stuper inn i ruta. Så kommer fem linjer om
 spillet, og til slutt logofilmen. Hver tekst i runden står i minst 2,5 sekunder, og
 det teksten handler om, kommer ett sekund etter teksten, så øynene rekker å flytte
-seg. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
+seg. Unntaket er «Sangen spilles.», som går rett før sangen kommer, så det er én ting
+å se på om gangen. Filmen går i takt, 120 slag i minuttet: delene klippes rett over i hverandre på
 et slag, og tekstene spretter inn på et slag.
 
 Filmen ser ut som logofilmen den slutter med. Kantene er mørkere, hvert klipp lander
@@ -117,7 +118,7 @@ glattet bort når filmen pakkes, og gjør bare fila større.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
-appen. To klipp er laget med KI: vennegjengen i «Hør sangen», og hånda som legger
+appen. To klipp er laget med KI: vennegjengen i «Sangen spilles», og hånda som legger
 den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
 (`evenlangas/gehor`, mappa `film/`). «Legg brikken» klippes rett
 inn der hånda holder brikken over brettet, og brikken lander halvannet sekund etter,
@@ -125,7 +126,7 @@ på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem lin
 spillet inn, én hvert sekund, og et sekund etter den siste går filmen videre. Bak dem, og bak
 «Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
 tydelig, uten takt. De er tegnet som lysbåndene i designet. «Finn koblingen» har ingen
-overskrift: sangen fra «Hør sangen» flytter seg opp øverst på ett slag, og under den
+overskrift: sangen fra «Sangen spilles» flytter seg opp øverst på ett slag, og under den
 kommer én melding om gangen: «Hvilket land skal vi frem til?», «Kan du svaret?» og
 «Rop lagfargen!». Hver melding går et kvart sekund før den neste kommer, så det synes
 at den bytter. Så roper laget «GUL!» over hele bildet, og så kommer svaret,
