@@ -13,8 +13,6 @@
       /* Én ting om gangen: hver del av filmen er ett lag med én tekst og én ting som skjer. */
       .lag { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
       .lag > .foto { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
-      .skygge { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.94) 0%, rgba(10,10,10,.6) 26%, rgba(10,10,10,0) 50%); }
-      .skygge-oppe { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(10,10,10,.96) 0, rgba(10,10,10,.9) 190px, rgba(10,10,10,0) 310px); }
       /* Tekstene lyser svakt, som G-nøkkelen i logofilmen, og kommer inn ord for ord
          nedenfra, som slagordet der. */
       .tekst { position: absolute; left: 64px; right: 64px; font: 800 86px/1.08 var(--wide); letter-spacing: -0.01em; color: var(--aksent); opacity: 0;
@@ -25,11 +23,14 @@
          lander. De er de samme som ringene rundt kula i starten av logofilmen. */
       .ring { position: absolute; box-sizing: border-box; border-radius: 50%; border: 3px solid var(--aksent); opacity: 0; pointer-events: none; }
       /* Ropet er i lagfargen. Rødt på tre og røde brikker trenger lys rundt seg for å synes. */
-      .nede { bottom: 84px; }
-      .oppe { top: 60px; }
+      /* All tekst står midt i bildet, så øyet kan bli der. Bak tekst som står over et bilde,
+         ligger et mykt mørkt slør, så den er lett å lese. */
+      .midt { top: 675px; transform: translateY(-50%); text-align: center; }
+      .slor { position: absolute; left: -80px; right: -80px; top: 395px; height: 560px; opacity: 0; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(10,10,10,.78), rgba(10,10,10,.5) 55%, rgba(10,10,10,0)); }
       /* Sangen som høres. Filmen er uten lyd, så den står som tekst, som sangen i
          eksempelet på sida: G-nøkkelen som slår i takt, tittelen og artisten under. */
-      .sang { position: absolute; left: 64px; display: grid; grid-template-columns: auto auto; column-gap: 30px; row-gap: 4px;
+      .sang { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; display: grid; grid-template-columns: auto auto; column-gap: 30px; row-gap: 4px;
         align-items: center; color: var(--kritt); white-space: nowrap; text-shadow: 0 2px 24px rgba(0,0,0,.7); }
       .sang b { font: 700 60px/1.1 var(--display); }
       .sang span { font: 400 46px/1.15 var(--display); color: var(--damp); }
@@ -83,14 +84,15 @@
 
       #legg .foto { transform-origin: 25% 55%; }
 
-      /* Koblingen: sangen øverst, og under den én melding om gangen, i skriftene til
-         eksemplene på sida. Uten egen bakgrunn: teksten står rett på lysbåndene. */
-      #kort { position: absolute; left: 64px; right: 64px; top: 150px; }
-      #kort .kort-sang { display: grid; grid-template-columns: auto 1fr; column-gap: 32px; row-gap: 8px; align-items: center; }
+      /* Koblingen: sangen litt over midten, og rett under den én melding om gangen, i
+         skriftene til eksemplene på sida. Uten egen bakgrunn: teksten står rett på
+         lysbåndene. */
+      #kort { position: absolute; left: 64px; right: 64px; top: 400px; }
+      #kort .kort-sang { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 32px; row-gap: 8px; align-items: center; }
       #kort .spiller { width: 76px; height: 144px; }
       #kort .tittel { font: 700 84px/1.05 var(--display); color: var(--kritt); }
       #kort .artist { font: 400 50px/1.1 var(--display); color: var(--damp); }
-      .melding { position: absolute; left: 64px; right: 64px; top: 600px; font: 700 74px/1.2 var(--display); color: var(--kritt); opacity: 0; }
+      .melding { position: absolute; left: 64px; right: 64px; top: 620px; text-align: center; font: 700 74px/1.2 var(--display); color: var(--kritt); opacity: 0; }
       .melding.spor { font-weight: 500; }
       #kan, #rop { color: var(--kritt); }
       .melding.spor b { color: var(--aksent); font-weight: 700; }
@@ -101,9 +103,9 @@
          rundt G-nøkkelen i logofilmen. */
       #ekko, #ekko-velg { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none; }
       /* Ruta som er valgt, Land 3, står over hele bildet med det samme ekkoet, mens bordet
-         dempes bak. Ruta selv dempes ikke, og teksten står under den. */
+         dempes bak. Ruta selv dempes ikke, og teksten står rett under den, nær midten. */
       #dempe { position: absolute; inset: 0; opacity: 0; }
-      #valgt-tekst { align-items: flex-start; padding-top: 960px; }
+      #valgt-tekst { align-items: flex-start; padding-top: 810px; }
       #valgt-tekst span { font-size: 84px; }
       /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
          og rolige. */
@@ -168,20 +170,18 @@
           </div>
           <div id="brikker"></div>
         </div>
-        <div class="skygge-oppe"></div>
-        <div class="tekst oppe" id="t-velg">Velg en rute.</div>
-        <div class="tekst oppe" id="t-snu">Snu telefonen.</div>
         <div id="dempe"></div>
         <div class="ropt" id="valgt-tekst"><span>LAND, 3 POENG</span></div>
         <canvas id="ekko-velg" width="1080" height="1350"></canvas>
+        <div class="tekst midt" id="t-velg">Velg en rute.</div>
+        <div class="tekst midt" id="t-snu">Snu telefonen.</div>
       </div>
 
       <!-- Legg brikken: klippet av hånda som legger den røde brikken på Land 3. -->
       <div class="lag" id="legg">
         <video class="foto" id="legg-klipp" src="klipp/legg.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="legg-bilde" alt="" hidden />
-        <div class="skygge-oppe"></div>
-        <div class="tekst oppe" id="t-legg">Legg brikken.</div>
+        <div class="tekst midt" id="t-legg">Legg brikken.</div>
       </div>
 
       <!-- Sangen spilles: klippet av vennegjengen. lag-film.mjs gir klippene bilde for bilde; i
@@ -189,9 +189,9 @@
       <div class="lag" id="hor">
         <video class="foto" id="hor-klipp" src="klipp/hor.mp4" muted playsinline preload="auto"></video>
         <img class="foto" id="hor-bilde" alt="" hidden />
-        <div class="skygge"></div>
-        <div class="sang" style="bottom: 216px"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><b>Down Under</b><span>Men at Work</span></div>
-        <div class="tekst nede" id="t-hor">Sangen spilles.</div>
+        <div class="slor" id="slor-sang"></div>
+        <div class="sang"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><b>Down Under</b><span>Men at Work</span></div>
+        <div class="tekst midt" id="t-hor">Sangen spilles.</div>
       </div>
 
       <!-- Finn koblingen: sangen fra «Sangen spilles» flytter seg opp hit, og så kommer én melding
@@ -235,10 +235,9 @@
     <script>
       // Filmen går i takt: 120 slag i minuttet, altså ett slag hvert halve sekund. Delene
       // [start, slutt] klippes rett over i hverandre på et slag, og alt som kommer inn, kommer
-      // på et slag med et lite sprett. Hver del har én tekst, som står i minst 2,5 sekunder,
-      // unntatt «Sangen spilles.», som går når sangen kommer.
-      // Teksten kommer først. Det den handler om, kommer en PAUSE etter, så øynene rekker å
-      // flytte seg. Til slutt kommer logofilmen, som går i samme takt.
+      // på et slag med et lite sprett. All tekst står midt i bildet, og det er én ting å se på
+      // om gangen: teksten kommer først, og den går et halvt slag før det den handler om
+      // kommer, en PAUSE etter teksten. Til slutt kommer logofilmen, som går i samme takt.
       const SLAG = 0.5, PAUSE = 2 * SLAG
       const VELG = [0, 8], HOR = [8, 12], FINN = [12, 20.5], LEGG = [20.5, 23], SLUTT = [23, 29], LOGO = [29, 38.5]
       // Et sekund etter trykket på ruta står ruta som er valgt, «LAND, 3 POENG», over hele
@@ -246,9 +245,8 @@
       const VALGT = 7 * SLAG
       // Så snus telefonen med skjermen ned, og da starter sangen: teksten kommer, og et sekund
       // etter snus den på et halvt sekund. Den ligger med skjermen ned et halvt sekund før
-      // klippet. I «Sangen spilles» er tittelen uskarp til laget kjenner igjen sangen.
+      // klippet. Hver tekst går et halvt slag før det den handler om, skjer.
       const SNU = 12 * SLAG, SNUR = SNU + PAUSE, SNUDD = SNUR + SLAG
-      const KJENT = HOR[0] + PAUSE + 3 * SLAG
       // Logofilmen vises hel, og er så lang som LOGO sier (lag-film.mjs sjekker det). Den
       // starter på et slag og går i samme takt, så slagene i den faller på slagene her.
       const LENGDE = LOGO[1]
@@ -280,9 +278,13 @@
       // Tekstene deles i ord, og hvert ord kommer opp nedenfra med et sprett, ett om gangen.
       for (const el of document.querySelectorAll('.tekst')) {
         el.innerHTML = el.textContent.trim().split(' ').map((ord) => `<span class="ord"><span>${ord}</span></span>`).join(' ')
+        const slor = document.createElement('div')
+        slor.className = 'slor'
+        el.before(slor)
       }
       function tittel(el, t, t0, slutt = Infinity) {
         el.style.opacity = t >= t0 && t < slutt ? 1 : 0
+        el.previousElementSibling.style.opacity = t >= t0 && t < slutt ? Math.min(1, (t - t0) / 0.2) : 0
         ;[...el.children].forEach((ord, i) => {
           const p = kl((t - t0 - i * 0.08) / 0.4)
           ord.firstChild.style.transform = `translateY(${(1 - sprett(p)) * 1.15}em)`
@@ -535,17 +537,18 @@
         window.klar = Promise.resolve()
 
         // 1. Velg en rute: hele bordet, så raskt inn på mobilen, og ett trykk på Land, 3 poeng.
-        // Ringer brer seg ut fra trykket. Rett før klippet farer kameraet inn i ruta.
+        // Ringer brer seg ut fra trykket. Teksten går før kameraet går inn på mobilen.
         $('bord').style.opacity = vises(t, VELG)
-        tittel($('t-velg'), t, 0.25, VALGT)
+        tittel($('t-velg'), t, 0.25, 1.5)
         kamera(t)
         // Ruta som er valgt: bordet dempes, og «LAND, 3 POENG» spretter inn med ekko. Det er
-        // borte når «Snu telefonen.» kommer.
-        const dykk = SNU - MELLOM
+        // borte når «Snu telefonen.» kommer. Da dempes hele bordet, også ruta, til teksten går
+        // og telefonen snus.
+        const dykk = SNU - MELLOM, lukk = fra(t, dykk, SNU)
         // Ruta ligger der kameraet står når det har kommet inn på mobilen.
         const [vx, vy] = [RUTE[0] * MOBIL[0] + MOBIL[1], RUTE[1] * MOBIL[0] + MOBIL[2]]
-        $('dempe').style.background = `radial-gradient(circle at ${vx}px ${vy}px, rgba(10,10,10,0) 0 52px, rgba(10,10,10,.82) 96px)`
-        $('dempe').style.opacity = fra(t, VALGT - 0.2, VALGT + 0.1) * (1 - fra(t, dykk, SNU))
+        $('dempe').style.background = `radial-gradient(circle at ${vx}px ${vy}px, rgba(10,10,10,${0.82 * lukk}) 0 52px, rgba(10,10,10,.82) 96px)`
+        $('dempe').style.opacity = fra(t, VALGT - 0.2, VALGT + 0.1) * (1 - fra(t, SNUR - MELLOM, SNUR))
         const ev = $('ekko-velg').getContext('2d')
         ev.clearRect(0, 0, 1080, 1350)
         {
@@ -555,7 +558,7 @@
           if (her) ekko(t, ROPT['valgt-tekst'], VALGT, str, $('ekko-velg'))
         }
         // Telefonen snus rundt langsida med skjermen ned, og løftes litt mens den snus.
-        tittel($('t-snu'), t, SNU)
+        tittel($('t-snu'), t, SNU, SNUR - MELLOM)
         const snu = fra(t, SNUR, SNUDD)
         $('mobil').style.transform = `perspective(1600px) rotate(3deg) rotateY(${180 * snu}deg) scale(${1 + 0.08 * Math.sin(Math.PI * snu)})`
         const valgt = $('app-valgt')
@@ -580,10 +583,7 @@
         // Teksten går et halvt slag før sangen kommer, så det er én ting å se på om gangen.
         tittel($('t-hor'), t, HOR[0], HOR[0] + PAUSE - MELLOM)
         pop(document.querySelector('#hor .sang'), t, HOR[0] + PAUSE)
-        // Ingen vet hva som spilles: tittelen og artisten er uskarpe til laget kjenner igjen
-        // sangen, tre slag etter at den kom.
-        const uskarp = 18 * (1 - fra(t, KJENT, KJENT + 0.3))
-        for (const el of document.querySelectorAll('#hor .sang b, #hor .sang span')) el.style.filter = uskarp > 0.1 ? `blur(${uskarp}px)` : ''
+        $('slor-sang').style.opacity = document.querySelector('#hor .sang').style.opacity
         puls(document.querySelector('#hor .spiller'), t, HOR[0] + PAUSE + 2 * SLAG)
 
         // 3. Finn koblingen: sangen fra «Sangen spilles» flytter seg opp, og så kommer én melding
@@ -621,7 +621,7 @@
         const zoom = `scale(${1 + 0.05 * kl((t - LEGG[0]) / (LEGG[1] - LEGG[0]))})`
         $('legg-klipp').style.transform = zoom
         $('legg-bilde').style.transform = zoom
-        tittel($('t-legg'), t, LEGG[0], LEGG[1])
+        tittel($('t-legg'), t, LEGG[0], LEGG[0] + PAUSE - MELLOM)
 
         // 5. Tallene: lysbåndene bølger bak, og linjene spretter inn én om gangen, på
         // hvert andre slag, og blir stående. Det siste halve sekundet går de ut, og bildet
