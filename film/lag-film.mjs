@@ -5,9 +5,9 @@
 //
 // Skriver bilder/film.mp4 og bilder/film-plakat.webp.
 //
-// Klippene i filmen er laget med KI og ligger i Gehør-repoet, i film/. Slutten er den
-// enkle logofilmen, som tegnes fra logo/gehor-logofilm.html samme sted. Skriptet venter
-// å finne det repoet ved siden av dette. Ligger det et annet sted, si hvor:
+// Klippet av vennegjengen er laget med KI og ligger i Gehør-repoet, i film/. Slutten er
+// den enkle logofilmen, som tegnes fra logo/gehor-logofilm.html samme sted. Skriptet
+// venter å finne det repoet ved siden av dette. Ligger det et annet sted, si hvor:
 //
 //   GEHOR=/sti/til/gehor node film/lag-film.mjs
 //
@@ -27,7 +27,7 @@ const { chromium } = createRequire(import.meta.url)('playwright')
 const rot = dirname(dirname(fileURLToPath(import.meta.url)))
 const FPS = 30
 const CRF = 29 // 3,4 MB. Lavere tall gir skarpere bilde og større fil.
-const PLAKAT = 22.75 // tida plakaten tas fra: brikken ligger på ruta, og hånda er på vei bort
+const PLAKAT = 22.75 // tida plakaten tas fra: den gule brikken ligger på ruta
 const ARBEIDERE = Math.max(1, Number(process.env.ARBEIDERE) || Math.min(4, availableParallelism()))
 
 // Tegner bildene fra og med 0 til antall i ARBEIDERE faner samtidig. Hver fane får sin
@@ -45,16 +45,13 @@ async function tegnAlle(antall, lagSide, tegn) {
 
 // Klippene: kilden i Gehør-repoet, og hvordan den klippes til 1080 × 1350 uten lyd.
 // «hor» er de første 3,6 sekundene, med et utsnitt som flytter seg litt mot venstre.
-// «legg» er fra 0,3 til 7,4 sekunder, før hånda går tilbake til haugen.
 const gehor = resolve(process.env.GEHOR || join(rot, '../gehor'))
 const KLIPP = {
   hor: { kilde: 'vennegjengen.mp4', inn: ['-t', '3.6'], crf: '19',
     vf: "crop=576:720:'150-60*clip((t-1.2)/0.8,0,1)':0,scale=1080:1350:flags=lanczos,unsharp=5:5:0.5" },
-  legg: { kilde: 'handa-legger-brikken.mp4', inn: ['-ss', '0.3', '-t', '7.1'], crf: '20',
-    vf: 'scale=1080:1920:flags=lanczos,crop=1080:1350:0:420,unsharp=5:5:0.5' },
 }
 // Logofilmen: sida den tegnes fra, formatet (1080 × 1350) og varianten. Den enkle uten
-// lysring tegner bare G-nøkkelen og ordmerket. Hele den brukes.
+// lysring tegner G-nøkkelen og ordmerket, med linjene fra lokket bak. Hele den brukes.
 const LOGO = { side: join(gehor, 'logo/gehor-logofilm.html'), format: 'nett', variant: 'enkel-utenring' }
 if (!existsSync(LOGO.side)) {
   console.error(`Finner ikke ${LOGO.side}. Logofilmen ligger i Gehør-repoet: hent siste versjon av det, eller sett GEHOR til mappa det ligger i.`)

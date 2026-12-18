@@ -111,30 +111,36 @@ står som sangen i eksempelet på sida: tittelen, artisten under og G-nøkkelen 
 hvert sekund med et gult ekko, samme puls som `logo/gehor-g-nokkel-puls.svg` i
 Gehør-repoet.
 
-Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene bak «Finn
-koblingen» og bak linjene om spillet, og i logofilmen. Tekst og klipp
-står rene over det. Kornet står stille. Korn som skifter fra bilde til bilde, blir
-glattet bort når filmen pakkes, og gjør bare fila større.
+Filmen følger designet av boksen og poengbrettet: glatt, uten korn og uten lysbånd. Bak
+«Finn koblingen» og bak linjene om spillet ligger bunnen fra poengbrettet, nesten svart,
+med de 29 gule linjene fra lokket. De går fra kant til kant og bølger sakte, uten takt,
+og de dempes når laget roper, så ropet og svaret eier bildet. Teksten står midt i
+bildet, der linjene gir plass, som logoen på lokket.
+
+Linjene og brettet er kopier fra designet i Gehør-repoet (`evenlangas/gehor`):
+`film/linjer.json` er `design/linjer-lokk.json`, og `film/brett.webp` er bildet av
+poengbrettet (det første bildet i `design/project/Poengbrett.dc.html`, som ligger i
+`design/assets/`). Endres designet, må de kopieres hit på nytt og filmen lages på nytt.
 
 Filmen er satt sammen i `film/film.html`. Der ruta velges, er brettet fra designet
 og en planke tegnet etter designet lagt på et bord med brikkene og en mobil med
-appen. To klipp er laget med KI: vennegjengen i «Sangen spilles», og hånda som legger
-den røde brikken på Land 3. Klippene ligger ikke her, men i Gehør-repoet
-(`evenlangas/gehor`, mappa `film/`). «Legg brikken» klippes rett
-inn der hånda holder brikken over brettet, og brikken lander halvannet sekund etter,
-på et slag. Et sekund senere går filmen videre. Etter brikken spretter fem linjer om
-spillet inn, én hvert sekund, og et sekund etter den siste går filmen videre. Bak dem, og bak
-«Finn koblingen», ligger to brede, mørke lysbånd som går fra kant til kant og bølger
-tydelig, uten takt. De er tegnet som lysbåndene i designet. «Finn koblingen» har ingen
+appen. Ett klipp er laget med KI: vennegjengen i «Sangen spilles». Det ligger ikke
+her, men i Gehør-repoet (`evenlangas/gehor`, mappa `film/`). «Legg brikken» er tegnet
+på det samme bordet: kameraet står over brettet, og når teksten har gått, løftes den
+gule brikken fra haugen og legges på Land 3. Den lander halvannet sekund etter at
+teksten kom, på et slag, uten ringer eller glimt. Et sekund senere går filmen videre.
+Laget ropte gul, så brikken er gul. Etter brikken spretter fem linjer om
+spillet inn, én hvert sekund, og et sekund etter den siste går filmen videre. «Finn koblingen» har ingen
 overskrift: sangen fra «Sangen spilles» flytter seg litt over midten på ett slag, og rett under den
 kommer én melding om gangen: «Hvilket land skal vi frem til?», «Kan du svaret?» og
 «Rop lagfargen!». Hver melding går et kvart sekund før den neste kommer, så det synes
 at den bytter. Så roper laget «GUL!» over hele bildet, og så kommer svaret,
-«AUSTRALIA!», like stort. Teksten står rett på lysbåndene, uten kort. Brikken i
-klippet er rød, selv om laget roper gul.
+«AUSTRALIA!», like stort. Teksten står rett på bunnen, uten kort.
 
 De siste ni sekundene er den enkle logofilmen, hel: G-nøkkelen tegnes i
-én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Den fulle logofilmen har også
+én strek og blir til logoen, med slagordet under, uten «Musikkquiz i en boks». Mens
+nøkkelen lander, tegnes linjene fra lokket inn bak, så det siste bildet er lokket på
+boksen. Den fulle logofilmen har også
 lysbånd, plater og plakater imellom, og en lysring rundt logoen. De er ikke med her.
 Linjene om spillet går ut og bildet toner til svart før den, og den starter på et
 slag. Den har sine egne tider, og tekstene i den står kortere enn tekstene i runden.
@@ -146,7 +152,7 @@ den fått en annen lengde, stopper skriptet og ber deg rette `LOGO` i `film/film
 Filmen hentes først når den er på skjermen.
 Åpne `film/film.html` via den lokale tjeneren for å se den (klippene vises først
 når skriptet har kjørt én gang), og lag fila på nytt
-slik (krever Playwright med Chromium, og ffmpeg). Skriptet henter klippene og
+slik (krever Playwright med Chromium, og ffmpeg). Skriptet henter klippet og
 logofilmen fra Gehør-repoet, som det venter å finne ved siden av dette, og legger
 dem i `film/klipp/`. Den mappa sjekkes ikke inn.
 
@@ -156,7 +162,7 @@ GEHOR=/sti/til/gehor node film/lag-film.mjs   # hvis Gehør-repoet ligger et ann
 ARBEIDERE=2 node film/lag-film.mjs             # færre faner, hvis maskina har lite minne
 ```
 
-Skriptet tegner bildene i flere faner samtidig, opptil fire. Klippene og bildene av
+Skriptet tegner bildene i flere faner samtidig, opptil fire. Klippet og bildene av
 logofilmen gjemmes i `film/klipp/` sammen med et fingeravtrykk av kilden, og lages
 bare på nytt når kilden er endret.
 

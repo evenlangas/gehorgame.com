@@ -45,7 +45,7 @@
       #brett { position: absolute; left: 50px; top: 372px; width: 600px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.55)); }
       #brett > img { display: block; width: 600px; max-width: none; border-radius: 8px; }
       /* Planken, tegnet etter designet i målene 2060 × 652 og krympet til feltet på brettet. */
-      .planke { position: absolute; left: 24.3px; top: 24.3px; width: 2060px; height: 652px; transform: scale(.26767); transform-origin: 0 0; border-radius: 60px; background: #171717;
+      .planke { position: absolute; left: 24.3px; top: 24.3px; width: 2060px; height: 652px; transform: scale(.26767); transform-origin: 0 0; border-radius: 60px; background: #131313;
         box-shadow: 0 18px 30px rgba(0,0,0,.6); color: var(--kritt); }
       .planke .nr { position: absolute; left: 76px; top: 68px; font: 700 37px/1 var(--wide); letter-spacing: .08em; }
       .planke .logo { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); font-size: 132px; }
@@ -82,11 +82,9 @@
       #trykk { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; background: rgba(255,255,255,.6); opacity: 0; }
       #app-valgt { position: relative; }
 
-      #legg .foto { transform-origin: 25% 55%; }
-
       /* Koblingen: sangen litt over midten, og rett under den én melding om gangen, i
          skriftene til eksemplene på sida. Uten egen bakgrunn: teksten står rett på
-         lysbåndene. */
+         bunnen, mellom linjene. */
       #kort { position: absolute; left: 64px; right: 64px; top: 400px; }
       #kort .kort-sang { display: grid; grid-template-columns: auto auto; justify-content: center; column-gap: 32px; row-gap: 8px; align-items: center; }
       #kort .spiller { width: 76px; height: 144px; }
@@ -107,19 +105,10 @@
       #dempe { position: absolute; inset: 0; opacity: 0; }
       #valgt-tekst { align-items: flex-start; padding-top: 810px; }
       #valgt-tekst span { font-size: 84px; }
-      /* Lysbåndene bak «Finn koblingen» og slutten: to brede bånd over hele bildet, mørke
-         og rolige. */
-      .band { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; filter: blur(13px); mix-blend-mode: screen; opacity: .2; }
-      #band-finn { opacity: .13; }
-      /* Kornet ligger bare i bakgrunnen, som i designet: over blekket og lysbåndene, og
-         under kort og tekst. Det er det samme som i logofilmen filmen slutter med: det gjør
-         båndene ruglete og setter lyse korn i det mørke, og det står stille. Delene har
-         blekket som egen bakgrunn, så kornet blandes med den. Styrken er målt mot
-         poengbrettet i designet: like ruglete bånd, og få lyse korn i det mørke. */
-      #finn, #slutt { background: var(--blekk); }
-      .korn { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; }
-      .korn.ruglete { mix-blend-mode: overlay; opacity: .5; }
-      .korn.lyse { opacity: .03; }
+      /* Bak «Finn koblingen» og linjene om spillet: bunnen fra poengbrettet i designet,
+         glatt og nesten svart, med de gule linjene fra lokket. Ikke korn og ikke lysbånd. */
+      #finn, #slutt { background: #0e0e0e; }
+      .linjer { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; pointer-events: none; }
       #fakta { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 44px;
         font: 600 68px/1.1 var(--display); color: var(--kritt); white-space: nowrap; }
       #fakta li { opacity: 0; }
@@ -134,7 +123,7 @@
   </head>
   <body>
     <div id="scene">
-      <!-- Bordet: «Velg en rute». -->
+      <!-- Bordet: «Velg en rute», og senere «Legg brikken». -->
       <div class="lag" id="bord">
         <div id="kamera">
           <img class="bordflate" src="bord.webp" alt="" />
@@ -177,10 +166,9 @@
         <div class="tekst midt" id="t-snu">Snu telefonen.</div>
       </div>
 
-      <!-- Legg brikken: klippet av hånda som legger den røde brikken på Land 3. -->
+      <!-- Legg brikken: bordet vises en gang til, nær brettet, og den gule brikken legges på
+           Land 3. Her ligger bare teksten. -->
       <div class="lag" id="legg">
-        <video class="foto" id="legg-klipp" src="klipp/legg.mp4" muted playsinline preload="auto"></video>
-        <img class="foto" id="legg-bilde" alt="" hidden />
         <div class="tekst midt" id="t-legg">Legg brikken.</div>
       </div>
 
@@ -197,8 +185,7 @@
       <!-- Finn koblingen: sangen fra «Sangen spilles» flytter seg opp hit, og så kommer én melding
            om gangen under den. Ropet og svaret tar hele bildet. -->
       <div class="lag" id="finn">
-        <canvas class="band" id="band-finn" width="432" height="540"></canvas>
-        <canvas class="korn ruglete" width="1080" height="1350"></canvas><canvas class="korn lyse" width="1080" height="1350"></canvas>
+        <canvas class="linjer" id="linjer-finn" width="1080" height="1350"></canvas>
         <div id="kort">
           <div class="kort-sang"><svg class="spiller" viewBox="0 0 119 226" aria-hidden="true"><use class="ekko" href="#g-nokkel" /><use class="selve" href="#g-nokkel" /></svg><div class="tittel">Down Under</div><div class="artist">Men at Work</div></div>
         </div>
@@ -211,8 +198,7 @@
       </div>
 
       <div class="lag" id="slutt">
-        <canvas class="band" id="band-slutt" width="432" height="540"></canvas>
-        <canvas class="korn ruglete" width="1080" height="1350"></canvas><canvas class="korn lyse" width="1080" height="1350"></canvas>
+        <canvas class="linjer" id="linjer-slutt" width="1080" height="1350"></canvas>
         <ul id="fakta">
           <li><b>4</b> kategorier</li>
           <li><b>5</b> vanskelighetsgrader</li>
@@ -328,12 +314,16 @@
         $('brikker').append(el)
         return el
       }
-      // Haugene med brikker under brettet. Den røde ligger til høyre.
+      // Haugene med brikker under brettet. Den øverste gule er den som legges på brettet.
       for (const [f, x, y] of [
         ['bla', 60, 1296], ['bla', 110, 1268], ['gronn', 214, 1300], ['gronn', 268, 1272],
         ['gul', 372, 1298], ['gul', 426, 1270],
-        ['rod', 556, 1296], ['rod', 628, 1304], ['rod', 594, 1268],
+        ['rod', 556, 1296], ['rod', 610, 1270],
       ]) brikke(f, x, y)
+      // Brikken som legges: fra haugen (HAUG) til midten av Land 3 (LAND3), på bordet.
+      // Brettet er 148 mm bredt, og ruta står 20,75 mm inn og 129 mm ned på det.
+      const HAUG = [398, 1244], PX_MM = 600 / 148, LAND3 = [50 + 20.75 * PX_MM, 372 + 129 * PX_MM]
+      const lagt = brikke('gul', ...HAUG)
 
       // Rutene i appen.
       for (let r = 0; r < 5; r++) for (let k = 0; k < 4; k++) {
@@ -349,17 +339,25 @@
       // Hele bordet: brettet, telefonen og brikkene står midt i bildet.
       const HELE = [1, 0, -175]
       const MOBIL = [1.5, 540 - 868 * 1.5, 770 - 770 * 1.5]
+      // I «Legg brikken» står kameraet over brettet, med raden for 3 poeng midt i bildet og
+      // haugene med brikker nederst, og kommer sakte nærmere. Telefonen er utenfor bildet.
+      const BRETT = [320, LAND3[1]], BRETT_ZOOM = [1.46, 1.52]
       function kamera(t) {
+        if (t >= LEGG[0]) {
+          const s = BRETT_ZOOM[0] + (BRETT_ZOOM[1] - BRETT_ZOOM[0]) * lin(t, LEGG[0], LEGG[1])
+          $('kamera').style.transform = `translate(${540 - BRETT[0] * s}px, ${675 - BRETT[1] * s}px) scale(${s})`
+          return
+        }
         const p = ut((t - 1.5) / 0.6)
         const [s, x, y] = HELE.map((v, i) => v + (MOBIL[i] - v) * p)
         $('kamera').style.transform = `translate(${x}px, ${y}px) scale(${s})`
       }
 
-      // Klippene: «hor» i «Sangen spilles», «legg» i «Legg brikken» og «logo» til slutt. De
+      // Klippene: «hor» i «Sangen spilles» og «logo» til slutt. De
       // ligger i film/klipp/, som lag-film.mjs lager av kildene i Gehør-repoet. Med BILDER
       // (satt av lag-film.mjs) vises ett stillbilde per bilde i filmen, og window.klar løses
       // når det er tegnet. Ellers vises klippet i nettleseren. kt er tida i klippet.
-      const KLIPP_FPS = 30, KLIPP_BILDER = { hor: [108, 'jpg'], legg: [214, 'jpg'], logo: [Math.round((LOGO[1] - LOGO[0]) * KLIPP_FPS), 'png'] }
+      const KLIPP_FPS = 30, KLIPP_BILDER = { hor: [108, 'jpg'], logo: [Math.round((LOGO[1] - LOGO[0]) * KLIPP_FPS), 'png'] }
       window.klar = Promise.resolve()
       function klipp(navn, kt, synlig) {
         const v = $(navn + '-klipp'), b = $(navn + '-bilde')
@@ -378,80 +376,49 @@
           v.currentTime = kt
         }
       }
-      // Tida i klippet «legg» etter u sekunder av «Legg brikken». Det klippes rett inn der
-      // hånda holder brikken over brettet (LEGG_START), og går i nesten vanlig fart, så
-      // brikken lander på ruta 5,85 sekunder ute i klippet, halvannet sekund etter teksten.
-      // Det er tre slag, så den lander på et slag.
-      const LEGG_START = 4.5, LEGG_SLUTT = 7.0, LEGG_LANDER = 5.85
-      const LANDER = LEGG[0] + 3 * SLAG
-      const LEGG_FART = (LEGG_LANDER - LEGG_START) / (LANDER - LEGG[0])
-      const leggTid = (u) => Math.min(LEGG_SLUTT, LEGG_START + LEGG_FART * Math.max(0, u))
+      // I «Legg brikken» går teksten først. Så løftes den gule brikken fra haugen og legges
+      // på Land 3, halvannet sekund etter teksten. Det er tre slag, så den lander på et slag.
+      const LANDER = LEGG[0] + 3 * SLAG, LOFTES = LEGG[0] + PAUSE - MELLOM
+      function leggBrikken(t) {
+        // p er veien fra haugen til ruta, og h er hvor høyt over bordet brikken er: den
+        // blir større, og skyggen faller lenger unna og blir mykere.
+        const p = fra(t, LOFTES, LANDER), h = Math.sin(Math.PI * lin(t, LOFTES, LANDER))
+        // Den lander med et lite dytt, uten ringer eller glimt.
+        const e = t - LANDER, dunk = e >= 0 ? 0.05 * Math.exp(-e * 12) * Math.cos(e * 30) : 0
+        const st = lagt.style
+        st.left = HAUG[0] + (LAND3[0] - HAUG[0]) * p + 'px'
+        st.top = HAUG[1] + (LAND3[1] - HAUG[1]) * p - 26 * h + 'px'
+        st.transform = `scale(${1 + 0.2 * h - dunk})`
+        st.boxShadow = `0 ${5 + 34 * h}px ${10 + 24 * h}px rgba(0,0,0,${0.55 - 0.2 * h})`
+      }
 
-      // Lysbåndene: to brede, bølgende bånd som går fra kant til kant, ett øverst og ett
-      // nederst, tegnet på samme måte og med samme farger som lysbåndene i designet. De
-      // bølger tydelig, uten takt.
-      const BAND_FARGER = [
-        ['#f0503c', '#52b83c', '#3f6df0', '#c9f6ff', '#3f6df0', '#52b83c', '#f0503c'],
-        ['#6f5cf2', '#3f6df0', '#52b83c', '#c9f6ff', '#ffb347', '#52b83c', '#6f5cf2'],
-        ['#6f5cf2', '#f0503c', '#ffb347', '#c9f6ff', '#ffb347', '#f0503c', '#6f5cf2'],
-      ].map((p) => p.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))))
-      function tegnBand(cv, t) {
-        const S = Math.sin, ctx = cv.getContext('2d')
-        const img = ctx.createImageData(cv.width, cv.height), d = img.data
-        const a = 0.7 * t
-        for (let py = 0; py < cv.height; py++) for (let px = 0; px < cv.width; px++) {
-          const x = px / 2, y = py / 2
-          const b1 = y - (30 + 0.2 * x + 15 * S(x / 50 + 0.5 + a) + 6 * S(x / 21 + 2 - 0.7 * a)), w1 = 21 + 7 * S(x / 33 + 0.5 * a)
-          const b2 = y - (236 - 0.16 * x + 15 * S(x / 56 + 2.2 - 0.8 * a) + 6 * S(x / 24 + 0.6 * a)), w2 = 20 + 6 * S(x / 39 + 1 - 0.4 * a)
-          const o4 = (py * cv.width + px) * 4
-          d[o4 + 3] = 255
-          let r = 0, g = 0, bl = 0
-          // Paletten glir over flaten, så båndene skifter farge underveis.
-          const m = 1 + S(x / 61 + y / 83 + 1.3 + 0.4 * a) * 0.9 + S(x / 37 - y / 49 - 0.3 * a) * 0.1
-          const lo = Math.max(0, Math.min(1, Math.floor(m))), f = kl(m - lo), pa = BAND_FARGER[lo], pb = BAND_FARGER[lo + 1]
-          for (const b of [(b1 + w1) / (2 * w1), (b2 + w2) / (2 * w2)]) {
-            if (!(b > 0 && b < 1)) continue
-            const u = b * 8, i = Math.min(7, Math.floor(u)), k = u - i, e = k * k * (3 - 2 * k)
-            for (let n = 0; n < 3; n++) {
-              const c0 = i < 1 ? 0 : pa[i - 1][n] + (pb[i - 1][n] - pa[i - 1][n]) * f
-              const c1 = i + 1 > 7 ? 0 : pa[i][n] + (pb[i][n] - pa[i][n]) * f
-              const verdi = c0 + (c1 - c0) * e
-              if (n === 0) r += verdi
-              else if (n === 1) g += verdi
-              else bl += verdi
-            }
+      // Linjene fra lokket i designet (design/linjer-lokk.json i Gehør-repoet, kopiert til
+      // linjer.json her): 29 gule linjer i mm på 148 × 210, med samme strek og styrke som
+      // på poengbrettet. Lokket dekker bildet i bredden, og litt til (luft), så endene på
+      // linjene alltid er utenfor. Linjene bølger sakte, uten takt, som lyd.
+      const LOKK = { b: 148, h: 210, strek: 0.36, styrke: 0.6, luft: 1.06, gul: '#ffe14a' }
+      let LINJER = []
+      function tegnLinjer(cv, t, styrke = 1) {
+        const x = cv.getContext('2d'), S = Math.sin, k = (1080 / LOKK.b) * LOKK.luft
+        x.setTransform(1, 0, 0, 1, 0, 0)
+        x.clearRect(0, 0, cv.width, cv.height)
+        if (styrke <= 0) return
+        x.setTransform(k, 0, 0, k, 540 - (LOKK.b / 2) * k, 675 - (LOKK.h / 2) * k)
+        x.strokeStyle = rgba(LOKK.gul, LOKK.styrke * styrke)
+        x.lineWidth = LOKK.strek
+        x.lineCap = x.lineJoin = 'round'
+        // Alle linjene i ett strøk, så de ikke blir lysere der de krysser hverandre.
+        x.beginPath()
+        for (const linje of LINJER) {
+          for (let i = 0; i < linje.length; i++) {
+            const [px, py] = linje[i]
+            const dx = 1.1 * S(py / 23 + 0.9 * t + 1.3) + 0.5 * S(py / 11 - 0.6 * t)
+            const dy = 1.1 * S(px / 19 - 0.7 * t + 0.4) + 0.5 * S(px / 9 + 0.5 * t + 2)
+            if (i) x.lineTo(px + dx, py + dy)
+            else x.moveTo(px + dx, py + dy)
           }
-          d[o4] = Math.min(255, r); d[o4 + 1] = Math.min(255, g); d[o4 + 2] = Math.min(255, bl)
         }
-        ctx.putImageData(img, 0, 0)
-      }
-
-      // Kornet i bakgrunnen: de samme flisene som i logofilmen (tools/logo-film/film.js i
-      // Gehør-repoet), i samme størrelse. Den ruglete flisa er grå støy som legges over med
-      // overlay. Den lyse er hvite korn, der støyen er over midten. Tegnes én gang.
-      const tilfeldig = (fro) => () => {
-        fro = (fro + 0x6d2b79f5) | 0
-        let x = Math.imul(fro ^ (fro >>> 15), 1 | fro)
-        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x
-        return ((x ^ (x >>> 14)) >>> 0) / 4294967296
-      }
-      function flis(fro, piksel) {
-        const n = 320, cv = document.createElement('canvas')
-        cv.width = cv.height = n
-        const x = cv.getContext('2d'), b = x.createImageData(n, n), r = tilfeldig(fro)
-        for (let i = 0; i < n * n; i++) b.data.set(piksel(r() + r() + r() - 1.5), i * 4)
-        x.putImageData(b, 0, 0)
-        return cv
-      }
-      const KORN = {
-        ruglete: flis(7, (v) => { const g = 128 + v * 92; return [g, g, g, 255] }),
-        lyse: flis(19, (v) => [255, 255, 255, Math.max(0, Math.min(255, v * 306))]),
-      }
-      for (const cv of document.querySelectorAll('.korn')) {
-        const x = cv.getContext('2d'), m = x.createPattern(KORN[cv.classList.contains('lyse') ? 'lyse' : 'ruglete'], 'repeat')
-        m.setTransform(new DOMMatrix([1.6, 0, 0, 1.6, 0, 0]))
-        x.fillStyle = m
-        x.fillRect(0, 0, cv.width, cv.height)
+        x.stroke()
       }
 
       // Lysglimtene: [tid, styrke, farge, x, y]. Ett i hvert klipp, og ett der noe skjer:
@@ -496,13 +463,13 @@
         x.setTransform(1, 0, 0, 1, 0, 0)
       }
 
-      // Mål som leses av oppsettet: RUTE er midten av ruta som velges, på bordet. FLYTT sier
+      // Mål som leses av oppsettet: RUTE er midten av ruta som velges i appen, på bordet. FLYTT sier
       // hvor langt og hvor mye nøkkelen, tittelen og artisten i kortet flytter og vokser fra
       // sangen i «Sangen spilles». ROPT har, for «GUL!» og «AUSTRALIA!», der grunnlinja
       // starter (x, y), midten ordet forstørres rundt (ox, oy) og skriftstørrelsen. Delene
       // måles der de står i ro, uten forstørring og sprett. Oppsettet
       // er først riktig når skriftene er lastet, så det måles én gang til da. window.maalt
-      // løses når det er gjort, og lag-film.mjs venter på den.
+      // løses når det er gjort og linjene er hentet, og lag-film.mjs venter på den.
       let RUTE, ROPT = {}, FLYTT = []
       function maal() {
         const ordene = [...document.querySelectorAll('.ropt span')]
@@ -532,14 +499,20 @@
         iRo.forEach((el, i) => (el.style.transform = foer[i]))
       }
       maal()
-      window.maalt = Promise.all(['800 112px Unbounded', '700 84px Outfit', '700 74px Outfit', '500 74px Outfit', '400 50px Outfit'].map((skrift) => document.fonts.load(skrift))).then(maal)
+      // Hvert tredje punkt i linjene holder: de har et punkt hver kvarte millimeter.
+      const hentLinjer = fetch('linjer.json').then((svar) => svar.json()).then((linjer) => {
+        LINJER = linjer.map((l) => l.filter((_, i) => i % 3 === 0 || i === l.length - 1))
+      })
+      window.maalt = Promise.all([hentLinjer, ...['800 112px Unbounded', '700 84px Outfit', '700 74px Outfit', '500 74px Outfit', '400 50px Outfit'].map((skrift) => document.fonts.load(skrift))]).then(maal)
 
       function sett(t) {
         window.klar = Promise.resolve()
 
         // 1. Velg en rute: hele bordet, så raskt inn på mobilen, og ett trykk på Land, 3 poeng.
         // Ringer brer seg ut fra trykket. Teksten går før kameraet går inn på mobilen.
-        $('bord').style.opacity = vises(t, VELG)
+        // Bordet vises en gang til i «Legg brikken», lenger ned.
+        $('bord').style.opacity = vises(t, VELG) || vises(t, LEGG)
+        $('bord').style.transform = `scale(${dytt(t, LEGG[0])})`
         tittel($('t-velg'), t, 0.25, 1.5)
         kamera(t)
         // Ruta som er valgt: bordet dempes, og «LAND, 3 POENG» spretter inn med ekko. Det er
@@ -590,9 +563,10 @@
         // 3. Finn koblingen: sangen fra «Sangen spilles» flytter seg opp, og så kommer én melding
         // om gangen under den: spørsmålet, «Kan du svaret?» og «Rop lagfargen!». Så roper
         // laget «GUL!» over hele bildet, med et ekko rundt, og til slutt kommer svaret.
-        // Lysbåndene bølger dempet bak hele tida.
+        // Linjene fra lokket bølger sakte bak hele tida. De dempes når laget roper, så ropet
+        // og svaret eier bildet.
         $('finn').style.opacity = vises(t, FINN)
-        if (vises(t, FINN)) tegnBand($('band-finn'), t)
+        if (vises(t, FINN)) tegnLinjer($('linjer-finn'), t, 1 - 0.5 * fra(t, ROPES - MELLOM, ROPES))
         // Sangen flytter seg opp fra der den sto i «Sangen spilles», på ett slag. G-nøkkelen slår
         // videre i samme takt når den er på plass. Den er borte mens ropet og svaret vises.
         const fp = ut(lin(t, FINN[0], FINN[0] + SLAG))
@@ -614,24 +588,20 @@
           if (her) ekko(t, ROPT[id], t0, str)
         }
 
-        // 4. Legg brikken: hånda i klippet holder en rød brikke over brettet og legger den på
-        // Land 3. Bordet kommer sakte nærmere. Brikken lander uten ringer eller glimt.
+        // 4. Legg brikken: bordet igjen, med kameraet over brettet fra designet. Laget ropte
+        // gul, så den gule brikken løftes fra haugen og legges på Land 3. Bordet kommer
+        // sakte nærmere. Brikken lander uten ringer eller glimt.
         $('legg').style.opacity = vises(t, LEGG)
-        $('legg').style.transform = `scale(${dytt(t, LEGG[0])})`
-        klipp('legg', leggTid(t - LEGG[0]), vises(t, LEGG))
-        const zoom = `scale(${1 + 0.05 * kl((t - LEGG[0]) / (LEGG[1] - LEGG[0]))})`
-        $('legg-klipp').style.transform = zoom
-        $('legg-bilde').style.transform = zoom
-        tittel($('t-legg'), t, LEGG[0], LEGG[0] + PAUSE - MELLOM)
+        tittel($('t-legg'), t, LEGG[0], LOFTES)
+        leggBrikken(t)
 
-        // 5. Tallene: lysbåndene bølger bak, og linjene spretter inn én om gangen, på
-        // hvert andre slag, og blir stående. Det siste halve sekundet går de ut, og bildet
-        // toner til svart før logofilmen.
+        // 5. Tallene: linjene fra lokket bølger bak, og linjene om spillet spretter inn én
+        // om gangen, på hvert andre slag, og blir stående. Det siste halve sekundet går de
+        // ut, og bildet toner til svart før logofilmen.
         $('slutt').style.opacity = vises(t, SLUTT)
         $('slutt').style.transform = `scale(${dytt(t, SLUTT[0])})`
-        if (vises(t, SLUTT)) tegnBand($('band-slutt'), t)
         const gaar = SLUTT[1] - 0.5
-        $('band-slutt').style.opacity = 0.2 * (1 - fra(t, gaar, SLUTT[1] - 0.1))
+        if (vises(t, SLUTT)) tegnLinjer($('linjer-slutt'), t, 1 - fra(t, gaar, SLUTT[1] - 0.1))
         document.querySelectorAll('#fakta li').forEach((li, i) => {
           pop(li, t, SLUTT[0] + SLAG + i * 2 * SLAG)
           const u = fra(t, gaar + i * 0.02, gaar + 0.16 + i * 0.02)
